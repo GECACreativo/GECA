@@ -65,6 +65,15 @@ main{max-width:680px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
 .success-puntaje{margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid var(--border)}
 .success-puntaje .valor{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:900;color:var(--blue);line-height:1}
 .success-puntaje .label{font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-top:.4rem}
+
+.progreso-wrap{margin-bottom:1.4rem;position:sticky;top:0;background:var(--cream);padding:.6rem 0;z-index:5}
+.progreso-track{width:100%;height:8px;background:var(--border);border-radius:100px;overflow:hidden}
+.progreso-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--orange));border-radius:100px;transition:width .3s ease;width:0%}
+.progreso-label{font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-top:.5rem;text-align:right}
+.seccion-titulo{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;color:var(--blue);margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--border)}
+.nav-botones{display:flex;gap:.8rem;margin-bottom:1.2rem}
+.btn-nav-prev{flex:1;background:rgba(0,0,0,.05);color:var(--gray);border:1px solid var(--border);border-radius:100px;padding:1rem;font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer}
+.nav-botones .btn-primary{margin:0}
 </style>
 </head>
 <body>
@@ -111,7 +120,12 @@ main{max-width:680px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
     </div>
 
     <div id="formStep" style="display:none">
+      <div class="progreso-wrap">
+        <div class="progreso-track"><div class="progreso-fill" id="progresoFill"></div></div>
+        <div class="progreso-label" id="progresoLabel"></div>
+      </div>
       <div id="preguntasEval"></div>
+      <div id="navBotones" class="nav-botones"></div>
       <div class="card">
         <div class="form-err" id="formErr"></div>
         <button class="btn-primary" id="btnEnviar" onclick="enviarRespuestas()">Enviar evaluación</button>
@@ -138,6 +152,10 @@ var asignacionActual = null;
 var preguntasActuales = [];
 var respondienteNombre = '';
 var respondienteCorreo = '';
+var modoPresentacion = 'lista';
+var seccionesLista = [];
+var currentIndex = 0;
+var currentSeccionIndex = 0;
 
 async function cargarEvaluacion(){
   var params = new URLSearchParams(location.search);
@@ -169,6 +187,14 @@ async function cargarEvaluacion(){
   preguntasActuales.forEach(function(p){
     p.opciones = opciones.filter(function(o){ return o.pregunta_id === p.id; });
   });
+
+  modoPresentacion = asignacionActual.modo_presentacion || 'lista';
+  if(asignacionActual.orden_aleatorio){
+    for(var i = preguntasActuales.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = preguntasActuales[i]; preguntasActuales[i] = preguntasActuales[j]; preguntasActuales[j] = tmp;
+    }
+  }
 
   document.getElementById('loadingState').style.display = 'none';
   document.getElementById('empresaEval').textContent = asignacionActual.empresa;
@@ -239,41 +265,170 @@ function renderLikertWidget(p){
 function seleccionarLikert(preguntaId, valor){
   likertValores[preguntaId] = valor;
   var widget = document.querySelector('.likert-widget[data-pregunta="' + preguntaId + '"]');
-  if(!widget) return;
-  var escala = widget.dataset.escala;
-  if(escala === 'numeros'){
-    widget.querySelectorAll('.likert-num').forEach(function(btn){
-      btn.classList.toggle('selected', parseInt(btn.dataset.valor) === valor);
-    });
-  } else {
-    widget.querySelectorAll('.likert-icon-btn').forEach(function(btn){
-      var v = parseInt(btn.dataset.valor);
-      btn.innerHTML = iconoLikertHTML(escala, v <= valor);
-    });
+  if(widget){
+    var escala = widget.dataset.escala;
+    if(escala === 'numeros'){
+      widget.querySelectorAll('.likert-num').forEach(function(btn){
+        btn.classList.toggle('selected', parseInt(btn.dataset.valor) === valor);
+      });
+    } else {
+      widget.querySelectorAll('.likert-icon-btn').forEach(function(btn){
+        var v = parseInt(btn.dataset.valor);
+        btn.innerHTML = iconoLikertHTML(escala, v <= valor);
+      });
+    }
   }
+  actualizarProgreso();
+}
+
+function renderPreguntaCard(p, i){
+  var html = '<div class="card">';
+  html += '<div class="preg-num">Pregunta ' + (i+1) + ' de ' + preguntasActuales.length + '</div>';
+  html += '<div class="preg-enunciado">' + p.enunciado + '</div>';
+  if(p.tipo === 'abierta'){
+    html += '<textarea class="resp-abierta" data-pregunta="' + p.id + '" rows="3" placeholder="Escribe tu respuesta..."></textarea>';
+  } else if(p.tipo === 'likert'){
+    html += renderLikertWidget(p);
+  } else {
+    html += '<div class="opciones-publicas">';
+    p.opciones.forEach(function(o){
+      html += '<label class="opcion-publica"><input type="' + (p.tipo==='opcion_unica' ? 'radio' : 'checkbox') + '" name="preg-' + p.id + '" value="' + o.id + '"/> ' + o.texto + '</label>';
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function agruparPorSeccion(){
+  var grupos = [];
+  var mapa = {};
+  preguntasActuales.forEach(function(p, i){
+    var nombre = (p.seccion || '').trim();
+    var key = nombre || '__default__';
+    if(!mapa[key]){
+      mapa[key] = {nombre: nombre, indices: []};
+      grupos.push(mapa[key]);
+    }
+    mapa[key].indices.push(i);
+  });
+  return grupos;
+}
+
+function preguntaRespondida(p){
+  if(p.tipo === 'abierta'){
+    var el = document.querySelector('.resp-abierta[data-pregunta="' + p.id + '"]');
+    return !!(el && el.value.trim().length > 0);
+  }
+  if(p.tipo === 'likert'){
+    return !!likertValores[p.id];
+  }
+  return document.querySelectorAll('input[name="preg-' + p.id + '"]:checked').length > 0;
+}
+
+function actualizarProgreso(){
+  var total = preguntasActuales.length;
+  var respondidas = preguntasActuales.filter(preguntaRespondida).length;
+  var pct = total > 0 ? Math.round((respondidas / total) * 100) : 0;
+  var fill = document.getElementById('progresoFill');
+  var label = document.getElementById('progresoLabel');
+  if(fill) fill.style.width = pct + '%';
+  if(label) label.textContent = respondidas + ' de ' + total + ' respondidas · ' + pct + '%';
+}
+
+function renderNavBotones(index, total, onNext, onPrev, esUltimo){
+  var navCont = document.getElementById('navBotones');
+  var html = '';
+  if(index > 0) html += '<button type="button" class="btn-nav-prev" id="btnAnterior">&#8592; Anterior</button>';
+  if(!esUltimo) html += '<button type="button" class="btn-primary" id="btnSiguiente" style="width:auto;flex:1">Siguiente &#8594;</button>';
+  navCont.innerHTML = html;
+  var btnAnt = document.getElementById('btnAnterior');
+  if(btnAnt) btnAnt.onclick = onPrev;
+  var btnSig = document.getElementById('btnSiguiente');
+  if(btnSig) btnSig.onclick = onNext;
+  document.getElementById('btnEnviar').style.display = esUltimo ? 'block' : 'none';
+}
+
+function validarPreguntaActual(i){
+  if(!preguntaRespondida(preguntasActuales[i])){
+    showFormErr('Responde esta pregunta antes de continuar.');
+    return false;
+  }
+  document.getElementById('formErr').classList.remove('show');
+  return true;
+}
+
+function mostrarPreguntaUnica(i){
+  document.querySelectorAll('.preg-page').forEach(function(el){ el.style.display = 'none'; });
+  var actual = document.querySelector('.preg-page[data-index="' + i + '"]');
+  if(actual) actual.style.display = 'block';
+  currentIndex = i;
+  renderNavBotones(i, preguntasActuales.length,
+    function(){ if(validarPreguntaActual(i) && i < preguntasActuales.length - 1) mostrarPreguntaUnica(i + 1); },
+    function(){ if(i > 0) mostrarPreguntaUnica(i - 1); },
+    i === preguntasActuales.length - 1
+  );
+  actualizarProgreso();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function validarSeccionActual(si){
+  var faltantes = seccionesLista[si].indices.filter(function(idx){ return !preguntaRespondida(preguntasActuales[idx]); });
+  if(faltantes.length){
+    showFormErr('Responde todas las preguntas de esta sección antes de continuar.');
+    return false;
+  }
+  document.getElementById('formErr').classList.remove('show');
+  return true;
+}
+
+function mostrarSeccion(si){
+  document.querySelectorAll('.seccion-page').forEach(function(el){ el.style.display = 'none'; });
+  var actual = document.querySelector('.seccion-page[data-seccion-index="' + si + '"]');
+  if(actual) actual.style.display = 'block';
+  currentSeccionIndex = si;
+  renderNavBotones(si, seccionesLista.length,
+    function(){ if(validarSeccionActual(si) && si < seccionesLista.length - 1) mostrarSeccion(si + 1); },
+    function(){ if(si > 0) mostrarSeccion(si - 1); },
+    si === seccionesLista.length - 1
+  );
+  actualizarProgreso();
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function renderPreguntas(){
   var cont = document.getElementById('preguntasEval');
   var html = '';
-  preguntasActuales.forEach(function(p, i){
-    html += '<div class="card">';
-    html += '<div class="preg-num">Pregunta ' + (i+1) + ' de ' + preguntasActuales.length + '</div>';
-    html += '<div class="preg-enunciado">' + p.enunciado + '</div>';
-    if(p.tipo === 'abierta'){
-      html += '<textarea class="resp-abierta" data-pregunta="' + p.id + '" rows="3" placeholder="Escribe tu respuesta..."></textarea>';
-    } else if(p.tipo === 'likert'){
-      html += renderLikertWidget(p);
-    } else {
-      html += '<div class="opciones-publicas">';
-      p.opciones.forEach(function(o){
-        html += '<label class="opcion-publica"><input type="' + (p.tipo==='opcion_unica' ? 'radio' : 'checkbox') + '" name="preg-' + p.id + '" value="' + o.id + '"/> ' + o.texto + '</label>';
-      });
+
+  if(modoPresentacion === 'secciones'){
+    seccionesLista = agruparPorSeccion();
+    seccionesLista.forEach(function(sec, si){
+      html += '<div class="seccion-page" data-seccion-index="' + si + '" style="display:none">';
+      if(sec.nombre) html += '<div class="seccion-titulo">' + sec.nombre + '</div>';
+      sec.indices.forEach(function(idx){ html += renderPreguntaCard(preguntasActuales[idx], idx); });
       html += '</div>';
-    }
-    html += '</div>';
-  });
+    });
+  } else {
+    preguntasActuales.forEach(function(p, i){
+      var oculto = modoPresentacion === 'una_por_una' ? ' style="display:none"' : '';
+      html += '<div class="preg-page" data-index="' + i + '"' + oculto + '>' + renderPreguntaCard(p, i) + '</div>';
+    });
+  }
+
   cont.innerHTML = html;
+  cont.addEventListener('change', actualizarProgreso);
+  cont.addEventListener('input', actualizarProgreso);
+
+  if(modoPresentacion === 'una_por_una'){
+    mostrarPreguntaUnica(0);
+  } else if(modoPresentacion === 'secciones'){
+    mostrarSeccion(0);
+  } else {
+    document.getElementById('navBotones').innerHTML = '';
+    document.getElementById('btnEnviar').style.display = 'block';
+  }
+
+  actualizarProgreso();
 }
 
 async function enviarRespuestas(){
