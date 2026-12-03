@@ -151,59 +151,169 @@
   }
 
   /* ---------- pantalla de ingreso ---------- */
+  /* ---------- ingreso: "El conocimiento se transforma cuando lo vives" ----------
+   * Solo cambia la presentación. Se conservan los campos (ljCed, ljMail, ljName), las validaciones,
+   * LJ.Auth.login, la sesión y la navegación posterior.
+   */
   function viewLogin() {
     document.title = 'GECA Learning Journeys';
     clearTheme();
     app.innerHTML =
-      '<main class="lj-login">' +
-      '<div class="lj-login__art" aria-hidden="true">' + pathArt() + '<p class="lj-login__quote"><span>GECA Creativo</span>Un espacio donde las organizaciones transforman sus conocimientos en experiencias de aprendizaje.</p></div>' +
-      '<section class="lj-login__card">' +
-      '<a href="../" class="lj-back">' + I('arrowLeft') + ' gecacreativo.com</a>' +
-      '<img class="lj-login__logo" src="../Logo%20GECA.png" alt="GECA Creativo">' +
-      '<p class="lj-eyebrow">GECA Learning Journeys</p><h1 class="lj-h1">Aprender también puede ser un viaje.</h1>' +
-      '<p class="lj-lead">Ingresa para comenzar o continuar tu recorrido de aprendizaje.</p>' +
-      (PREVIEW ? previewForm() : loginForm()) + '</section></main>';
+      '<main class="lj-gate">' +
+      '<div class="lj-gate__bg" aria-hidden="true"><span class="lj-blob lj-blob--coral"></span><span class="lj-blob lj-blob--mint"></span><span class="lj-blob lj-blob--sun"></span></div>' +
+      '<header class="lj-gate__top">' +
+        '<a class="lj-gate__brand" href="../" aria-label="GECA Creativo, ir a gecacreativo.com"><img src="../Logo%20GECA.png" alt="GECA Creativo"></a>' +
+        '<a href="../" class="lj-gate__back">' + I('arrowLeft') + '<span>gecacreativo.com</span></a>' +
+      '</header>' +
+      '<section class="lj-gate__intro" aria-labelledby="ljGateTitle">' +
+        '<p class="lj-gate__tag lj-in" style="--d:1"><i></i>GECA Learning Journeys</p>' +
+        '<h1 id="ljGateTitle" class="lj-gate__title lj-in" style="--d:2">El conocimiento se transforma cuando <em>lo vives.</em></h1>' +
+        '<p class="lj-gate__lead lj-in" style="--d:3">Explora nuevas ideas, descubre habilidades y construye tu propio camino de aprendizaje.</p>' +
+      '</section>' +
+      '<figure class="lj-gate__art" aria-hidden="true">' + journeyWide() + journeyArt() + '</figure>' +
+      '<section class="lj-gate__card lj-in" style="--d:4" aria-labelledby="ljGateHello">' +
+        '<div class="lj-gate__cardtop"><span class="lj-gate__wave">👋</span><span class="lj-gate__steps"><i></i><i></i><i></i></span></div>' +
+        '<h2 id="ljGateHello">¡Qué bueno tenerte aquí!</h2>' +
+        '<p class="lj-gate__sub">' + (PREVIEW ? 'Recorre el curso como lo verá un participante.' : 'Ingresa para continuar tu recorrido de aprendizaje.') + '</p>' +
+        (PREVIEW ? previewForm() : loginForm()) +
+      '</section>' +
+      '<p class="lj-gate__foot lj-in" style="--d:6">Aprender también puede ser un viaje · <b>GECA Creativo</b></p>' +
+      '</main>';
     var f = document.getElementById('ljLogin'), err = document.getElementById('ljErr');
+    var idle = '<span>Comenzar mi recorrido</span>' + I('arrowRight');
+    // estados visuales de los campos (válido / con error)
+    f.querySelectorAll('.lj-field input').forEach(function (inp) {
+      var box = inp.closest('.lj-field');
+      var check = function () {
+        var v = inp.value.trim(), ok = inp.id === 'ljCed' ? v.replace(/[^0-9]/g, '').length >= 5 : inp.id === 'ljMail' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : v.length >= 2;
+        box.classList.toggle('is-filled', v.length > 0); box.classList.toggle('is-ok', ok); box.classList.remove('is-bad');
+      };
+      if (inp.id === 'ljCed') inp.addEventListener('input', function () { var c = inp.value.replace(/[^0-9]/g, ''); if (c !== inp.value) inp.value = c; });
+      inp.addEventListener('input', function () { check(); if (err.textContent) err.textContent = ''; }); inp.addEventListener('blur', check);
+    });
+    var mark = function (id) { var n = document.getElementById(id); if (n) { n.closest('.lj-field').classList.add('is-bad'); n.focus(); } };
     f.onsubmit = function (e) {
       e.preventDefault();
-      err.textContent = '';
+      err.textContent = ''; f.classList.remove('is-shake');
       var btn = f.querySelector('button[type=submit]');
       var done = function () { go(J.state.startedAt ? '#/inicio' : '#/bienvenida'); };
-      var fail = function (x) { btn.disabled = false; btn.innerHTML = I('arrowRight') + '<span>Entrar a mi recorrido</span>'; err.textContent = x.message; };
+      var fail = function (x) { btn.disabled = false; btn.classList.remove('is-loading'); btn.innerHTML = idle; err.textContent = x.message; void f.offsetWidth; f.classList.add('is-shake'); };
+      var loading = function () { btn.disabled = true; btn.classList.add('is-loading'); btn.innerHTML = '<span class="lj-spin" aria-hidden="true"></span><span>Validando tu ingreso…</span>'; };
       if (PREVIEW) {
         var name = document.getElementById('ljName').value.trim();
-        if (name.length < 2) { err.textContent = 'Escribe un nombre de al menos 2 letras.'; return; }
+        if (name.length < 2) { err.textContent = 'Escribe un nombre de al menos 2 letras.'; mark('ljName'); return; }
         session = { name: name, mode: 'local' }; savePreviewSession(session);
-        startJourney().then(done, fail); return;
+        loading(); startJourney().then(done, fail); return;
       }
       var ced = document.getElementById('ljCed').value.replace(/[^0-9]/g, ''), mail = document.getElementById('ljMail').value.trim();
-      if (ced.length < 5) { err.textContent = 'Escribe tu número de cédula (solo números).'; document.getElementById('ljCed').focus(); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = 'Escribe un correo electrónico válido.'; document.getElementById('ljMail').focus(); return; }
-      btn.disabled = true; btn.innerHTML = I('refresh') + '<span>Validando…</span>';
+      if (ced.length < 5) { err.textContent = 'Escribe tu número de cédula (solo números).'; mark('ljCed'); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = 'Escribe un correo electrónico válido.'; mark('ljMail'); return; }
+      loading();
       LJ.Auth.login(ced, mail).then(function () { session = { name: '', mode: 'remote' }; return startJourney(); })
         .then(done).catch(function (x) { LJ.Auth.logout().catch(function () {}); session = null; J = null; fail(x); });
     };
   }
+  function gateField(id, label, attrs, icon) {
+    return '<div class="lj-field"><label for="' + id + '">' + label + '</label><div class="lj-field__box">' + icon +
+      '<input id="' + id + '" ' + attrs + '><span class="lj-field__ok" aria-hidden="true">' + I('check') + '</span></div></div>';
+  }
+  var ICON_ID = '<svg class="lj-field__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg>';
+  var ICON_MAIL = '<svg class="lj-field__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>';
+  var ICON_USER = '<svg class="lj-field__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/></svg>';
   function loginForm() {
-    return '<form id="ljLogin" class="lj-form" novalidate>' +
-      '<label for="ljCed">Número de cédula</label><input id="ljCed" inputmode="numeric" autocomplete="off" placeholder="Solo números" required maxlength="15">' +
-      '<label for="ljMail">Correo electrónico</label><input id="ljMail" type="email" autocomplete="email" placeholder="tucorreo@empresa.com" required maxlength="160">' +
-      '<button class="lj-btn lj-btn--primary lj-btn--block" type="submit">' + I('arrowRight') + '<span>Entrar a mi recorrido</span></button>' +
+    return '<form id="ljLogin" class="lj-gate__form" novalidate>' +
+      gateField('ljCed', 'Número de cédula', 'inputmode="numeric" autocomplete="off" placeholder="Solo números" required maxlength="15"', ICON_ID) +
+      gateField('ljMail', 'Correo electrónico', 'type="email" autocomplete="email" placeholder="tucorreo@empresa.com" required maxlength="160"', ICON_MAIL) +
+      '<button class="lj-gate__btn" type="submit"><span>Comenzar mi recorrido</span>' + I('arrowRight') + '</button>' +
       '<p class="lj-err" id="ljErr" role="alert"></p>' +
-      '<p class="lj-login__help">' + I('info') + '<span>Usa la cédula y el correo registrados por tu organización. Si no puedes ingresar, comunícate con el área de Talento Humano o SST de tu empresa.</span></p></form>';
+      '<p class="lj-gate__help">' + I('info') + '<span>Utiliza los datos registrados por tu organización. Si necesitas ayuda para ingresar, comunícate con tu equipo de Talento Humano.</span></p></form>';
   }
   function previewForm() {
-    return '<form id="ljLogin" class="lj-form" novalidate>' +
-      '<div class="lj-alert">' + I('info') + '<span><strong>Vista previa de GECA.</strong> Recorre el curso sin cuenta. El avance se guarda solo en este navegador y no aparece en los reportes.</span></div>' +
-      '<label for="ljName">Nombre para la vista previa</label><input id="ljName" autocomplete="name" placeholder="Ej.: Equipo GECA" required maxlength="60">' +
-      '<button class="lj-btn lj-btn--primary lj-btn--block" type="submit">' + I('arrowRight') + '<span>Entrar a mi recorrido</span></button>' +
+    return '<form id="ljLogin" class="lj-gate__form" novalidate>' +
+      '<div class="lj-gate__note">' + I('info') + '<span><strong>Vista previa de GECA.</strong> Recorre el curso sin cuenta. El avance se guarda solo en este navegador y no aparece en los reportes.</span></div>' +
+      gateField('ljName', 'Nombre para la vista previa', 'autocomplete="name" placeholder="Ej.: Equipo GECA" required maxlength="60"', ICON_USER) +
+      '<button class="lj-gate__btn" type="submit"><span>Comenzar mi recorrido</span>' + I('arrowRight') + '</button>' +
       '<p class="lj-err" id="ljErr" role="alert"></p></form>';
   }
 
-  function pathArt() {
-    return '<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF888F"/><stop offset="1" stop-color="#FFEF8F"/></linearGradient></defs>' +
-      '<path class="lj-art-path" d="M40 560 C 160 520, 60 420, 180 380 S 340 300, 240 220 S 120 120, 300 60" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>' +
-      '<circle cx="40" cy="560" r="14" fill="#FF888F"/><circle cx="180" cy="380" r="12" fill="#FFEF8F"/><circle cx="240" cy="220" r="12" fill="#8FD3C0"/><circle cx="300" cy="60" r="18" fill="#FFEF8F" stroke="#211C1D" stroke-width="4"/></svg>';
+  /* Ilustración protagonista: un paisaje abstracto con un camino que se ilumina y cuatro estaciones
+   * (punto de partida · descubrir · comprender · transformar). SVG puro, sin librerías. */
+  function journeyArt() {
+    var road = 'M70 452 C 170 452, 190 372, 268 360 S 392 384, 420 300 S 392 196, 486 168 S 610 150, 612 70';
+    return '<svg class="lj-journey lj-journey--card" viewBox="0 0 680 520" role="presentation">' +
+      '<defs>' +
+        '<linearGradient id="jgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#FFE9E2"/></linearGradient>' +
+        '<linearGradient id="jgRoad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF888F"/><stop offset=".55" stop-color="#FFB27A"/><stop offset="1" stop-color="#FFE27A"/></linearGradient>' +
+        '<linearGradient id="jgHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFEBDD"/><stop offset="1" stop-color="#9FDCC8"/></linearGradient>' +
+        '<linearGradient id="jgHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD3CF"/><stop offset="1" stop-color="#FFB8B5"/></linearGradient>' +
+        '<radialGradient id="jgGlow"><stop offset="0" stop-color="#FFEF8F" stop-opacity=".95"/><stop offset="1" stop-color="#FFEF8F" stop-opacity="0"/></radialGradient>' +
+        '<filter id="jgSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>' +
+      '</defs>' +
+      '<rect x="18" y="18" width="644" height="484" rx="44" fill="url(#jgSky)"/>' +
+      // sol y nubes
+      '<g class="lj-j-float lj-j-f1"><circle cx="560" cy="96" r="58" fill="url(#jgGlow)"/><circle cx="560" cy="96" r="30" fill="#FFEF8F"/></g>' +
+      '<g class="lj-j-float lj-j-f2" fill="#fff" opacity=".9"><rect x="96" y="92" width="120" height="30" rx="15"/><rect x="130" y="74" width="62" height="30" rx="15"/></g>' +
+      '<g class="lj-j-float lj-j-f3" fill="#fff" opacity=".75"><rect x="300" y="64" width="92" height="24" rx="12"/></g>' +
+      // colinas por capas (profundidad)
+      '<path class="lj-j-layer lj-j-l1" d="M18 300 C 140 240, 250 290, 360 250 S 560 200, 662 240 V 502 H 18 Z" fill="url(#jgHill2)" opacity=".75"/>' +
+      '<path class="lj-j-layer lj-j-l2" d="M18 380 C 120 330, 230 380, 330 352 S 520 300, 662 340 V 502 H 18 Z" fill="url(#jgHill1)"/>' +
+      '<path class="lj-j-layer lj-j-l3" d="M18 440 C 150 410, 260 450, 380 432 S 560 400, 662 420 V 502 H 18 Z" fill="#FFF8EE"/>' +
+      // camino: base tenue + trazo que se ilumina + puntos de recorrido
+      '<path d="' + road + '" fill="none" stroke="#211C1D" stroke-opacity=".08" stroke-width="30" stroke-linecap="round"/>' +
+      '<path class="lj-j-road" d="' + road + '" fill="none" stroke="url(#jgRoad)" stroke-width="14" stroke-linecap="round" pathLength="1"/>' +
+      '<path class="lj-j-dash" d="' + road + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 16" opacity=".9"/>' +
+      // viajero que recorre el camino
+      '<g class="lj-j-traveler"><circle r="15" fill="#FFEF8F" opacity=".55" filter="url(#jgSoft)"/><circle r="8" fill="#211C1D"/><circle r="3.2" fill="#FFEF8F"/>' +
+        '<animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="' + road + '" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></g>' +
+      // estaciones
+      station(70, 452, 1, '#FF888F', '<circle r="9" fill="#fff"/>') +
+      station(268, 360, 2, '#8FD8C2', '<path d="M-10 -6 h9 a3 3 0 0 1 3 3 v13 a3 3 0 0 0 -3 -3 h-9z M10 -6 h-9 a3 3 0 0 0 -3 3 v13 a3 3 0 0 1 3 -3 h9z" fill="#fff"/>') +
+      station(420, 300, 3, '#FFE27A', '<path d="M0 -11 a8 8 0 0 1 5 14 v3 h-10 v-3 a8 8 0 0 1 5 -14z" fill="#211C1D"/><rect x="-4" y="8" width="8" height="3" rx="1.5" fill="#211C1D"/>') +
+      station(612, 70, 4, '#211C1D', '<path d="M-5 9 V-10 l13 5 -13 5" fill="none" stroke="#FFEF8F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>') +
+      // formas con personalidad
+      '<g class="lj-j-float lj-j-f2"><circle cx="150" cy="250" r="16" fill="none" stroke="#FF888F" stroke-width="5"/></g>' +
+      '<g class="lj-j-float lj-j-f3"><rect x="520" y="300" width="54" height="18" rx="9" fill="#8FD8C2" transform="rotate(-18 547 309)"/></g>' +
+      '<g class="lj-j-float lj-j-f1"><path d="M340 180 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#211C1D"/></g>' +
+      '<g class="lj-j-float lj-j-f2"><path d="M200 430 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FF888F"/></g>' +
+    '</svg>';
+  }
+  /* Versión panorámica (escritorio): el paisaje ocupa todo el ancho y el camino termina en la tarjeta de acceso. */
+  function journeyWide() {
+    var road = 'M40 548 C 170 540, 230 452, 360 440 S 520 420, 610 384 S 720 318, 800 300 S 930 262, 1040 250';
+    var sym = function (n) { return [
+      '<circle r="9" fill="#fff"/>',
+      '<path d="M-10 -6 h9 a3 3 0 0 1 3 3 v13 a3 3 0 0 0 -3 -3 h-9z M10 -6 h-9 a3 3 0 0 0 -3 3 v13 a3 3 0 0 1 3 -3 h9z" fill="#fff"/>',
+      '<path d="M0 -11 a8 8 0 0 1 5 14 v3 h-10 v-3 a8 8 0 0 1 5 -14z" fill="#211C1D"/><rect x="-4" y="8" width="8" height="3" rx="1.5" fill="#211C1D"/>',
+      '<path d="M-5 9 V-10 l13 5 -13 5" fill="none" stroke="#FFEF8F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'][n]; };
+    return '<svg class="lj-journey lj-journey--wide" viewBox="0 0 1440 580" preserveAspectRatio="xMinYMax slice" role="presentation">' +
+      '<defs>' +
+        '<linearGradient id="jwRoad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF888F"/><stop offset=".6" stop-color="#FFB27A"/><stop offset="1" stop-color="#FFE27A"/></linearGradient>' +
+        '<linearGradient id="jwH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9D4"/><stop offset="1" stop-color="#FFC2BE"/></linearGradient>' +
+        '<linearGradient id="jwH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6EEE1"/><stop offset="1" stop-color="#A3DFCB"/></linearGradient>' +
+        '<radialGradient id="jwGlow"><stop offset="0" stop-color="#FFEF8F" stop-opacity=".9"/><stop offset="1" stop-color="#FFEF8F" stop-opacity="0"/></radialGradient>' +
+        '<filter id="jwSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>' +
+      '</defs>' +
+      '<g class="lj-j-float lj-j-f1"><circle cx="720" cy="150" r="80" fill="url(#jwGlow)"/><circle cx="720" cy="150" r="38" fill="#FFEF8F"/></g>' +
+      '<g class="lj-j-float lj-j-f2" fill="#fff" opacity=".85"><rect x="520" y="96" width="132" height="32" rx="16"/><rect x="556" y="76" width="66" height="32" rx="16"/></g>' +
+      '<path class="lj-j-layer lj-j-l1" d="M-40 360 C 200 290, 400 350, 620 312 S 1000 220, 1480 270 V 600 H -40 Z" fill="url(#jwH1)" opacity=".8"/>' +
+      '<path class="lj-j-layer lj-j-l2" d="M-40 450 C 200 398, 420 452, 640 420 S 1040 350, 1480 392 V 600 H -40 Z" fill="url(#jwH2)"/>' +
+      '<path class="lj-j-layer lj-j-l3" d="M-40 530 C 240 498, 520 548, 780 522 S 1180 478, 1480 506 V 600 H -40 Z" fill="#FFF8EE"/>' +
+      '<path d="' + road + '" fill="none" stroke="#211C1D" stroke-opacity=".08" stroke-width="32" stroke-linecap="round"/>' +
+      '<path class="lj-j-road" d="' + road + '" fill="none" stroke="url(#jwRoad)" stroke-width="15" stroke-linecap="round" pathLength="1"/>' +
+      '<path class="lj-j-dash" d="' + road + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 16" opacity=".9"/>' +
+      '<g class="lj-j-traveler"><circle r="16" fill="#FFEF8F" opacity=".55" filter="url(#jwSoft)"/><circle r="8" fill="#211C1D"/><circle r="3.2" fill="#FFEF8F"/>' +
+        '<animateMotion dur="11s" begin="2.4s" repeatCount="indefinite" path="' + road + '"/></g>' +
+      station(120, 534, 1, '#FF888F', sym(0)) + station(360, 440, 2, '#8FD8C2', sym(1)) + station(610, 384, 3, '#FFE27A', sym(2)) + station(800, 300, 4, '#211C1D', sym(3)) +
+      '<g class="lj-j-float lj-j-f2"><circle cx="250" cy="372" r="18" fill="none" stroke="#FF888F" stroke-width="5"/></g>' +
+      '<g class="lj-j-float lj-j-f3"><path d="M480 300 l7 16 16 7 -16 7 -7 16 -7 -16 -16 -7 16 -7z" fill="#211C1D"/></g>' +
+      '<g class="lj-j-float lj-j-f1"><path d="M210 500 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FF888F"/></g>' +
+      '<g class="lj-j-float lj-j-f3"><rect x="660" y="470" width="58" height="18" rx="9" fill="#8FD8C2" transform="rotate(-16 689 479)"/></g>' +
+    '</svg>';
+  }
+  function station(x, y, n, color, glyph) {
+    return '<g class="lj-j-station" style="--n:' + n + '" transform="translate(' + x + ' ' + y + ')">' +
+      '<ellipse cx="0" cy="22" rx="24" ry="6" fill="#211C1D" opacity=".1"/>' +
+      '<g class="lj-j-pop"><circle r="26" fill="' + color + '"/><circle r="26" fill="none" stroke="#fff" stroke-width="5"/>' + glyph + '</g></g>';
   }
 
   /* ---------- bienvenida ---------- */

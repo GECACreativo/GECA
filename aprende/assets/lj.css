@@ -61,22 +61,8 @@ a{color:inherit}
 .lj-geca-foot a{color:inherit}
 
 /* ingreso (plataforma) */
-.lj-login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--g-ink);font-family:'Open Sans',sans-serif;color:var(--g-ink)}
-.lj-login__art{position:relative;overflow:hidden}
-.lj-login__art svg{position:absolute;inset:0;width:100%;height:100%}
-.lj-login__art::after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,var(--g-ink) 55%)}
-.lj-login__quote{z-index:1;position:absolute;left:2.5rem;bottom:2.5rem;right:2.5rem;color:#fff;font-family:var(--g-font);font-weight:800;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.15;letter-spacing:-.01em}
-.lj-login__quote span{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g-coral);margin-bottom:.6rem}
 .lj-art-path{animation:lj-dash 30s linear infinite}
 @keyframes lj-dash{to{stroke-dashoffset:-480}}
-.lj-login__card{background:var(--g-cream);display:flex;flex-direction:column;justify-content:center;padding:3rem clamp(1.5rem,6vw,5rem);border-radius:32px 0 0 32px;position:relative}
-.lj-login__card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--g-grad);border-radius:32px 0 0 0}
-.lj-login__logo{height:92px;width:auto;max-width:none;align-self:flex-start;object-fit:contain;margin:1.4rem 0 1rem}
-.lj-login .lj-h1{font-family:var(--g-font);font-weight:900}
-.lj-login .lj-eyebrow{font-family:var(--g-font);color:#D8545E}
-.lj-login .lj-lead{color:var(--g-gray)}
-.lj-login .lj-btn--primary{background:var(--g-ink);color:#fff;font-family:var(--g-font);text-transform:none;letter-spacing:0}
-.lj-login .lj-btn--primary .lj-ic{color:var(--g-yellow)}
 .lj-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--g-gray);text-decoration:none}
 .lj-form{display:flex;flex-direction:column;gap:.6rem;max-width:420px;margin-top:.5rem}
 .lj-form label{font-family:var(--g-font);font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--g-gray)}
@@ -110,8 +96,6 @@ a{color:inherit}
 @keyframes lj-spin{to{transform:rotate(360deg)}}
 .lj-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:var(--g-font);color:var(--g-gray)}
 .lj-loading .lj-ic{animation:lj-spin 1s linear infinite}
-.lj-login__help{display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem;color:var(--g-gray);margin:.3rem 0 0}
-.lj-login__help .lj-ic{margin-top:.15rem}
 
 /* ============================================================
    3. COMPONENTES DEL CURSO
@@ -605,11 +589,6 @@ a{color:inherit}
   .lj-detail__grid{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .lj-login{grid-template-columns:1fr}
-  .lj-login__art{display:none}
-  .lj-login__card{border-radius:0;padding:2rem 1.3rem}
-  .lj-login__card::before{border-radius:0}
-  .lj-login__logo{height:76px}
   .lj-geca__in{gap:.5rem;padding:.4rem .8rem;min-height:56px}
   .lj-geca__brand img{height:40px}
   .lj-geca__name{padding-left:.5rem}
