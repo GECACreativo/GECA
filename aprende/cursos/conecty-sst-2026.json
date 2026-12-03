@@ -56,7 +56,7 @@
     "Módulo 5: las 11 preguntas son textuales del documento de Conecty.",
     "Criterio definido por Conecty: aprobación con 85 % y 2 intentos en las 5 evaluaciones.",
     "Ruta de refuerzo: guía integral y evaluación integral de 17 preguntas construidas por GECA a partir del documento de Conecty (requieren validación). Criterio: 85 % y 2 intentos.",
-    "Versión 4: Módulos 1 y 4 y la ruta de refuerzo se ampliaron con el documento oficial de políticas (Política de SST con SG-SST y PESV; Prevención del consumo de alcohol, tabaco y SPA; Prevención del acoso laboral). El documento está firmado por la razón social de la empresa; por decisión de GECA el curso solo usa el nombre Conecty. Nuevas lecciones m1-l7, m1-l8 y m4-l8; 2 preguntas nuevas en el Módulo 1 (9 en total), 1 en el Módulo 4 (8) y 2 en el refuerzo (17). Requieren validación de Conecty."
+    "Políticas oficiales (documento entregado por GECA el 3-dic-2026): Política de SST (SG-SST y PESV), Prevención del consumo de alcohol, tabaco y SPA y Prevención del acoso laboral. Por decisión de GECA se integran en el Módulo 1 para fortalecer el conocimiento de las políticas; el documento está firmado por la razón social de la empresa y el curso solo usa el nombre Conecty. Lecciones m1-l7, m1-l8 y m1-l9; el Módulo 1 tiene 10 preguntas, el Módulo 4 vuelve a 7 y el refuerzo tiene 17. Requieren validación de Conecty."
   ],
   "badges": [
     {
@@ -100,7 +100,7 @@
           "number": 1,
           "title": "Nuestro norte en 2026: objetivos y políticas",
           "experience": "Las reglas del juego",
-          "objective": "Reconocer las cuatro políticas clave de SST de Conecty y relacionarlas con tu comportamiento cotidiano.",
+          "objective": "Fortalecer el conocimiento de las políticas de SST de Conecty —Seguridad y Salud en el Trabajo, prevención del consumo de alcohol, tabaco y SPA, prevención del acoso laboral y desconexión laboral y seguridad vial— y relacionarlas con tu comportamiento cotidiano.",
           "lessons": [
             {
               "id": "m1-l1",
@@ -205,7 +205,7 @@
                       "sections": [
                         {
                           "label": "Qué dice",
-                          "text": "Garantizamos espacios dignos, respetuosos e inclusivos (alineados con la Ley 1010 de 2006, Ley 2365 de 2024 y el Decreto 1040 de 2026), respaldados por nuestro Comité de Convivencia Laboral."
+                          "text": "Garantizamos espacios dignos, respetuosos e inclusivos, libres de acoso en cualquiera de sus formas (alineados con la Ley 1010 de 2006, Ley 2365 de 2024 y el Decreto 1040 de 2026), respaldados por nuestro Comité de Convivencia Laboral. Sus principios: ambiente seguro, cero tolerancia, confidencialidad, igualdad y equidad, y prevención activa."
                         },
                         {
                           "label": "Por qué existe",
@@ -398,6 +398,141 @@
               ]
             },
             {
+              "id": "m1-l9",
+              "title": "Nuestra Política de Prevención del Acoso Laboral",
+              "kind": "explore",
+              "minutes": 7,
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "<p>Conecty está comprometida con un entorno laboral <strong>sano, seguro y libre de acoso en cualquiera de sus formas</strong>, en cumplimiento de la Ley 1010 de 2006 y demás legislación aplicable. La política busca <strong>prevenir, abordar y sancionar</strong> el acoso laboral y aplica a empleados, contratistas, proveedores y demás partes interesadas, en todas las actividades dentro o fuera de las instalaciones, incluidas las que se realizan en representación de la empresa.</p><p>Para la política, el acoso laboral es cualquier conducta <strong>persistente y demostrable</strong> que tenga como propósito o efecto generar miedo, intimidación, terror o angustia, o menoscabar la dignidad o la integridad física o psicológica de un colaborador. Incluye actos de hostigamiento, agresión, discriminación o abuso de poder. En el Módulo 4 profundizarás en sus modalidades y en la ruta para reportarlo.</p>"
+                },
+                {
+                  "type": "cards",
+                  "id": "principios-acoso",
+                  "required": true,
+                  "instructions": "Abre los 5 principios rectores para continuar",
+                  "cards": [
+                    {
+                      "icon": "shield",
+                      "title": "Ambiente seguro",
+                      "teaser": "Libre de acoso",
+                      "sections": [
+                        {
+                          "label": "Qué significa",
+                          "text": "Garantizar un lugar de trabajo libre de conductas de acoso laboral."
+                        }
+                      ]
+                    },
+                    {
+                      "icon": "x",
+                      "title": "Cero tolerancia",
+                      "teaser": "Rechazo y sanción",
+                      "sections": [
+                        {
+                          "label": "Qué significa",
+                          "text": "Rechazar y sancionar cualquier forma de acoso laboral."
+                        }
+                      ]
+                    },
+                    {
+                      "icon": "lock",
+                      "title": "Confidencialidad",
+                      "teaser": "Reserva",
+                      "sections": [
+                        {
+                          "label": "Qué significa",
+                          "text": "Manejar de manera reservada todas las denuncias e investigaciones relacionadas con el acoso laboral."
+                        }
+                      ]
+                    },
+                    {
+                      "icon": "handshake",
+                      "title": "Igualdad y equidad",
+                      "teaser": "Trato justo",
+                      "sections": [
+                        {
+                          "label": "Qué significa",
+                          "text": "Asegurar un trato justo e imparcial en todos los procesos relacionados con esta política."
+                        }
+                      ]
+                    },
+                    {
+                      "icon": "hand",
+                      "title": "Prevención activa",
+                      "teaser": "Participación de todos",
+                      "sections": [
+                        {
+                          "label": "Qué significa",
+                          "text": "Fomentar la participación de todos los colaboradores en actividades de prevención y sensibilización."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "compare",
+                  "columns": [
+                    {
+                      "title": "Conecty se compromete a",
+                      "icon": "building",
+                      "items": [
+                        "Implementar actividades de sensibilización, capacitación y promoción del respeto y la tolerancia.",
+                        "Contar con un Comité de Convivencia Laboral que atienda, prevenga y gestione oportunamente los casos.",
+                        "Establecer canales de denuncia claros y confidenciales.",
+                        "Evaluar todas las denuncias de forma objetiva, imparcial y respetando los derechos de las partes.",
+                        "Aplicar medidas disciplinarias conforme al Reglamento Interno de Trabajo.",
+                        "Proteger de cualquier represalia a quien reporte un caso de acoso."
+                      ]
+                    },
+                    {
+                      "title": "Tú, como colaborador, te comprometes a",
+                      "icon": "user",
+                      "items": [
+                        "Conocer y cumplir esta política en todas sus disposiciones.",
+                        "Mantener un comportamiento ético y respetuoso con tus compañeros.",
+                        "Participar activamente en las actividades de sensibilización y prevención.",
+                        "Reportar cualquier conducta que consideres acoso laboral por los canales establecidos."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "keypoint",
+                  "icon": "shield",
+                  "title": "Reportar es seguro",
+                  "text": "La política protege a quienes reportan casos de acoso de cualquier forma de represalia, y todas las denuncias se manejan con reserva."
+                },
+                {
+                  "type": "scenarios",
+                  "id": "acoso-politica-situaciones",
+                  "required": true,
+                  "items": [
+                    {
+                      "situation": "Una compañera quiere reportar una situación de acoso, pero teme que la cambien de área como represalia.",
+                      "options": [
+                        "La política no dice nada sobre represalias.",
+                        "La política protege a quien reporta de cualquier forma de represalia.",
+                        "Solo está protegida si tiene un testigo."
+                      ],
+                      "correct": 1,
+                      "feedback": "Uno de los compromisos de la empresa es la protección al denunciante frente a cualquier forma de represalia."
+                    },
+                    {
+                      "situation": "Durante una investigación, alguien del equipo comenta los detalles de una denuncia en el chat grupal.",
+                      "options": [
+                        "Va en contra del principio de confidencialidad.",
+                        "Es válido si la denuncia ya fue presentada.",
+                        "Solo importa si lo hace un jefe."
+                      ],
+                      "correct": 0,
+                      "feedback": "El principio de confidencialidad exige manejar de manera reservada todas las denuncias e investigaciones."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "m1-l3",
               "title": "Las políticas en acción",
               "kind": "practice",
@@ -461,6 +596,26 @@
                       ],
                       "correct": 0,
                       "feedback": "La Política Integral de SST compromete a la organización con la identificación de peligros y la mejora continua. Tú también participas reconociéndolos y reportándolos."
+                    },
+                    {
+                      "situation": "Un contratista que trabaja en la sede cree que las normas de seguridad de Conecty no le aplican.",
+                      "options": [
+                        "Política Integral de SST",
+                        "Prevención del acoso laboral y sexual / Entornos libres de violencia",
+                        "Ninguna: solo aplica a empleados"
+                      ],
+                      "correct": 0,
+                      "feedback": "La Política de SST aplica a trabajadores, contratistas, subcontratistas y demás partes interesadas."
+                    },
+                    {
+                      "situation": "Un compañero teme reportar una situación de acoso por posibles represalias.",
+                      "options": [
+                        "Prevención del consumo de alcohol, tabaco y SPA",
+                        "Prevención del acoso laboral y sexual / Entornos libres de violencia",
+                        "Desconexión laboral y seguridad vial"
+                      ],
+                      "correct": 1,
+                      "feedback": "La política de prevención del acoso laboral protege a quien reporta de cualquier forma de represalia."
                     }
                   ]
                 }
@@ -487,7 +642,8 @@
                         "Cumplir la normativa vigente en SST.",
                         "Garantizar espacios dignos, respetuosos e inclusivos, respaldados por el Comité de Convivencia Laboral.",
                         "Respetar tus tiempos de descanso fuera de la jornada laboral.",
-                        "Destinar los recursos humanos, físicos y financieros necesarios para el SG-SST y el PESV."
+                        "Destinar los recursos humanos, físicos y financieros necesarios para el SG-SST y el PESV.",
+                        "Contar con canales de denuncia claros y confidenciales y proteger de represalias a quien reporte una situación de acoso."
                       ]
                     },
                     {
@@ -498,7 +654,8 @@
                         "No trabajar bajo los efectos de alcohol o sustancias psicoactivas.",
                         "Actuar con prudencia absoluta en tus desplazamientos laborales y en el trayecto casa-oficina.",
                         "Actuar preventivamente ante los nuevos retos laborales, como la desconexión digital y la ergonomía híbrida.",
-                        "Cumplir las normas y procedimientos de seguridad y notificar oportunamente las condiciones que puedan generar consecuencias."
+                        "Cumplir las normas y procedimientos de seguridad y notificar oportunamente las condiciones que puedan generar consecuencias.",
+                        "Conocer y cumplir las políticas, y reportar por los canales establecidos cualquier conducta que consideres acoso laboral."
                       ]
                     }
                   ]
@@ -526,17 +683,17 @@
                     {
                       "icon": "shield",
                       "title": "Política Integral de SST",
-                      "text": "Identificación de peligros, mejora continua y cumplimiento normativo."
+                      "text": "SG-SST y PESV: identificación de peligros, mejora continua y cumplimiento normativo. Aplica también a contratistas."
                     },
                     {
                       "icon": "nocup",
                       "title": "Alcohol, tabaco y SPA",
-                      "text": "Cero tolerancia al trabajo bajo sus efectos."
+                      "text": "Cero tolerancia: ni consumo, ni porte, ni venta en el trabajo. Oponerse a las pruebas es falta grave."
                     },
                     {
                       "icon": "handshake",
                       "title": "Acoso laboral y sexual",
-                      "text": "Espacios dignos, respetuosos e inclusivos, con el respaldo del Comité de Convivencia Laboral."
+                      "text": "Cero tolerancia, confidencialidad y protección a quien reporta, con el respaldo del Comité de Convivencia Laboral."
                     },
                     {
                       "icon": "moon",
@@ -653,6 +810,16 @@
                       ],
                       "correct": 0,
                       "feedback": "La oposición a las inspecciones o a la toma de muestras, la alteración de las pruebas y la inasistencia a las actividades de formación se consideran falta grave."
+                    },
+                    {
+                      "prompt": "¿Qué principio de la Política de Prevención del Acoso Laboral obliga a manejar de manera reservada las denuncias e investigaciones?",
+                      "options": [
+                        "Prevención activa.",
+                        "Confidencialidad.",
+                        "Cero tolerancia."
+                      ],
+                      "correct": 1,
+                      "feedback": "El principio de confidencialidad establece que todas las denuncias e investigaciones se manejan de manera reservada."
                     }
                   ]
                 }
@@ -1959,114 +2126,6 @@
               ]
             },
             {
-              "id": "m4-l8",
-              "title": "Nuestra Política de Prevención del Acoso Laboral",
-              "kind": "explore",
-              "minutes": 7,
-              "blocks": [
-                {
-                  "type": "text",
-                  "html": "<p>Conecty está comprometida con un entorno laboral <strong>sano, seguro y libre de acoso en cualquiera de sus formas</strong>, en cumplimiento de la Ley 1010 de 2006 y demás legislación aplicable. La política aplica a empleados, contratistas, proveedores y demás partes interesadas, en todas las actividades dentro o fuera de las instalaciones, incluidas las que se realizan en representación de la empresa.</p>"
-                },
-                {
-                  "type": "cards",
-                  "id": "principios-acoso",
-                  "required": true,
-                  "instructions": "Abre los 5 principios rectores para continuar",
-                  "cards": [
-                    {
-                      "icon": "shield",
-                      "title": "Ambiente seguro",
-                      "teaser": "Libre de acoso",
-                      "sections": [
-                        {
-                          "label": "Qué significa",
-                          "text": "Garantizar un lugar de trabajo libre de conductas de acoso laboral."
-                        }
-                      ]
-                    },
-                    {
-                      "icon": "x",
-                      "title": "Cero tolerancia",
-                      "teaser": "Rechazo y sanción",
-                      "sections": [
-                        {
-                          "label": "Qué significa",
-                          "text": "Rechazar y sancionar cualquier forma de acoso laboral."
-                        }
-                      ]
-                    },
-                    {
-                      "icon": "lock",
-                      "title": "Confidencialidad",
-                      "teaser": "Reserva",
-                      "sections": [
-                        {
-                          "label": "Qué significa",
-                          "text": "Manejar de manera reservada todas las denuncias e investigaciones relacionadas con el acoso laboral."
-                        }
-                      ]
-                    },
-                    {
-                      "icon": "handshake",
-                      "title": "Igualdad y equidad",
-                      "teaser": "Trato justo",
-                      "sections": [
-                        {
-                          "label": "Qué significa",
-                          "text": "Asegurar un trato justo e imparcial en todos los procesos relacionados con esta política."
-                        }
-                      ]
-                    },
-                    {
-                      "icon": "hand",
-                      "title": "Prevención activa",
-                      "teaser": "Participación de todos",
-                      "sections": [
-                        {
-                          "label": "Qué significa",
-                          "text": "Fomentar la participación de todos los colaboradores en actividades de prevención y sensibilización."
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "compare",
-                  "columns": [
-                    {
-                      "title": "Conecty se compromete a",
-                      "icon": "building",
-                      "items": [
-                        "Implementar actividades de sensibilización, capacitación y promoción del respeto y la tolerancia.",
-                        "Contar con un Comité de Convivencia Laboral que atienda, prevenga y gestione oportunamente los casos.",
-                        "Establecer canales de denuncia claros y confidenciales.",
-                        "Evaluar todas las denuncias de forma objetiva, imparcial y respetando los derechos de las partes.",
-                        "Aplicar medidas disciplinarias conforme al Reglamento Interno de Trabajo.",
-                        "Proteger de cualquier represalia a quien reporte un caso de acoso."
-                      ]
-                    },
-                    {
-                      "title": "Tú, como colaborador, te comprometes a",
-                      "icon": "user",
-                      "items": [
-                        "Conocer y cumplir esta política en todas sus disposiciones.",
-                        "Mantener un comportamiento ético y respetuoso con tus compañeros.",
-                        "Participar activamente en las actividades de sensibilización y prevención.",
-                        "Reportar cualquier conducta que consideres acoso laboral por los canales establecidos."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "keypoint",
-                  "icon": "shield",
-                  "title": "Reportar es seguro",
-                  "text": "La política protege a quienes reportan casos de acoso de cualquier forma de represalia, y todas las denuncias se manejan con reserva."
-                }
-              ]
-            },
-            {
               "id": "m4-l2",
               "title": "Las seis modalidades",
               "kind": "explore",
@@ -2525,16 +2584,6 @@
                       ],
                       "correct": 1,
                       "feedback": "El Comité hace seguimiento a los acuerdos y, si no hay conciliación o la conducta persiste, remite el caso a la alta dirección."
-                    },
-                    {
-                      "prompt": "¿Qué principio de la Política de Prevención del Acoso Laboral obliga a manejar de manera reservada las denuncias e investigaciones?",
-                      "options": [
-                        "Prevención activa.",
-                        "Confidencialidad.",
-                        "Cero tolerancia."
-                      ],
-                      "correct": 1,
-                      "feedback": "El principio de confidencialidad establece que todas las denuncias e investigaciones se manejan de manera reservada."
                     }
                   ]
                 }
@@ -2817,6 +2866,10 @@
             {
               "title": "Tu parte en la política de SST",
               "text": "Cumplir las normas y procedimientos de seguridad y notificar oportunamente las condiciones que puedan generar consecuencias para los empleados y la organización. En la vía, la formación se dirige a todos los actores viales: peatones, pasajeros, ciclistas y conductores."
+            },
+            {
+              "title": "Política de Prevención del Acoso Laboral",
+              "text": "Ambiente seguro, cero tolerancia, confidencialidad, igualdad y equidad, y prevención activa. Quien reporta un caso queda protegido de cualquier represalia."
             }
           ]
         },
@@ -2928,10 +2981,6 @@
               "text": "Violencia física o moral, expresiones verbales injuriosas, burlas sobre la apariencia física o descalificación profesional humillante frente a compañeros."
             },
             {
-              "title": "Principios de nuestra política",
-              "text": "Ambiente seguro, cero tolerancia, confidencialidad, igualdad y equidad, y prevención activa. Quien reporta un caso queda protegido de cualquier represalia."
-            },
-            {
               "title": "Persecución laboral",
               "text": "Conductas reiteradas o arbitrarias para inducir la renuncia (cargas excesivas injustificadas, cambios bruscos de horario o amenazas injustificadas de despido en público)."
             },
@@ -3021,6 +3070,17 @@
           ],
           "correct": 0,
           "feedback": "La política se implementa a través del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) y del Plan Estratégico de Seguridad Vial (PESV)."
+        },
+        {
+          "tag": "Las reglas del juego",
+          "prompt": "¿Qué establece la política para quien reporta un caso de acoso laboral?",
+          "options": [
+            "Debe presentar pruebas antes de reportar.",
+            "Queda protegido de cualquier forma de represalia.",
+            "Debe reportarlo solo a su jefe inmediato."
+          ],
+          "correct": 1,
+          "feedback": "La política protege a los empleados que reporten casos de acoso de cualquier forma de represalia."
         },
         {
           "tag": "Tu red de respaldo",
@@ -3164,17 +3224,6 @@
           ],
           "correct": 1,
           "feedback": "El espacio de conciliación es una reunión conjunta para promover el diálogo, establecer compromisos de convivencia y formular planes de mejora."
-        },
-        {
-          "tag": "Espacios seguros",
-          "prompt": "¿Qué establece la política para quien reporta un caso de acoso laboral?",
-          "options": [
-            "Debe presentar pruebas antes de reportar.",
-            "Queda protegido de cualquier forma de represalia.",
-            "Debe reportarlo solo a su jefe inmediato."
-          ],
-          "correct": 1,
-          "feedback": "La política protege a los empleados que reporten casos de acoso de cualquier forma de represalia."
         }
       ]
     }
