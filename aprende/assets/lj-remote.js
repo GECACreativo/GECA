@@ -65,7 +65,9 @@
     },
     logout: function () { return client().auth.signOut(); },
     myCourses: function () { return rpc('lj_my_courses'); },
-    getJourney: function (slug) { return rpc('lj_get_journey', { p_slug: slug }); }
+    getJourney: function (slug) { return rpc('lj_get_journey', { p_slug: slug }); },
+    // ¿Este participante también administra el seguimiento de su organización (o es de GECA)?
+    panelAccess: function () { return rpc('lj_my_panel_access').then(function (r) { return !!(r && r.panel); }, function () { return false; }); }
   };
 
   /* ================= RemoteStore ================= */

@@ -46,6 +46,7 @@
    * Participantes: cédula + correo (Supabase).
    * Vista previa de GECA (?vista=previa): curso desde archivo y avance solo en este navegador. */
   var PREVIEW = new URLSearchParams(location.search).get('vista') === 'previa';
+  var PANEL = false; // acceso al panel de seguimiento (administradores de la organización y GECA)
   // Borrador abierto en el constructor (mismo navegador): ?vista=previa&borrador=<curso>. Navegación libre entre lecciones.
   var DRAFT = PREVIEW ? new URLSearchParams(location.search).get('borrador') : null;
   function loadDraft() {
@@ -97,7 +98,7 @@
       var store = new LJ.RemoteStore(data.course.id);
       store.onStatus = saveStatus;
       J = new LJ.Journey(data.course, store, LJ.fromServer(data.course, data.state));
-      return J;
+      return LJ.Auth.panelAccess().then(function (ok) { PANEL = ok; return J; });
     });
   }
   /* Indicador de guardado (solo con servidor) */
@@ -116,6 +117,7 @@
       '<header class="lj-geca"><div class="lj-geca__in">' +
       '<a class="lj-geca__brand" href="#/inicio" aria-label="GECA Learning Journeys, ir a mi recorrido"><img src="../Logo%20GECA.png" alt="GECA Creativo"><span class="lj-geca__name"><b>GECA</b><span>Learning Journeys</span></span></a>' +
       '<nav class="lj-geca__nav" aria-label="Navegación principal">' + nav('#/inicio', 'map', 'Mi recorrido', 'inicio') + nav('#/logros', 'award', 'Logros y recursos', 'logros') + (J.state.reinforcement ? nav('#/refuerzo', 'book', 'Refuerzo', 'refuerzo') : '') +
+        (PANEL ? '<a href="panel/" title="Seguimiento de tu organización (ingresa con tu cuenta del Portal GECA)">' + I('clipboard') + '<span>Panel de seguimiento</span></a>' : '') +
       '<button class="lj-geca__user" id="ljUser" aria-label="Cerrar sesión de ' + esc(session.name) + '"><span class="lj-avatar">' + esc((session.name || '?').charAt(0).toUpperCase()) + '</span>' + I('logout') + '</button></nav>' +
       '</div></header>' +
       (PREVIEW ? '<div class="lj-testbar" role="note">' + I('info') + '<span><strong>' + (DRAFT ? 'Borrador del constructor' : 'Vista previa de GECA') + ':</strong> ' + (DRAFT ? 'navegación libre entre lecciones; recarga la página para ver los últimos cambios guardados.' : 'el avance se guarda solo en este navegador y no aparece en los reportes.') + '</span><button id="ljReset">Reiniciar avance</button></div>' : '') +

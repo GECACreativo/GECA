@@ -183,6 +183,11 @@
     var d = S.data, role = d ? d.viewer.role : (S.courses[0] && S.courses[0].can_see_tests ? 'geca' : 'cliente');
     return '<header class="pn-geca"><div class="pn-geca__in">' +
       '<a class="pn-geca__brand" href="../../" aria-label="GECA Creativo"><img src="../../Logo%20GECA.png" alt="GECA Creativo"><span class="pn-geca__name"><b>GECA</b><span>Learning Journeys</span></span></a>' +
+      '<nav class="pn-topnav" aria-label="Herramientas">' +
+        '<a href="./" aria-current="page">' + I('clipboard') + '<span>Seguimiento</span></a>' +
+        (role === 'geca' ? '<a href="../constructor/">' + I('construction') + '<span>Constructor</span></a>' : '') +
+        '<a href="../" title="Abre la ruta del participante (ingreso con cédula y correo)">' + I('map') + '<span>Ver el curso</span></a>' +
+      '</nav>' +
       '<div class="pn-geca__right">' +
       (S.courses.length ? '<span class="pn-role' + (role === 'geca' ? '' : ' pn-role--cliente') + '">' + (role === 'geca' ? 'Administrador GECA' : 'Administrador cliente') + '</span>' : '') +
       '<span class="pn-who">' + esc(S.user && S.user.email) + '</span>' +

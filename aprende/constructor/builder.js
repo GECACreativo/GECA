@@ -65,7 +65,8 @@
       el('a', { class: 'pn-geca__brand', href: '../../', 'aria-label': 'GECA Creativo', html: '<img src="../../Logo%20GECA.png" alt="GECA Creativo"><span class="pn-geca__name"><b>GECA</b><span>Learning Journeys</span></span>' }),
       el('nav', { class: 'bd-topnav', 'aria-label': 'Herramientas' }, [
         el('a', { href: './', 'aria-current': 'page', html: I('construction') + '<span>Constructor</span>' }),
-        el('a', { href: '../panel/', html: I('clipboard') + '<span>Seguimiento</span>' })]),
+        el('a', { href: '../panel/', html: I('clipboard') + '<span>Seguimiento</span>' }),
+        el('a', { href: '../', title: 'Abre la ruta del participante (ingreso con cédula y correo)', html: I('map') + '<span>Ver el curso</span>' })]),
       el('div', { class: 'pn-geca__right' }, [extra || null, el('span', { class: 'pn-role', text: 'Administrador GECA' }), el('span', { class: 'pn-who', text: B.user ? B.user.email : '' }),
         el('button', { class: 'pn-out', onclick: logout, html: I('logout') + '<span>Salir</span>' })])])]);
   }
