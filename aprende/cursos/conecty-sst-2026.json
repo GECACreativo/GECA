@@ -1,0 +1,2854 @@
+{
+ "schema": "lj-course@1",
+ "id": "conecty-sst-2026",
+ "version": 3,
+ "organization": {
+  "id": "conecty",
+  "name": "Conecty"
+ },
+ "title": "Programa Digital de Reinducción en Seguridad y Salud en el Trabajo 2026",
+ "shortTitle": "Reinducción SST 2026",
+ "tagline": "Un recorrido para que todos regresemos sanos y salvos a casa.",
+ "objective": "Actualizar y fortalecer la cultura de autocuidado en el entorno administrativo, asegurando que cada colaborador reconozca los peligros de su día a día, aplique los controles establecidos y actúe preventivamente ante los nuevos retos laborales.",
+ "estimatedMinutes": 90,
+ "modality": "Virtual · autogestionada",
+ "sequential": true,
+ "theme": {
+  "brand": {
+   "name": "Conecty",
+   "logo": "marcas/conecty/conecty-logo.png",
+   "logoOnDark": "marcas/conecty/conecty-logo-blanco.png"
+  },
+  "fonts": {
+   "heading": "'Quicksand', system-ui, sans-serif",
+   "body": "'Nunito Sans', system-ui, sans-serif",
+   "href": "https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
+  },
+  "colors": {
+   "primary": "#001E62",
+   "onPrimary": "#FFFFFF",
+   "accent": "#5BC2E7",
+   "accentStrong": "#00AAD5",
+   "accentSoft": "#E4F5FB",
+   "highlight": "#FFF36D",
+   "soft": "#ECEDED",
+   "bg": "#F5F6F7",
+   "text": "#1A1A1C",
+   "muted": "#55575A",
+   "accentText": "#001E62",
+   "success": "#5ECB93"
+  },
+  "buttons": "caps",
+  "motif": "line",
+  "sky": true,
+  "confetti": [
+   "#001E62",
+   "#5BC2E7",
+   "#00AAD5",
+   "#FFF36D",
+   "#5ECB93"
+  ],
+  "source": "Manual de marca Conecty 2024 (301 Studio & Casa Conceptual)"
+ },
+ "reviewNotes": [
+  "Validación jurídica pendiente antes de publicar: Reglamento Interno de Trabajo (Capítulo XIX), Decreto 1072 de 2015, Resolución 0312 de 2019, Ley 1010 de 2006, Ley 2365 de 2024, Decreto 1040 de 2026 y GTC 45, citados tal como aparecen en el documento de Conecty.",
+  "Las preguntas de evaluación y las actividades de práctica de los Módulos 1 a 4 fueron construidas por GECA a partir del documento de Conecty y requieren validación del responsable designado por Conecty.",
+  "Módulo 5: las 11 preguntas son textuales del documento de Conecty.",
+  "Criterio definido por Conecty: aprobación con 85 % y 2 intentos en las 5 evaluaciones.",
+  "Ruta de refuerzo: guía integral y evaluación integral de 15 preguntas construidas por GECA a partir del documento de Conecty (requieren validación). Criterio: 85 % y 2 intentos."
+ ],
+ "badges": [
+  {
+   "id": "explorador",
+   "name": "Explorador del bienestar",
+   "icon": "compass",
+   "description": "Completaste la Etapa 1: conoces las reglas del juego y tu red de respaldo."
+  },
+  {
+   "id": "guardian",
+   "name": "Guardián del autocuidado",
+   "icon": "shield",
+   "description": "Completaste la Etapa 2: identificas los riesgos y sabes cómo prevenirlos."
+  },
+  {
+   "id": "constructor",
+   "name": "Constructor de entornos seguros",
+   "icon": "handshake",
+   "description": "Completaste la Etapa 3: sabes reconocer y reportar el acoso laboral."
+  },
+  {
+   "id": "embajador",
+   "name": "Embajador de la seguridad",
+   "icon": "star",
+   "description": "Completaste toda la ruta de reinducción SST 2026."
+  }
+ ],
+ "stages": [
+  {
+   "id": "e1",
+   "number": 1,
+   "title": "Conozcamos nuestro compromiso con la SST",
+   "purpose": "Reconocer los compromisos de Conecty con la seguridad y salud en el trabajo, las políticas que orientan su gestión y los grupos de apoyo disponibles para proteger el bienestar de los colaboradores.",
+   "color": "#5BC2E7",
+   "ink": "#001E62",
+   "icon": "flag",
+   "badge": "explorador",
+   "modules": [
+    {
+     "id": "m1",
+     "number": 1,
+     "title": "Nuestro norte en 2026: objetivos y políticas",
+     "experience": "Las reglas del juego",
+     "objective": "Reconocer las cuatro políticas clave de SST de Conecty y relacionarlas con tu comportamiento cotidiano.",
+     "lessons": [
+      {
+       "id": "m1-l1",
+       "title": "Bienvenida al recorrido",
+       "kind": "intro",
+       "minutes": 3,
+       "blocks": [
+        {
+         "type": "intro",
+         "eyebrow": "Módulo 1 · Nuestro norte en 2026",
+         "title": "La SST es un acuerdo diario",
+         "body": "La seguridad y salud en el trabajo (SST) no es un requisito de papel ni una tarea exclusiva del área de talento humano; es el acuerdo diario para que todos regresemos sanos y salvos a casa.",
+         "art": "compass"
+        },
+        {
+         "type": "keypoint",
+         "icon": "target",
+         "title": "Objetivo de la Reinducción 2026",
+         "text": "Actualizar y fortalecer nuestra cultura de autocuidado en el entorno administrativo, asegurando que cada colaborador reconozca los peligros de su día a día, aplique los controles establecidos y actúe preventivamente ante los nuevos retos laborales (como la desconexión digital y la ergonomía híbrida)."
+        },
+        {
+         "type": "steps",
+         "title": "Así funciona este recorrido",
+         "items": [
+          {
+           "icon": "map",
+           "title": "Avanza por estaciones",
+           "text": "Cuatro etapas y cinco módulos. La línea de tiempo te muestra dónde estás y qué sigue."
+          },
+          {
+           "icon": "hand",
+           "title": "Aprende haciendo",
+           "text": "Explora tarjetas, resuelve situaciones y recibe retroalimentación inmediata."
+          },
+          {
+           "icon": "save",
+           "title": "Tu avance se guarda",
+           "text": "Puedes salir y volver cuando quieras; retomas en el mismo punto."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m1-l2",
+       "title": "Las reglas del juego",
+       "kind": "explore",
+       "minutes": 8,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Conecty orienta su gestión en SST con <strong>cuatro políticas clave</strong>. Abre cada tarjeta para descubrir qué dice, por qué existe y cómo se refleja en tu día a día.</p>"
+        },
+        {
+         "type": "cards",
+         "id": "politicas",
+         "required": true,
+         "instructions": "Abre las 4 tarjetas para continuar",
+         "cards": [
+          {
+           "icon": "shield",
+           "title": "Política Integral de SST",
+           "teaser": "El compromiso de la dirección",
+           "sections": [
+            {
+             "label": "Qué dice",
+             "text": "Es el compromiso de la dirección con la identificación de peligros, la mejora continua y el cumplimiento de la normativa vigente (Decreto 1072 de 2015, Resolución 0312 de 2019 y actualizaciones laborales vigentes)."
+            },
+            {
+             "label": "Por qué existe",
+             "text": "Porque la SST es el acuerdo diario para que todos regresemos sanos y salvos a casa."
+            },
+            {
+             "label": "En tu día a día",
+             "text": "Reconoces los peligros de tu puesto, aplicas los controles establecidos y reportas condiciones inseguras (por ejemplo, al COPASST)."
+            }
+           ]
+          },
+          {
+           "icon": "nocup",
+           "title": "Prevención del consumo de alcohol, tabaco y SPA",
+           "teaser": "Cero tolerancia",
+           "sections": [
+            {
+             "label": "Qué dice",
+             "text": "Cero tolerancia al trabajo bajo los efectos de sustancias psicoactivas o alcohol."
+            },
+            {
+             "label": "Por qué existe",
+             "text": "Para proteger la lucidez, la salud y la integridad de todo el equipo."
+            },
+            {
+             "label": "En tu día a día",
+             "text": "Te presentas a trabajar —y realizas tus desplazamientos laborales— sin estar bajo los efectos de alcohol o sustancias psicoactivas."
+            }
+           ]
+          },
+          {
+           "icon": "handshake",
+           "title": "Prevención del acoso laboral y sexual / Entornos libres de violencia",
+           "teaser": "Espacios dignos y respetuosos",
+           "sections": [
+            {
+             "label": "Qué dice",
+             "text": "Garantizamos espacios dignos, respetuosos e inclusivos (alineados con la Ley 1010 de 2006, Ley 2365 de 2024 y el Decreto 1040 de 2026), respaldados por nuestro Comité de Convivencia Laboral."
+            },
+            {
+             "label": "Por qué existe",
+             "text": "Para que el trabajo se desarrolle en espacios dignos, respetuosos e inclusivos para todas las personas."
+            },
+            {
+             "label": "En tu día a día",
+             "text": "Tratas con respeto a tus compañeros y, ante una presunta situación de acoso, acudes al Comité de Convivencia Laboral."
+            }
+           ]
+          },
+          {
+           "icon": "moon",
+           "title": "Desconexión laboral y seguridad vial",
+           "teaser": "Descanso y prudencia",
+           "sections": [
+            {
+             "label": "Qué dice",
+             "text": "Respetamos tus tiempos de descanso fuera de la jornada laboral y exigimos prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina."
+            },
+            {
+             "label": "Por qué existe",
+             "text": "Para proteger tu descanso y tu vida en cada desplazamiento."
+            },
+            {
+             "label": "En tu día a día",
+             "text": "Silencias las notificaciones laborales fuera de tu horario y no usas el celular al caminar por la calle o al conducir."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m1-l3",
+       "title": "Las políticas en acción",
+       "kind": "practice",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Las políticas se viven en situaciones concretas. Lee cada caso y elige <strong>qué política lo orienta</strong>.</p>"
+        },
+        {
+         "type": "scenarios",
+         "id": "politicas-situaciones",
+         "required": true,
+         "items": [
+          {
+           "situation": "Son las 9:00 p. m. y te llega un mensaje laboral que espera respuesta inmediata.",
+           "options": [
+            "Política Integral de SST",
+            "Desconexión laboral y seguridad vial",
+            "Prevención del consumo de alcohol, tabaco y SPA"
+           ],
+           "correct": 1,
+           "feedback": "La política de desconexión laboral respeta tus tiempos de descanso fuera de la jornada laboral."
+          },
+          {
+           "situation": "Vas tarde a una reunión externa y piensas cruzar la avenida mientras respondes un chat del trabajo.",
+           "options": [
+            "Desconexión laboral y seguridad vial",
+            "Prevención del acoso laboral y sexual",
+            "Ninguna: es un asunto personal"
+           ],
+           "correct": 0,
+           "feedback": "La política exige prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina."
+          },
+          {
+           "situation": "Un compañero se burla de forma reiterada de otro frente al equipo.",
+           "options": [
+            "Política Integral de SST",
+            "Prevención del consumo de alcohol, tabaco y SPA",
+            "Prevención del acoso laboral y sexual / Entornos libres de violencia"
+           ],
+           "correct": 2,
+           "feedback": "Conecty garantiza espacios dignos, respetuosos e inclusivos, respaldados por el Comité de Convivencia Laboral."
+          },
+          {
+           "situation": "Un colaborador piensa que puede trabajar normalmente después de haber consumido alcohol en el almuerzo.",
+           "options": [
+            "Prevención del consumo de alcohol, tabaco y SPA",
+            "Desconexión laboral y seguridad vial",
+            "Ninguna: si se siente bien, puede trabajar"
+           ],
+           "correct": 0,
+           "feedback": "Hay cero tolerancia al trabajo bajo los efectos de sustancias psicoactivas o alcohol, para proteger la lucidez, la salud y la integridad de todo el equipo."
+          },
+          {
+           "situation": "En tu oficina notas un peligro que nadie ha identificado todavía.",
+           "options": [
+            "Política Integral de SST",
+            "Prevención del acoso laboral y sexual",
+            "Ninguna: no es tu responsabilidad"
+           ],
+           "correct": 0,
+           "feedback": "La Política Integral de SST compromete a la organización con la identificación de peligros y la mejora continua. Tú también participas reconociéndolos y reportándolos."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m1-l4",
+       "title": "Compromisos y responsabilidades",
+       "kind": "compare",
+       "minutes": 4,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>La SST es un acuerdo de dos vías. Así se distribuyen los compromisos según las políticas de Conecty:</p>"
+        },
+        {
+         "type": "compare",
+         "columns": [
+          {
+           "title": "Conecty se compromete a",
+           "icon": "building",
+           "items": [
+            "Identificar los peligros y promover la mejora continua.",
+            "Cumplir la normativa vigente en SST.",
+            "Garantizar espacios dignos, respetuosos e inclusivos, respaldados por el Comité de Convivencia Laboral.",
+            "Respetar tus tiempos de descanso fuera de la jornada laboral."
+           ]
+          },
+          {
+           "title": "Tú, como colaborador, te comprometes a",
+           "icon": "user",
+           "items": [
+            "Reconocer los peligros de tu día a día y aplicar los controles establecidos.",
+            "No trabajar bajo los efectos de alcohol o sustancias psicoactivas.",
+            "Actuar con prudencia absoluta en tus desplazamientos laborales y en el trayecto casa-oficina.",
+            "Actuar preventivamente ante los nuevos retos laborales, como la desconexión digital y la ergonomía híbrida."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "keypoint",
+         "icon": "heart",
+         "title": "Recuerda",
+         "text": "El objetivo es que todos regresemos sanos y salvos a casa."
+        }
+       ]
+      },
+      {
+       "id": "m1-l5",
+       "title": "Pieza gráfica: Las reglas del juego",
+       "kind": "resource",
+       "minutes": 2,
+       "blocks": [
+        {
+         "type": "infographic",
+         "id": "info-m1",
+         "title": "Las reglas del juego",
+         "subtitle": "Políticas clave de SST · Conecty 2026",
+         "items": [
+          {
+           "icon": "shield",
+           "title": "Política Integral de SST",
+           "text": "Identificación de peligros, mejora continua y cumplimiento normativo."
+          },
+          {
+           "icon": "nocup",
+           "title": "Alcohol, tabaco y SPA",
+           "text": "Cero tolerancia al trabajo bajo sus efectos."
+          },
+          {
+           "icon": "handshake",
+           "title": "Acoso laboral y sexual",
+           "text": "Espacios dignos, respetuosos e inclusivos, con el respaldo del Comité de Convivencia Laboral."
+          },
+          {
+           "icon": "moon",
+           "title": "Desconexión y seguridad vial",
+           "text": "Respeto al descanso y prudencia absoluta en los desplazamientos."
+          }
+         ],
+         "footer": "La SST es el acuerdo diario para que todos regresemos sanos y salvos a casa."
+        }
+       ]
+      },
+      {
+       "id": "m1-l6",
+       "title": "Evaluación del Módulo 1",
+       "kind": "quiz",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "quiz",
+         "id": "quiz-m1",
+         "required": true,
+         "title": "Evaluación · Nuestro norte en 2026",
+         "settings": {
+          "maxAttempts": 2,
+          "passingScore": 85
+         },
+         "questions": [
+          {
+           "prompt": "Según el material de reinducción, ¿qué es la seguridad y salud en el trabajo (SST)?",
+           "options": [
+            "Un requisito de papel que gestiona el área de talento humano.",
+            "El acuerdo diario para que todos regresemos sanos y salvos a casa.",
+            "Una tarea exclusiva de los brigadistas."
+           ],
+           "correct": 1,
+           "feedback": "La SST no es un requisito de papel ni una tarea exclusiva del área de talento humano: es el acuerdo diario para que todos regresemos sanos y salvos a casa."
+          },
+          {
+           "prompt": "¿Qué establece la Política de Prevención de Consumo de Alcohol, Tabaco y SPA?",
+           "options": [
+            "Cero tolerancia al trabajo bajo los efectos de sustancias psicoactivas o alcohol.",
+            "Que se puede trabajar bajo sus efectos si no se atiende público.",
+            "Que aplica solo a quienes conducen vehículos de la empresa."
+           ],
+           "correct": 0,
+           "feedback": "La política establece cero tolerancia, para proteger la lucidez, la salud y la integridad de todo el equipo."
+          },
+          {
+           "prompt": "¿Qué dos aspectos integra la Política de Desconexión Laboral y Seguridad Vial?",
+           "options": [
+            "Horarios flexibles y trabajo en casa.",
+            "Respeto a los tiempos de descanso fuera de la jornada y prudencia absoluta en los desplazamientos.",
+            "Uso del celular solo en semáforos y pausas activas."
+           ],
+           "correct": 1,
+           "feedback": "La política respeta tus tiempos de descanso fuera de la jornada laboral y exige prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina."
+          },
+          {
+           "prompt": "¿Qué instancia respalda la Política de Prevención de Acoso Laboral y Sexual / Entornos Libres de Violencia?",
+           "options": [
+            "El Comité de Convivencia Laboral.",
+            "La Brigada de Emergencias.",
+            "El área de mantenimiento."
+           ],
+           "correct": 0,
+           "feedback": "La política garantiza espacios dignos, respetuosos e inclusivos, respaldados por el Comité de Convivencia Laboral."
+          },
+          {
+           "prompt": "¿Con qué se compromete la dirección en la Política Integral de SST?",
+           "options": [
+            "Con la identificación de peligros, la mejora continua y el cumplimiento de la normativa vigente.",
+            "Únicamente con la entrega de elementos de protección personal.",
+            "Con sancionar a quienes reporten condiciones inseguras."
+           ],
+           "correct": 0,
+           "feedback": "La Política Integral de SST es el compromiso de la dirección con la identificación de peligros, la mejora continua y el cumplimiento de la normativa vigente."
+          },
+          {
+           "prompt": "¿Qué busca proteger la política de cero tolerancia al trabajo bajo los efectos de alcohol o sustancias psicoactivas?",
+           "options": [
+            "La lucidez, la salud y la integridad de todo el equipo.",
+            "Solo la imagen de la empresa.",
+            "Únicamente el cumplimiento del horario."
+           ],
+           "correct": 0,
+           "feedback": "La política protege la lucidez, la salud y la integridad de todo el equipo."
+          },
+          {
+           "prompt": "¿Cómo son los espacios que garantiza la Política de Prevención de Acoso Laboral y Sexual / Entornos Libres de Violencia?",
+           "options": [
+            "Competitivos y exigentes.",
+            "Dignos, respetuosos e inclusivos.",
+            "Silenciosos y aislados."
+           ],
+           "correct": 1,
+           "feedback": "Conecty garantiza espacios dignos, respetuosos e inclusivos, respaldados por el Comité de Convivencia Laboral."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "number": 2,
+     "title": "Nuestros grupos de apoyo",
+     "experience": "Tu red de respaldo",
+     "objective": "Identificar el propósito del COPASST, el Comité de Convivencia Laboral y la Brigada de Emergencias, y saber a cuál acudir en cada situación.",
+     "lessons": [
+      {
+       "id": "m2-l1",
+       "title": "En la empresa no estás solo",
+       "kind": "intro",
+       "minutes": 2,
+       "blocks": [
+        {
+         "type": "intro",
+         "eyebrow": "Módulo 2 · Tu red de respaldo",
+         "title": "En la empresa no estás solo",
+         "body": "Contamos con tres equipos conformados por compañeros como tú que velan por tu bienestar físico, mental y tu seguridad ante emergencias.",
+         "art": "network"
+        }
+       ]
+      },
+      {
+       "id": "m2-l2",
+       "title": "Explora tu red de respaldo",
+       "kind": "explore",
+       "minutes": 7,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Toca cada grupo del mapa para conocer <strong>su propósito</strong>, <strong>por qué es importante</strong> y <strong>cómo puede apoyarte</strong>.</p>"
+        },
+        {
+         "type": "explorer",
+         "id": "red-respaldo",
+         "required": true,
+         "center": {
+          "label": "Tú",
+          "icon": "user"
+         },
+         "nodes": [
+          {
+           "id": "copasst",
+           "title": "COPASST",
+           "subtitle": "Comité Paritario de Seguridad y Salud en el Trabajo",
+           "icon": "clipboard",
+           "color": "#FFF36D",
+           "sections": [
+            {
+             "label": "¿Cuál es su propósito?",
+             "text": "Promover y vigilar el cumplimiento de las normas y actividades de medicina, higiene y seguridad industrial dentro de la empresa."
+            },
+            {
+             "label": "¿Por qué es importante?",
+             "text": "Es el puente directo entre los colaboradores y la dirección para detectar peligros antes de que ocurran accidentes o enfermedades laborales."
+            },
+            {
+             "label": "¿Cómo puede apoyarte?",
+             "text": "Recibe tus reportes sobre condiciones inseguras en tu puesto, participa en inspecciones de oficina y en la investigación de accidentes de trabajo."
+            }
+           ]
+          },
+          {
+           "id": "ccl",
+           "title": "Comité de Convivencia Laboral",
+           "subtitle": "CCL",
+           "icon": "handshake",
+           "color": "#5BC2E7",
+           "sections": [
+            {
+             "label": "¿Cuál es su propósito?",
+             "text": "Promover un ambiente laboral sano, prevenir conductas de acoso laboral y canalizar de forma confidencial las inquietudes que afecten la convivencia."
+            },
+            {
+             "label": "¿Por qué es importante?",
+             "text": "Garantiza espacios de diálogo imparciales, confidenciales y conciliatorios para resolver conflictos sin represalias."
+            },
+            {
+             "label": "¿Cómo puede apoyarte?",
+             "text": "Escucha individualmente a las partes ante presuntas situaciones de acoso o conflictos, promueve acuerdos de convivencia y hace seguimiento a los compromisos."
+            }
+           ],
+           "note": "No sanciona: emite recomendaciones a la dirección."
+          },
+          {
+           "id": "brigada",
+           "title": "Brigada de Emergencias",
+           "subtitle": "Primeros respondientes",
+           "icon": "siren",
+           "color": "#00AAD5",
+           "sections": [
+            {
+             "label": "¿Cuál es su propósito?",
+             "text": "Prevenir y atender de forma inmediata situaciones de emergencia, siniestros o evacuaciones dentro de las instalaciones."
+            },
+            {
+             "label": "¿Por qué es importante?",
+             "text": "Son los primeros respondientes entrenados para proteger vidas y reducir las consecuencias de un accidente o emergencia médica mientras llegan los organismos de socorro."
+            },
+            {
+             "label": "¿Cómo puede apoyarte?",
+             "text": "Te brinda primeros auxilios básicos en caso de malestar o accidente en la oficina y te guía hacia el punto de encuentro durante un sismo o evacuación."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m2-l3",
+       "title": "Preventivo y conciliatorio",
+       "kind": "concept",
+       "minutes": 3,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Cada grupo tiene un carácter distinto. Conocerlo te ayuda a acudir al lugar correcto.</p>"
+        },
+        {
+         "type": "compare",
+         "columns": [
+          {
+           "title": "COPASST",
+           "icon": "clipboard",
+           "items": [
+            "Promueve y vigila normas de medicina, higiene y seguridad industrial.",
+            "Recibe reportes de condiciones inseguras.",
+            "Participa en inspecciones e investigación de accidentes."
+           ]
+          },
+          {
+           "title": "Comité de Convivencia Laboral",
+           "icon": "handshake",
+           "items": [
+            "Carácter preventivo y conciliatorio.",
+            "Escucha de forma confidencial e imparcial.",
+            "No sanciona: emite recomendaciones a la dirección."
+           ]
+          },
+          {
+           "title": "Brigada de Emergencias",
+           "icon": "siren",
+           "items": [
+            "Atención inmediata de emergencias.",
+            "Primeros auxilios básicos.",
+            "Guía la evacuación hacia el punto de encuentro."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "keypoint",
+         "icon": "info",
+         "title": "Importante",
+         "text": "El Comité de Convivencia Laboral no es una instancia sancionatoria: promueve el diálogo, los acuerdos de convivencia y emite recomendaciones a la dirección."
+        }
+       ]
+      },
+      {
+       "id": "m2-l4",
+       "title": "¿A quién acudes?",
+       "kind": "practice",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Para cada situación, elige el grupo de apoyo al que debes acudir.</p>"
+        },
+        {
+         "type": "classify",
+         "id": "a-quien-acudo",
+         "required": true,
+         "categories": [
+          {
+           "id": "copasst",
+           "label": "COPASST",
+           "icon": "clipboard"
+          },
+          {
+           "id": "ccl",
+           "label": "Comité de Convivencia",
+           "icon": "handshake"
+          },
+          {
+           "id": "brigada",
+           "label": "Brigada de Emergencias",
+           "icon": "siren"
+          }
+         ],
+         "items": [
+          {
+           "text": "Una baldosa del pasillo principal está suelta.",
+           "answer": "copasst",
+           "feedback": "El COPASST recibe los reportes sobre condiciones inseguras."
+          },
+          {
+           "text": "Un compañero se siente mareado y con sudoración fría.",
+           "answer": "brigada",
+           "feedback": "La Brigada brinda primeros auxilios básicos ante un malestar o accidente en la oficina."
+          },
+          {
+           "text": "Tienes un conflicto que afecta la convivencia con un compañero y quieres buscar un acuerdo.",
+           "answer": "ccl",
+           "feedback": "El Comité de Convivencia escucha a las partes y promueve acuerdos de convivencia de forma confidencial."
+          },
+          {
+           "text": "Comienza un sismo y no sabes hacia dónde evacuar.",
+           "answer": "brigada",
+           "feedback": "La Brigada te guía hacia el punto de encuentro durante un sismo o evacuación."
+          },
+          {
+           "text": "Ocurrió un accidente de trabajo y es necesario investigar sus causas.",
+           "answer": "copasst",
+           "feedback": "El COPASST participa en la investigación de accidentes de trabajo."
+          },
+          {
+           "text": "Sientes que un compañero te hace burlas constantes y quieres reportarlo de forma confidencial.",
+           "answer": "ccl",
+           "feedback": "El Comité canaliza de forma confidencial las inquietudes que afectan la convivencia y previene conductas de acoso laboral."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m2-l5",
+       "title": "Pieza gráfica: Tu red de respaldo",
+       "kind": "resource",
+       "minutes": 2,
+       "blocks": [
+        {
+         "type": "infographic",
+         "id": "info-m2",
+         "title": "Tu red de respaldo",
+         "subtitle": "¿A quién acudo? · Conecty 2026",
+         "items": [
+          {
+           "icon": "clipboard",
+           "title": "COPASST",
+           "text": "Condiciones inseguras, inspecciones de oficina e investigación de accidentes."
+          },
+          {
+           "icon": "handshake",
+           "title": "Comité de Convivencia Laboral",
+           "text": "Conflictos de convivencia y presuntas situaciones de acoso. Confidencial y conciliatorio; no sanciona."
+          },
+          {
+           "icon": "siren",
+           "title": "Brigada de Emergencias",
+           "text": "Primeros auxilios, emergencias y evacuación hacia el punto de encuentro."
+          }
+         ],
+         "footer": "En la empresa no estás solo."
+        }
+       ]
+      },
+      {
+       "id": "m2-l6",
+       "title": "Evaluación del Módulo 2",
+       "kind": "quiz",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "quiz",
+         "id": "quiz-m2",
+         "required": true,
+         "title": "Evaluación · Nuestros grupos de apoyo",
+         "settings": {
+          "maxAttempts": 2,
+          "passingScore": 85
+         },
+         "questions": [
+          {
+           "prompt": "Encuentras un cable pelado bajo tu escritorio. ¿Qué grupo recibe el reporte de esta condición insegura?",
+           "options": [
+            "El Comité de Convivencia Laboral.",
+            "El COPASST.",
+            "Ninguno: es mejor no reportarlo."
+           ],
+           "correct": 1,
+           "feedback": "El COPASST recibe tus reportes sobre condiciones inseguras en tu puesto y participa en inspecciones de oficina."
+          },
+          {
+           "prompt": "¿Cuál de estas afirmaciones sobre el Comité de Convivencia Laboral es correcta?",
+           "options": [
+            "Sanciona directamente a quien comete acoso.",
+            "No sanciona: emite recomendaciones a la dirección y promueve acuerdos de convivencia.",
+            "Atiende primeros auxilios en la oficina."
+           ],
+           "correct": 1,
+           "feedback": "El Comité es un espacio de diálogo imparcial, confidencial y conciliatorio. No sanciona: emite recomendaciones a la dirección."
+          },
+          {
+           "prompt": "¿Quiénes son los primeros respondientes entrenados para proteger vidas mientras llegan los organismos de socorro?",
+           "options": [
+            "La Brigada de Emergencias.",
+            "El COPASST.",
+            "El Comité de Convivencia Laboral."
+           ],
+           "correct": 0,
+           "feedback": "La Brigada de Emergencias está conformada por primeros respondientes entrenados para proteger vidas y reducir las consecuencias de una emergencia."
+          },
+          {
+           "prompt": "¿Por qué es importante el COPASST?",
+           "options": [
+            "Porque decide los ascensos del personal.",
+            "Porque es el puente directo entre los colaboradores y la dirección para detectar peligros antes de que ocurran accidentes o enfermedades laborales.",
+            "Porque concilia conflictos entre compañeros."
+           ],
+           "correct": 1,
+           "feedback": "El COPASST es el puente directo entre los colaboradores y la dirección para detectar peligros antes de que ocurran accidentes o enfermedades laborales."
+          },
+          {
+           "prompt": "¿Cómo trabaja el Comité de Convivencia Laboral ante una presunta situación de acoso?",
+           "options": [
+            "Escucha individualmente a las partes de forma confidencial y promueve acuerdos de convivencia.",
+            "Publica el caso para que todo el equipo opine.",
+            "Remite el caso de inmediato a la policía."
+           ],
+           "correct": 0,
+           "feedback": "El Comité escucha individualmente a las partes, promueve acuerdos de convivencia y hace seguimiento a los compromisos, garantizando confidencialidad."
+          },
+          {
+           "prompt": "¿Qué grupo de apoyo participa en las inspecciones de oficina y en la investigación de accidentes de trabajo?",
+           "options": [
+            "La Brigada de Emergencias.",
+            "El Comité de Convivencia Laboral.",
+            "El COPASST."
+           ],
+           "correct": 2,
+           "feedback": "El COPASST participa en inspecciones de oficina y en la investigación de accidentes de trabajo."
+          },
+          {
+           "prompt": "Durante un sismo, ¿quién te guía hacia el punto de encuentro?",
+           "options": [
+            "La Brigada de Emergencias.",
+            "El COPASST.",
+            "El Comité de Convivencia Laboral."
+           ],
+           "correct": 0,
+           "feedback": "La Brigada de Emergencias te guía hacia el punto de encuentro durante un sismo o evacuación."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "number": 2,
+   "title": "Identifiquemos y prevengamos los riesgos",
+   "purpose": "Desarrollar la capacidad de reconocer los peligros presentes en el entorno laboral y aplicar medidas preventivas en las actividades cotidianas, tanto en espacios administrativos como en desplazamientos y escenarios de trabajo híbrido.",
+   "color": "#FFF36D",
+   "ink": "#001E62",
+   "icon": "search",
+   "badge": "guardian",
+   "modules": [
+    {
+     "id": "m3",
+     "number": 3,
+     "title": "Los riesgos en nuestros lugares de trabajo",
+     "experience": "Detectives del autocuidado",
+     "objective": "Reconocer los ocho riesgos presentes en el entorno administrativo y en los desplazamientos, y aplicar las medidas de prevención y autocuidado en las actividades cotidianas.",
+     "lessons": [
+      {
+       "id": "m3-l1",
+       "title": "Trampas silenciosas",
+       "kind": "intro",
+       "minutes": 3,
+       "blocks": [
+        {
+         "type": "intro",
+         "eyebrow": "Módulo 3 · Detectives del autocuidado",
+         "title": "Una oficina también tiene trampas silenciosas",
+         "body": "Aunque no operamos maquinaria pesada, una oficina tiene trampas silenciosas. Así es como los riesgos técnicos (GTC 45) se manifiestan en tu escritorio y cómo evitarlos.",
+         "art": "search"
+        },
+        {
+         "type": "steps",
+         "title": "Tu misión como detective",
+         "items": [
+          {
+           "icon": "search",
+           "title": "Explora la oficina",
+           "text": "Recorre seis espacios y encuentra los peligros escondidos."
+          },
+          {
+           "icon": "book",
+           "title": "Conoce cada riesgo",
+           "text": "Qué es, cómo aparece en tu día a día, qué consecuencias genera y cómo prevenirlo."
+          },
+          {
+           "icon": "shield",
+           "title": "Actúa con autocuidado",
+           "text": "Elige tus compromisos y ponlos a prueba en situaciones reales."
+          }
+         ]
+        },
+        {
+         "type": "riskgrid",
+         "title": "Los ocho riesgos que vas a investigar",
+         "items": [
+          {
+           "risk": "biomecanico",
+           "name": "Riesgo biomecánico",
+           "icon": "user"
+          },
+          {
+           "risk": "vial",
+           "name": "Riesgo vial",
+           "icon": "map"
+          },
+          {
+           "risk": "publico",
+           "name": "Riesgo público",
+           "icon": "shield"
+          },
+          {
+           "risk": "electrico",
+           "name": "Riesgo eléctrico",
+           "icon": "sparkle"
+          },
+          {
+           "risk": "psicosocial",
+           "name": "Riesgo psicosocial",
+           "icon": "heart"
+          },
+          {
+           "risk": "fisico",
+           "name": "Riesgo físico",
+           "icon": "target"
+          },
+          {
+           "risk": "locativo",
+           "name": "Riesgo locativo",
+           "icon": "building"
+          },
+          {
+           "risk": "quimico",
+           "name": "Riesgo químico",
+           "icon": "nocup"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m3-l2",
+       "title": "Explora la oficina",
+       "kind": "explore",
+       "minutes": 10,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Recorre cada espacio y toca los puntos donde veas un peligro. Al encontrarlo conocerás <strong>el tipo de riesgo</strong>, <strong>por qué es un peligro</strong> y <strong>cómo prevenirlo</strong>.</p>"
+        },
+        {
+         "type": "office",
+         "id": "oficina",
+         "required": true,
+         "risks": {
+          "biomecanico": {
+           "name": "Riesgo biomecánico",
+           "icon": "user"
+          },
+          "vial": {
+           "name": "Riesgo vial",
+           "icon": "map"
+          },
+          "publico": {
+           "name": "Riesgo público",
+           "icon": "shield"
+          },
+          "electrico": {
+           "name": "Riesgo eléctrico",
+           "icon": "sparkle"
+          },
+          "psicosocial": {
+           "name": "Riesgo psicosocial",
+           "icon": "heart"
+          },
+          "fisico": {
+           "name": "Riesgo físico",
+           "icon": "target"
+          },
+          "locativo": {
+           "name": "Riesgo locativo",
+           "icon": "building"
+          },
+          "quimico": {
+           "name": "Riesgo químico",
+           "icon": "nocup"
+          }
+         },
+         "spaces": [
+          {
+           "id": "puesto",
+           "label": "Puesto de trabajo",
+           "scene": "desk",
+           "hazards": [
+            {
+             "id": "p-postura",
+             "x": 44,
+             "y": 44,
+             "label": "Postura frente al portátil",
+             "risk": "biomecanico",
+             "text": "Trabajar encorvado frente al portátil durante horas desgasta espalda, cuello y muñecas.",
+             "prevent": "Ajusta la pantalla a la altura de tus ojos y apoya toda la espalda en el espaldar de la silla."
+            },
+            {
+             "id": "p-pulpo",
+             "x": 69,
+             "y": 84,
+             "label": "Multitomas conectadas en serie",
+             "risk": "electrico",
+             "text": "Una multitoma sobre otra («pulpo eléctrico») sobrecarga la toma y puede provocar un cortocircuito o incendio.",
+             "prevent": "No sobrecargues las tomas ni conectes multitomas en serie."
+            },
+            {
+             "id": "p-cafe",
+             "x": 86,
+             "y": 75,
+             "label": "Café junto a las regletas",
+             "risk": "electrico",
+             "text": "Un termo de café sin tapa sobre las regletas mezcla líquidos con conexiones eléctricas.",
+             "prevent": "Mantén líquidos (agua, café, jugos) lejos de equipos electrónicos y conexiones en el piso."
+            },
+            {
+             "id": "p-reflejo",
+             "x": 15,
+             "y": 30,
+             "label": "Reflejo de la ventana",
+             "risk": "fisico",
+             "text": "El reflejo de la ventana sobre el monitor obliga a entrecerrar los ojos todo el día: fatiga visual y dolor de cabeza.",
+             "prevent": "Ubica tu pantalla perpendicular a las ventanas para evitar reflejos y regula el brillo del monitor."
+            },
+            {
+             "id": "p-mensaje",
+             "x": 78,
+             "y": 46,
+             "label": "Mensaje laboral a las 9:00 p. m.",
+             "risk": "psicosocial",
+             "text": "Correos o mensajes laborales a las 9:00 p. m. esperando respuesta inmediata irrespetan tus tiempos de descanso.",
+             "prevent": "Aplica la desconexión digital: silencia notificaciones laborales fuera de tu horario."
+            }
+           ]
+          },
+          {
+           "id": "reuniones",
+           "label": "Sala de reuniones",
+           "scene": "meeting",
+           "hazards": [
+            {
+             "id": "r-aire",
+             "x": 50,
+             "y": 13,
+             "label": "Aire acondicionado sobre el puesto",
+             "risk": "fisico",
+             "text": "El aire acondicionado congelado justo encima de tu puesto es un factor ambiental en un nivel inadecuado que genera fatiga, dolor de cabeza o desconcentración.",
+             "prevent": "Reporta fallas en luminarias parpadeantes o en la climatización del área."
+            },
+            {
+             "id": "r-altavoz",
+             "x": 50,
+             "y": 60,
+             "label": "Llamada en altavoz",
+             "risk": "fisico",
+             "text": "El ruido de llamadas en altavoz impide concentrarse a quienes están alrededor.",
+             "prevent": "Usa diademas o audífonos a volumen moderado en reuniones virtuales y mantén un tono de voz adecuado en áreas abiertas."
+            },
+            {
+             "id": "r-conflicto",
+             "x": 80,
+             "y": 50,
+             "label": "Tensión por un conflicto no resuelto",
+             "risk": "psicosocial",
+             "text": "Sentir tensión constante por conflictos no resueltos con un compañero afecta tu salud mental y emocional.",
+             "prevent": "Usa los canales institucionales (Líder, Talento Humano o Comité de Convivencia) ante cualquier conflicto o situación de maltrato."
+            }
+           ]
+          },
+          {
+           "id": "pasillos",
+           "label": "Pasillos y escaleras",
+           "scene": "hallway",
+           "hazards": [
+            {
+             "id": "h-cables",
+             "x": 50,
+             "y": 87,
+             "label": "Cables cruzando el pasillo",
+             "risk": "locativo",
+             "text": "Los cables de cargadores cruzados en el pasillo son trampas invisibles que causan caídas.",
+             "prevent": "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados."
+            },
+            {
+             "id": "h-escalera",
+             "x": 80,
+             "y": 45,
+             "label": "Bajar escaleras mirando el celular",
+             "risk": "locativo",
+             "text": "Bajar las escaleras mirando el celular y sin agarrarse del pasamanos puede causar una caída grave.",
+             "prevent": "Usa siempre el pasamanos al subir o bajar escaleras y camina (nunca corras)."
+            },
+            {
+             "id": "h-humedo",
+             "x": 20,
+             "y": 88,
+             "label": "Piso húmedo sin señalización",
+             "risk": "locativo",
+             "text": "Un piso húmedo sin señalización es una falla en la infraestructura de la oficina que puede causar caídas.",
+             "prevent": "Reporta baldosas sueltas, pisos húmedos sin señalización o lámparas flojas."
+            }
+           ]
+          },
+          {
+           "id": "archivo",
+           "label": "Archivo",
+           "scene": "archive",
+           "hazards": [
+            {
+             "id": "a-cajon",
+             "x": 24,
+             "y": 80,
+             "label": "Cajón inferior abierto",
+             "risk": "locativo",
+             "text": "Un cajón inferior abierto es una trampa perfecta para que el próximo compañero que pase distraído se tropiece.",
+             "prevent": "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados."
+            },
+            {
+             "id": "a-cajas",
+             "x": 55,
+             "y": 18,
+             "label": "Cajas apiladas hasta el techo",
+             "risk": "locativo",
+             "text": "Apilar cajas hasta el techo puede causar golpes y atrapamientos si caen.",
+             "prevent": "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados."
+            },
+            {
+             "id": "a-levantar",
+             "x": 82,
+             "y": 60,
+             "label": "Levantar una caja doblando la cintura",
+             "risk": "biomecanico",
+             "text": "Levantar una caja de resmas doblando la cintura en lugar de las rodillas desgasta tu espalda.",
+             "prevent": "Si levantas cajas, agáchate flexionando las rodillas y pega la carga al cuerpo."
+            }
+           ]
+          },
+          {
+           "id": "cocineta",
+           "label": "Cocineta",
+           "scene": "kitchen",
+           "hazards": [
+            {
+             "id": "c-botella",
+             "x": 29,
+             "y": 47,
+             "label": "Botella sin etiqueta",
+             "risk": "quimico",
+             "text": "Un producto de aseo reenvasado en una botella de bebida y sin etiqueta puede causar una intoxicación accidental.",
+             "prevent": "Nunca reenvases productos químicos en botellas de bebidas ni retires sus etiquetas originales."
+            },
+            {
+             "id": "c-mezcla",
+             "x": 56,
+             "y": 42,
+             "label": "Mezcla de productos de limpieza",
+             "risk": "quimico",
+             "text": "Mezclar varios productos de limpieza al mismo tiempo genera gases tóxicos.",
+             "prevent": "Evita mezclar sustancias de limpieza y asegúrate de ventilar bien el área cuando se realicen labores de aseo profundo."
+            },
+            {
+             "id": "c-cordon",
+             "x": 84,
+             "y": 34,
+             "label": "Desconectar halando del cordón",
+             "risk": "electrico",
+             "text": "Desconectar halando del cordón y no de la clavija es un mal uso de los cables que puede provocar una descarga o un cortocircuito.",
+             "prevent": "Reporta de inmediato cables pelados, enchufes quemados o chispazos al área de mantenimiento/SST."
+            }
+           ]
+          },
+          {
+           "id": "calle",
+           "label": "Desplazamientos",
+           "scene": "street",
+           "hazards": [
+            {
+             "id": "s-cruce",
+             "x": 28,
+             "y": 52,
+             "label": "Cruzar la calle mirando el celular",
+             "risk": "vial",
+             "text": "Cruzar la calle mirando un mensaje del trabajo es una de las mayores causas de atropellamiento peatonal.",
+             "prevent": "Cero uso del celular al caminar por la calle o al conducir (ni siquiera en el semáforo)."
+            },
+            {
+             "id": "s-carne",
+             "x": 62,
+             "y": 58,
+             "label": "Carné colgado y portátil visible",
+             "risk": "publico",
+             "text": "Salir con el carné colgado al cuello y el portátil visible te convierte en un blanco fácil para la delincuencia.",
+             "prevent": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+            },
+            {
+             "id": "s-audifonos",
+             "x": 66,
+             "y": 33,
+             "label": "Audífonos que aíslan del entorno",
+             "risk": "publico",
+             "text": "Caminar con audífonos que te aíslan del entorno te impide mantener tus sentidos alerta.",
+             "prevent": "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno."
+            },
+            {
+             "id": "s-cajero",
+             "x": 91,
+             "y": 47,
+             "label": "Cajero solitario",
+             "risk": "publico",
+             "text": "Retirar dinero en cajeros solitarios en horario laboral te expone a robos.",
+             "prevent": "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno."
+            },
+            {
+             "id": "s-cinturon",
+             "x": 13,
+             "y": 80,
+             "label": "Pasajero sin cinturón",
+             "risk": "vial",
+             "text": "El cinturón de seguridad se usa siempre, incluso en el asiento trasero de taxis o vehículos de plataforma.",
+             "prevent": "Usa siempre el cinturón de seguridad (incluso en el asiento trasero de taxis o vehículos de plataforma) y verifica el estado técnico de tu vehículo o bicicleta."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m3-l3",
+       "title": "Tu cuerpo y tu entorno: biomecánico y físico",
+       "kind": "concept",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>Revisa cada ficha completa: abre sus cuatro pestañas y marca los compromisos de autocuidado que ya aplicas o que vas a aplicar.</p>"
+        },
+        {
+         "type": "risk",
+         "id": "ficha-biomecanico",
+         "required": true,
+         "risk": "biomecanico",
+         "title": "Riesgo biomecánico",
+         "icon": "user",
+         "what": "Es el desgaste que sufre tu cuerpo (músculos, tendones, espalda, cuello y muñecas) por mantener malas posturas durante horas, hacer movimientos repetitivos con el ratón o levantar peso de forma incorrecta.",
+         "when": [
+          "Trabajas encorvado frente al portátil como un camarón.",
+          "Apoyas la muñeca en el borde duro del escritorio durante 8 horas.",
+          "Levantas una caja de resmas de papel doblando la cintura en lugar de las rodillas."
+         ],
+         "effects": "Desgaste de músculos, tendones, espalda, cuello y muñecas. El hormigueo y la tensión son alarmas tempranas: si no se atienden, pueden convertirse en lesiones osteomusculares.",
+         "prevent": [
+          "Ajusta la pantalla a la altura de tus ojos y apoya toda la espalda en el espaldar de la silla.",
+          "Realiza pausas activas de 5 minutos cada 2 horas (estira cuello, manos y piernas).",
+          "Si levantas cajas, agáchate flexionando las rodillas y pega la carga al cuerpo."
+         ]
+        },
+        {
+         "type": "risk",
+         "id": "ficha-fisico",
+         "required": true,
+         "risk": "fisico",
+         "title": "Riesgo físico",
+         "icon": "target",
+         "what": "Son los factores ambientales de tu espacio de trabajo —como la iluminación, el ruido o la temperatura— que, al estar en niveles inadecuados, generan fatiga, dolor de cabeza o desconcentración.",
+         "when": [
+          "El reflejo de la ventana da directo sobre tu monitor obligándote a entrecerrar los ojos todo el día.",
+          "El aire acondicionado está congelado justo encima de tu puesto.",
+          "El ruido de llamadas en altavoz de los compañeros te impide concentrarte."
+         ],
+         "effects": "Fatiga, dolor de cabeza o desconcentración. Sin controlar reflejos e iluminación aparecen la fatiga visual y las cefaleas durante la jornada.",
+         "prevent": [
+          "Ubica tu pantalla perpendicular a las ventanas para evitar reflejos y regula el brillo del monitor.",
+          "Usa diademas o audífonos a volumen moderado en reuniones virtuales y mantén un tono de voz adecuado en áreas abiertas.",
+          "Reporta fallas en luminarias parpadeantes o en la climatización del área."
+         ]
+        },
+        {
+         "type": "scenarios",
+         "id": "m3-cuerpo-situaciones",
+         "required": true,
+         "items": [
+          {
+           "situation": "Llevas cuatro horas redactando un informe y sientes hormigueo en la muñeca derecha.",
+           "options": [
+            "Sigo hasta terminar: el hormigueo pasará solo.",
+            "Hago una pausa activa de 5 minutos, estiro cuello y muñecas, y ajusto mi postura.",
+            "Apoyo con más fuerza la muñeca en el borde del escritorio."
+           ],
+           "correct": 1,
+           "feedback": "El hormigueo y la tensión son alarmas tempranas. Las pausas activas de 5 minutos cada 2 horas protegen tus articulaciones."
+          },
+          {
+           "situation": "El sol de la mañana se refleja directo sobre tu monitor.",
+           "options": [
+            "Subo el brillo al máximo.",
+            "Ubico la pantalla perpendicular a la ventana y regulo el brillo.",
+            "Trabajo con los ojos entrecerrados hasta el mediodía."
+           ],
+           "correct": 1,
+           "feedback": "Ubicar la pantalla perpendicular a las ventanas evita reflejos y la fatiga visual."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m3-l4",
+       "title": "Energía y sustancias: eléctrico y químico",
+       "kind": "concept",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "risk",
+         "id": "ficha-electrico",
+         "required": true,
+         "risk": "electrico",
+         "title": "Riesgo eléctrico",
+         "icon": "sparkle",
+         "what": "Es el peligro de recibir una descarga eléctrica (corrientazo) o provocar un cortocircuito e incendio por el mal uso de cables, enchufes y equipos conectados a la red.",
+         "when": [
+          "Conectas una multitoma sobre otra («pulpos eléctricos») para cargar el celular, el portátil y el calentador de tinto al mismo tiempo.",
+          "Dejas el termo de café sin tapa justo encima de las regletas.",
+          "Desconectas cables halando del cordón y no de la clavija."
+         ],
+         "effects": "Descargas eléctricas (corrientazos), cortocircuitos e incendios. Sobrecargar tomas y mezclar líquidos con conexiones eléctricas puede provocarlos.",
+         "prevent": [
+          "No sobrecargues las tomas ni conectes multitomas en serie.",
+          "Mantén líquidos (agua, café, jugos) lejos de equipos electrónicos y conexiones en el piso.",
+          "Reporta de inmediato cables pelados, enchufes quemados o chispazos al área de mantenimiento/SST."
+         ]
+        },
+        {
+         "type": "risk",
+         "id": "ficha-quimico",
+         "required": true,
+         "risk": "quimico",
+         "title": "Riesgo químico",
+         "icon": "nocup",
+         "what": "Es el peligro de sufrir irritaciones en la piel, alergias, mareos o intoxicaciones al inhalar, tocar o ingerir por accidente sustancias químicas presentes en productos de aseo, desinfección o insumos de oficina.",
+         "when": [
+          "Reenvasas cloro, desengrasante o ambientador en una botella de agua sin etiqueta.",
+          "Mezclas varios productos de limpieza al mismo tiempo (generando gases tóxicos).",
+          "Manipulas tóner de impresora derramado sin protección."
+         ],
+         "effects": "Irritaciones en la piel, alergias, mareos o intoxicaciones. Reenvasar productos de aseo en botellas de bebidas es una de las causas más frecuentes de intoxicación accidental en oficinas y hogares.",
+         "prevent": [
+          "Nunca reenvases productos químicos en botellas de bebidas ni retires sus etiquetas originales.",
+          "Evita mezclar sustancias de limpieza y asegúrate de ventilar bien el área cuando se realicen labores de aseo profundo.",
+          "Lee siempre la ficha de datos de seguridad del producto y utiliza los elementos de protección personal (guantes o tapabocas) si debes manipular algún insumo químico."
+         ]
+        },
+        {
+         "type": "truefalse",
+         "id": "m3-vf",
+         "required": true,
+         "title": "¿Verdadero o falso?",
+         "items": [
+          {
+           "statement": "Conectar una multitoma sobre otra es una buena solución cuando no hay enchufes libres.",
+           "answer": false,
+           "feedback": "Falso. Los «pulpos eléctricos» sobrecargan las tomas: no conectes multitomas en serie y reporta la falta de tomas."
+          },
+          {
+           "statement": "Se debe desconectar un equipo halando de la clavija y no del cordón.",
+           "answer": true,
+           "feedback": "Verdadero. Desconectar halando del cordón es un mal uso de los cables que puede provocar una descarga o un cortocircuito."
+          },
+          {
+           "statement": "Si un producto de limpieza está en una botella de agua, el color basta para saber que no es apto para tomar.",
+           "answer": false,
+           "feedback": "Falso. Nunca reenvases químicos en botellas de bebidas ni retires sus etiquetas originales."
+          },
+          {
+           "statement": "Mezclar varios productos de limpieza puede generar gases tóxicos.",
+           "answer": true,
+           "feedback": "Verdadero. Evita mezclarlos y ventila bien el área durante el aseo profundo."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m3-l5",
+       "title": "Espacios y desplazamientos: locativo, vial y público",
+       "kind": "concept",
+       "minutes": 8,
+       "blocks": [
+        {
+         "type": "risk",
+         "id": "ficha-locativo",
+         "required": true,
+         "risk": "locativo",
+         "title": "Riesgo locativo",
+         "icon": "building",
+         "what": "Son las fallas o el desorden en la infraestructura física de la oficina (pisos, escaleras, paredes, techos, puertas y almacenamiento) que pueden causar caídas, golpes o atrapamientos.",
+         "when": [
+          "Dejas los cajones inferiores del archivador abiertos.",
+          "Cruzas cables de cargadores por el pasillo como trampas invisibles.",
+          "Bajas las escaleras mirando el celular sin agarrarte del pasamanos.",
+          "Apilas cajas hasta el techo."
+         ],
+         "effects": "Caídas, golpes o atrapamientos. Los cajones abiertos y el desorden en zonas de paso son causa frecuente de caídas en oficinas.",
+         "prevent": [
+          "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados.",
+          "Usa siempre el pasamanos al subir o bajar escaleras y camina (nunca corras).",
+          "Reporta baldosas sueltas, pisos húmedos sin señalización o lámparas flojas."
+         ]
+        },
+        {
+         "type": "risk",
+         "id": "ficha-vial",
+         "required": true,
+         "risk": "vial",
+         "title": "Riesgo vial",
+         "icon": "map",
+         "what": "Es la probabilidad de sufrir o provocar un accidente de tránsito mientras te movilizas hacia el trabajo, regresas a casa o realizas una diligencia laboral, ya sea como conductor, pasajero o peatón.",
+         "when": [
+          "Cruzas la calle mirando un mensaje de WhatsApp del trabajo.",
+          "Vas con afán a una reunión externa excediendo los límites de velocidad.",
+          "Conduces bajo la lluvia con fatiga visual tras una jornada larga."
+         ],
+         "effects": "Sufrir o provocar un accidente de tránsito. La distracción con el celular es una de las mayores causas de atropellamiento peatonal: ningún mensaje vale tu vida.",
+         "prevent": [
+          "Cero uso del celular al caminar por la calle o al conducir (ni siquiera en el semáforo).",
+          "Respeta siempre las cebras, puentes peatonales y señales de tránsito.",
+          "Usa siempre el cinturón de seguridad (incluso en el asiento trasero de taxis o vehículos de plataforma) y verifica el estado técnico de tu vehículo o bicicleta."
+         ]
+        },
+        {
+         "type": "risk",
+         "id": "ficha-publico",
+         "required": true,
+         "risk": "publico",
+         "title": "Riesgo público",
+         "icon": "shield",
+         "what": "Son todas las situaciones de inseguridad o violencia externa a las que estamos expuestos por el simple hecho de transitar en la calle o atender público (robos, asonadas, estafas o agresiones de terceros).",
+         "when": [
+          "Sales de la oficina con el carné institucional colgado al cuello y el portátil visible en una mochila.",
+          "Retiras dinero en cajeros solitarios en horario laboral.",
+          "Atiendes a un cliente exaltado en recepción."
+         ],
+         "effects": "Robos, asonadas, estafas o agresiones de terceros. El carné visible, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
+         "prevent": [
+          "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones.",
+          "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno.",
+          "Ante un hurto, nunca opongas resistencia: tu vida vale infinitamente más que cualquier equipo de la empresa."
+         ]
+        },
+        {
+         "type": "classify",
+         "id": "m3-cual-riesgo",
+         "required": true,
+         "categories": [
+          {
+           "id": "locativo",
+           "label": "Locativo",
+           "icon": "building"
+          },
+          {
+           "id": "vial",
+           "label": "Vial",
+           "icon": "map"
+          },
+          {
+           "id": "publico",
+           "label": "Público",
+           "icon": "shield"
+          }
+         ],
+         "items": [
+          {
+           "text": "Apilas cajas hasta el techo en el cuarto de archivo.",
+           "answer": "locativo",
+           "feedback": "Es riesgo locativo: el desorden en el almacenamiento puede causar golpes y atrapamientos."
+          },
+          {
+           "text": "Vas con afán a una reunión externa excediendo los límites de velocidad.",
+           "answer": "vial",
+           "feedback": "Es riesgo vial: aumenta la probabilidad de sufrir o provocar un accidente de tránsito."
+          },
+          {
+           "text": "Retiras dinero en un cajero solitario durante la jornada.",
+           "answer": "publico",
+           "feedback": "Es riesgo público: te expone a robos de terceros."
+          },
+          {
+           "text": "Bajas las escaleras mirando el celular sin agarrarte del pasamanos.",
+           "answer": "locativo",
+           "feedback": "Es riesgo locativo: usa siempre el pasamanos y camina, nunca corras."
+          },
+          {
+           "text": "Viajas en el asiento trasero de un taxi sin cinturón de seguridad.",
+           "answer": "vial",
+           "feedback": "Es riesgo vial: usa siempre el cinturón, incluso en el asiento trasero."
+          },
+          {
+           "text": "Atiendes a un cliente exaltado en recepción.",
+           "answer": "publico",
+           "feedback": "Es riesgo público: incluye las agresiones de terceros al atender público."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m3-l6",
+       "title": "Tu bienestar: riesgo psicosocial",
+       "kind": "practice",
+       "minutes": 5,
+       "blocks": [
+        {
+         "type": "risk",
+         "id": "ficha-psicosocial",
+         "required": true,
+         "risk": "psicosocial",
+         "title": "Riesgo psicosocial",
+         "icon": "heart",
+         "what": "Es el impacto en tu salud mental, emocional y física causado por el estrés crónico, la sobrecarga de tareas, la mala comunicación, el aislamiento o el irrespeto a tus tiempos de descanso.",
+         "when": [
+          "Te llegan correos o mensajes laborales a las 9:00 p. m. esperando respuesta inmediata.",
+          "Acumulas tareas sin pedir apoyo por miedo a decir «no alcanzo».",
+          "Sientes tensión constante por conflictos no resueltos con un compañero."
+         ],
+         "effects": "Afecta tu salud mental, emocional y física. La sobrecarga sin comunicar ni priorizar lleva a una sobrecarga aguda.",
+         "prevent": [
+          "Planifica y prioriza tus tareas diarias; comunica a tu líder con tiempo si tu carga supera tu capacidad.",
+          "Aplica la desconexión digital: silencia notificaciones laborales fuera de tu horario.",
+          "Usa los canales institucionales (Líder, Talento Humano o Comité de Convivencia) ante cualquier conflicto o situación de maltrato."
+         ]
+        },
+        {
+         "type": "scenarios",
+         "id": "m3-psico-situaciones",
+         "required": true,
+         "items": [
+          {
+           "situation": "Tienes tres informes urgentes y dos compañeros te piden favores «para ya mismo».",
+           "options": [
+            "Acepto todo y me salto el almuerzo.",
+            "Priorizo mis entregas, comunico mis tiempos y pido apoyo a mi líder para organizar la carga.",
+            "Ignoro los mensajes hasta el final del día."
+           ],
+           "correct": 1,
+           "feedback": "Comunicar tu capacidad real y priorizar con tu líder evita la sobrecarga aguda y protege tu salud mental."
+          },
+          {
+           "situation": "Son las 9:00 p. m. y te llega un correo del trabajo que pide respuesta inmediata.",
+           "options": [
+            "Aplico la desconexión digital: las notificaciones laborales están silenciadas fuera de mi horario.",
+            "Respondo de inmediato para quedar bien.",
+            "Me quedo despierto revisando el correo por si llega algo más."
+           ],
+           "correct": 0,
+           "feedback": "La desconexión digital protege tus tiempos de descanso fuera de la jornada laboral."
+          }
+         ]
+        },
+        {
+         "type": "keypoint",
+         "icon": "handshake",
+         "title": "No estás solo",
+         "text": "Ante cualquier conflicto o situación de maltrato usa los canales institucionales: tu líder, Talento Humano o el Comité de Convivencia Laboral."
+        }
+       ]
+      },
+      {
+       "id": "m3-l7",
+       "title": "Pieza gráfica: Mapa de riesgos de la oficina",
+       "kind": "resource",
+       "minutes": 3,
+       "blocks": [
+        {
+         "type": "infographic",
+         "id": "info-m3",
+         "title": "Detectives del autocuidado",
+         "subtitle": "Los 8 riesgos de nuestro día a día · Conecty 2026",
+         "items": [
+          {
+           "icon": "user",
+           "title": "Riesgo biomecánico",
+           "text": "Ajusta la pantalla a la altura de tus ojos y apoya toda la espalda en el espaldar de la silla."
+          },
+          {
+           "icon": "map",
+           "title": "Riesgo vial",
+           "text": "Cero uso del celular al caminar por la calle o al conducir (ni siquiera en el semáforo)."
+          },
+          {
+           "icon": "shield",
+           "title": "Riesgo público",
+           "text": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+          },
+          {
+           "icon": "sparkle",
+           "title": "Riesgo eléctrico",
+           "text": "No sobrecargues las tomas ni conectes multitomas en serie."
+          },
+          {
+           "icon": "heart",
+           "title": "Riesgo psicosocial",
+           "text": "Planifica y prioriza tus tareas diarias; comunica a tu líder con tiempo si tu carga supera tu capacidad."
+          },
+          {
+           "icon": "target",
+           "title": "Riesgo físico",
+           "text": "Ubica tu pantalla perpendicular a las ventanas para evitar reflejos y regula el brillo del monitor."
+          },
+          {
+           "icon": "building",
+           "title": "Riesgo locativo",
+           "text": "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados."
+          },
+          {
+           "icon": "nocup",
+           "title": "Riesgo químico",
+           "text": "Nunca reenvases productos químicos en botellas de bebidas ni retires sus etiquetas originales."
+          }
+         ],
+         "footer": "Una oficina tiene trampas silenciosas: reconócelas y actúa con autocuidado."
+        }
+       ]
+      },
+      {
+       "id": "m3-l8",
+       "title": "Evaluación del Módulo 3",
+       "kind": "quiz",
+       "minutes": 7,
+       "blocks": [
+        {
+         "type": "quiz",
+         "id": "quiz-m3",
+         "required": true,
+         "title": "Evaluación · Detectives del autocuidado",
+         "settings": {
+          "maxAttempts": 2,
+          "passingScore": 85
+         },
+         "questions": [
+          {
+           "prompt": "¿Qué medida previene el riesgo biomecánico al levantar una caja de resmas?",
+           "options": [
+            "Doblar la cintura para levantarla más rápido.",
+            "Agacharse flexionando las rodillas y pegar la carga al cuerpo.",
+            "Levantarla con los brazos extendidos lejos del cuerpo."
+           ],
+           "correct": 1,
+           "feedback": "Si levantas cajas, agáchate flexionando las rodillas y pega la carga al cuerpo."
+          },
+          {
+           "prompt": "¿Cuál es la regla sobre el uso del celular frente al riesgo vial?",
+           "options": [
+            "Se puede usar en el semáforo.",
+            "Cero uso del celular al caminar por la calle o al conducir, ni siquiera en el semáforo.",
+            "Se puede usar si se camina despacio."
+           ],
+           "correct": 1,
+           "feedback": "Cero uso del celular al caminar por la calle o al conducir (ni siquiera en el semáforo)."
+          },
+          {
+           "prompt": "Ante un hurto en la calle, ¿qué debes hacer?",
+           "options": [
+            "Nunca oponer resistencia: tu vida vale más que cualquier equipo.",
+            "Defender el portátil de la empresa.",
+            "Perseguir al delincuente."
+           ],
+           "correct": 0,
+           "feedback": "Ante un hurto, nunca opongas resistencia: tu vida vale infinitamente más que cualquier equipo de la empresa."
+          },
+          {
+           "prompt": "¿Qué es un «pulpo eléctrico»?",
+           "options": [
+            "Un cable de extensión certificado.",
+            "Conectar una multitoma sobre otra para cargar varios equipos al tiempo.",
+            "Un regulador de voltaje."
+           ],
+           "correct": 1,
+           "feedback": "Conectar multitomas en serie sobrecarga las tomas y puede provocar cortocircuitos o incendios."
+          },
+          {
+           "prompt": "¿Qué acción ayuda a prevenir el riesgo psicosocial?",
+           "options": [
+            "Silenciar las notificaciones laborales fuera del horario y comunicar a tiempo cuando la carga supera tu capacidad.",
+            "Responder todos los mensajes de inmediato a cualquier hora.",
+            "Evitar contarle al líder que no alcanzas."
+           ],
+           "correct": 0,
+           "feedback": "La desconexión digital y comunicar tu capacidad real protegen tu salud mental."
+          },
+          {
+           "prompt": "¿Cómo se debe ubicar la pantalla para evitar reflejos (riesgo físico)?",
+           "options": [
+            "Frente a la ventana.",
+            "De espaldas a la ventana, con el brillo al máximo.",
+            "Perpendicular a las ventanas, regulando el brillo del monitor."
+           ],
+           "correct": 2,
+           "feedback": "Ubica tu pantalla perpendicular a las ventanas para evitar reflejos y regula el brillo del monitor."
+          },
+          {
+           "prompt": "¿Cuál de estas situaciones es un riesgo locativo?",
+           "options": [
+            "Dejar abiertos los cajones inferiores del archivador.",
+            "Recibir mensajes laborales en la noche.",
+            "Atender a un cliente exaltado."
+           ],
+           "correct": 0,
+           "feedback": "Los cajones abiertos y el desorden en zonas de paso son causa frecuente de caídas en oficinas."
+          },
+          {
+           "prompt": "¿Qué norma básica previene el riesgo químico?",
+           "options": [
+            "Reenvasar los productos en botellas pequeñas para ahorrar espacio.",
+            "Nunca reenvasar productos químicos en botellas de bebidas ni retirar sus etiquetas originales.",
+            "Mezclar productos de limpieza para que limpien mejor."
+           ],
+           "correct": 1,
+           "feedback": "Todo producto debe conservar su envase y etiqueta original."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "number": 3,
+   "title": "Construyamos entornos laborales seguros y respetuosos",
+   "purpose": "Fortalecer el conocimiento sobre la prevención del acoso laboral y sexual, las conductas que afectan la convivencia y los mecanismos institucionales para reportar situaciones que puedan vulnerar el bienestar de los colaboradores.",
+   "color": "#00AAD5",
+   "ink": "#FFFFFF",
+   "icon": "handshake",
+   "badge": "constructor",
+   "modules": [
+    {
+     "id": "m4",
+     "number": 4,
+     "title": "Prevención del acoso laboral",
+     "experience": "Construyamos espacios seguros",
+     "objective": "Reconocer qué es el acoso laboral y sus modalidades, diferenciarlo de las actuaciones legítimas de dirección y conocer el procedimiento para reportar presuntas situaciones de acoso.",
+     "lessons": [
+      {
+       "id": "m4-l1",
+       "title": "Reglas claras",
+       "kind": "intro",
+       "minutes": 4,
+       "blocks": [
+        {
+         "type": "intro",
+         "eyebrow": "Módulo 4 · Construyamos espacios seguros",
+         "title": "Reglas claras para convivir",
+         "body": "Un entorno de trabajo seguro también es un entorno respetuoso. Conocer qué es —y qué no es— acoso laboral nos ayuda a cuidarnos y a actuar a tiempo.",
+         "art": "handshake"
+        },
+        {
+         "type": "keypoint",
+         "icon": "book",
+         "title": "¿Qué es el acoso laboral?",
+         "text": "De acuerdo con nuestro Reglamento Interno de Trabajo (Capítulo XIX) y la Ley 1010 de 2006, el acoso laboral es toda conducta persistente y demostrable ejercida sobre un trabajador o contratista por parte de un jefe, compañero o subalterno, encaminada a infundir miedo, intimidación, terror, angustia, causar perjuicio laboral, desmotivación o inducir la renuncia."
+        },
+        {
+         "type": "accordion",
+         "items": [
+          {
+           "title": "Las palabras clave: persistente y demostrable",
+           "html": "<p>El acoso laboral es una conducta <strong>persistente y demostrable</strong>. Puede ejercerla un jefe, un compañero o un subalterno sobre un trabajador o contratista.</p>"
+          },
+          {
+           "title": "¿Qué busca esa conducta?",
+           "html": "<p>Infundir miedo, intimidación, terror o angustia; causar perjuicio laboral o desmotivación, o inducir la renuncia.</p>"
+          },
+          {
+           "title": "¿Y el acoso sexual?",
+           "html": "<p>El acoso sexual en el contexto laboral es igualmente prohibido y <strong>se atiende incluso si ocurre una sola vez</strong>, bajo la Ley 2365 de 2024.</p>"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m4-l2",
+       "title": "Las seis modalidades",
+       "kind": "explore",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>El acoso laboral puede presentarse de seis formas. Abre cada tarjeta para conocerla.</p>"
+        },
+        {
+         "type": "cards",
+         "id": "modalidades",
+         "required": true,
+         "instructions": "Abre las 6 tarjetas para continuar",
+         "cards": [
+          {
+           "icon": "heart",
+           "title": "Maltrato laboral",
+           "teaser": "Modalidad 1",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Violencia física o moral, expresiones verbales injuriosas, burlas sobre la apariencia física o descalificación profesional humillante frente a compañeros."
+            }
+           ]
+          },
+          {
+           "icon": "search",
+           "title": "Persecución laboral",
+           "teaser": "Modalidad 2",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Conductas reiteradas o arbitrarias para inducir la renuncia (cargas excesivas injustificadas, cambios bruscos de horario o amenazas injustificadas de despido en público)."
+            }
+           ]
+          },
+          {
+           "icon": "user",
+           "title": "Discriminación laboral",
+           "teaser": "Modalidad 3",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Trato diferenciado sin razón objetiva por raza, género, origen, religión, preferencia política o situación social."
+            }
+           ]
+          },
+          {
+           "icon": "lock",
+           "title": "Entorpecimiento laboral",
+           "teaser": "Modalidad 4",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Obstaculizar o retardar la labor ocultando información, insumos, mensajes electrónicos o dañando instrumentos de trabajo."
+            }
+           ]
+          },
+          {
+           "icon": "target",
+           "title": "Inequidad laboral",
+           "teaser": "Modalidad 5",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Asignación de funciones a menosprecio del trabajador."
+            }
+           ]
+          },
+          {
+           "icon": "shield",
+           "title": "Desprotección laboral",
+           "teaser": "Modalidad 6",
+           "sections": [
+            {
+             "label": "En qué consiste",
+             "text": "Asignar funciones poniendo en riesgo la integridad del trabajador sin los requisitos mínimos de seguridad."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "classify",
+         "id": "m4-modalidad",
+         "required": true,
+         "categories": [
+          {
+           "id": "maltrato",
+           "label": "Maltrato",
+           "icon": "heart"
+          },
+          {
+           "id": "entorpecimiento",
+           "label": "Entorpecimiento",
+           "icon": "lock"
+          },
+          {
+           "id": "persecucion",
+           "label": "Persecución",
+           "icon": "search"
+          }
+         ],
+         "items": [
+          {
+           "text": "Burlas sobre la apariencia física de un compañero frente al equipo.",
+           "answer": "maltrato",
+           "feedback": "Las burlas sobre la apariencia física son maltrato laboral."
+          },
+          {
+           "text": "Ocultarle a un compañero los correos que necesita para cumplir sus entregas.",
+           "answer": "entorpecimiento",
+           "feedback": "Ocultar información o mensajes electrónicos para retardar la labor es entorpecimiento laboral."
+          },
+          {
+           "text": "Amenazar injustificadamente con el despido en público para inducir la renuncia.",
+           "answer": "persecucion",
+           "feedback": "Las amenazas injustificadas de despido en público para inducir la renuncia son persecución laboral."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m4-l3",
+       "title": "¿Es acoso laboral o una actuación legítima de dirección?",
+       "kind": "practice",
+       "minutes": 7,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>No toda exigencia es acoso. Analiza cada situación y decide: <strong>¿es acoso laboral o es una actuación legítima de dirección?</strong></p>"
+        },
+        {
+         "type": "classify",
+         "id": "m4-si-no",
+         "required": true,
+         "categories": [
+          {
+           "id": "si",
+           "label": "Sí es acoso laboral",
+           "icon": "x"
+          },
+          {
+           "id": "no",
+           "label": "No es acoso laboral",
+           "icon": "check"
+          }
+         ],
+         "items": [
+          {
+           "text": "Insultos, apodos ofensivos o comentarios humillantes en público sobre tu trabajo o apariencia.",
+           "answer": "si",
+           "feedback": "Sí es acoso laboral."
+          },
+          {
+           "text": "Exigencias y órdenes necesarias para mantener la disciplina y el cumplimiento de tus funciones.",
+           "answer": "no",
+           "feedback": "No es acoso laboral: son facultades legítimas de dirección."
+          },
+          {
+           "text": "Ocultar correos o archivos necesarios para que no puedas cumplir tus entregas.",
+           "answer": "si",
+           "feedback": "Sí es acoso laboral."
+          },
+          {
+           "text": "Memorandos o llamados de atención basados en indicadores objetivos de rendimiento o incumplimiento de deberes.",
+           "answer": "no",
+           "feedback": "No es acoso laboral: evaluar con criterios objetivos hace parte de la dirección."
+          },
+          {
+           "text": "Exigir horarios excesivos o cambios sorpresivos de turno sin fundamento técnico ni necesidad del servicio.",
+           "answer": "si",
+           "feedback": "Sí es acoso laboral."
+          },
+          {
+           "text": "Solicitar colaboración extra razonable para garantizar la continuidad del servicio en momentos críticos de la operación.",
+           "answer": "no",
+           "feedback": "No es acoso laboral."
+          },
+          {
+           "text": "Incumplir sistemáticamente las políticas de desconexión laboral.",
+           "answer": "si",
+           "feedback": "Sí es acoso laboral."
+          },
+          {
+           "text": "Ejercer la potestad disciplinaria respetando el debido proceso establecido en el Reglamento.",
+           "answer": "no",
+           "feedback": "No es acoso laboral."
+          }
+         ]
+        },
+        {
+         "type": "compare",
+         "columns": [
+          {
+           "title": "Lo que SÍ es acoso laboral",
+           "icon": "x",
+           "items": [
+            "Insultos, apodos ofensivos o comentarios humillantes en público sobre tu trabajo o apariencia.",
+            "Ocultar correos o archivos necesarios para que no puedas cumplir tus entregas.",
+            "Exigir horarios excesivos o cambios sorpresivos de turno sin fundamento técnico ni necesidad del servicio.",
+            "Incumplir sistemáticamente las políticas de desconexión laboral."
+           ]
+          },
+          {
+           "title": "Lo que NO es acoso laboral",
+           "icon": "check",
+           "items": [
+            "Exigencias y órdenes necesarias para mantener la disciplina y el cumplimiento de tus funciones.",
+            "Memorandos o llamados de atención basados en indicadores objetivos de rendimiento o incumplimiento de deberes.",
+            "Solicitar colaboración extra razonable para garantizar la continuidad del servicio en momentos críticos de la operación.",
+            "Ejercer la potestad disciplinaria respetando el debido proceso establecido en el Reglamento."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m4-l4",
+       "title": "¿Cómo reportar una presunta situación de acoso?",
+       "kind": "concept",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "text",
+         "html": "<p>El procedimiento tiene <strong>cuatro momentos</strong>. Abre cada uno para conocerlo.</p>"
+        },
+        {
+         "type": "process",
+         "id": "ruta-reporte",
+         "required": true,
+         "steps": [
+          {
+           "icon": "clipboard",
+           "title": "Presentación de la queja",
+           "text": "Dirígete al Secretario del Comité de Convivencia Laboral (o a cualquiera de sus miembros) por medio escrito o electrónico, describiendo los hechos (tiempo, modo y lugar) y aportando las pruebas o testigos si los tienes.",
+           "note": "Si se trata de acoso sexual, puedes acudir también directamente al empleador por canal físico, electrónico o verbal."
+          },
+          {
+           "icon": "lock",
+           "title": "Confidencialidad y escucha individual",
+           "text": "El Comité garantiza reserva absoluta. Citará por separado a cada parte para escuchar su versión de los hechos."
+          },
+          {
+           "icon": "handshake",
+           "title": "Espacio de conciliación",
+           "text": "Se realizará una reunión conjunta para promover el diálogo, establecer compromisos de convivencia y formular planes de mejora."
+          },
+          {
+           "icon": "clock",
+           "title": "Tiempos y seguimiento",
+           "text": "Todo el trámite preventivo interno debe resolverse en un plazo máximo de 65 días calendario desde la recepción de la queja. El Comité hará seguimiento a los acuerdos; si no hay conciliación o la conducta persiste, remitirá el caso a la alta dirección.",
+           "highlight": "65 días calendario"
+          }
+         ]
+        },
+        {
+         "type": "keypoint",
+         "icon": "info",
+         "title": "Recuerda",
+         "text": "Las quejas deben presentarse de buena fe; formular denuncias temerarias o sin fundamento fáctico acarrea sanciones legales."
+        }
+       ]
+      },
+      {
+       "id": "m4-l5",
+       "title": "El rol del Comité de Convivencia Laboral",
+       "kind": "concept",
+       "minutes": 4,
+       "blocks": [
+        {
+         "type": "compare",
+         "columns": [
+          {
+           "title": "El Comité SÍ",
+           "icon": "check",
+           "items": [
+            "Promueve un ambiente laboral sano y previene conductas de acoso laboral.",
+            "Canaliza de forma confidencial las inquietudes que afectan la convivencia.",
+            "Escucha individualmente a las partes y promueve acuerdos de convivencia.",
+            "Hace seguimiento a los compromisos y, si no hay conciliación o la conducta persiste, remite el caso a la alta dirección."
+           ]
+          },
+          {
+           "title": "El Comité NO",
+           "icon": "x",
+           "items": [
+            "No sanciona: emite recomendaciones a la dirección.",
+            "No despide ni impone castigos.",
+            "No es una instancia sancionatoria: es un escenario preventivo y conciliatorio."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "scenarios",
+         "id": "m4-casos",
+         "required": true,
+         "items": [
+          {
+           "situation": "Un compañero lleva semanas haciéndote burlas constantes frente al equipo. ¿Qué haces?",
+           "options": [
+            "Le respondo con burlas para que sienta lo mismo.",
+            "Presento mi queja ante el Comité de Convivencia Laboral, por escrito o medio electrónico, describiendo los hechos.",
+            "Espero a que pase solo."
+           ],
+           "correct": 1,
+           "feedback": "El Comité de Convivencia recibe la queja, garantiza reserva absoluta y escucha a cada parte por separado."
+          },
+          {
+           "situation": "Presentaste una queja y quieres saber cuánto puede tardar el trámite preventivo interno.",
+           "options": [
+            "Un plazo máximo de 65 días calendario desde la recepción de la queja.",
+            "No tiene un plazo definido.",
+            "Una semana."
+           ],
+           "correct": 0,
+           "feedback": "Todo el trámite preventivo interno debe resolverse en un plazo máximo de 65 días calendario desde la recepción de la queja."
+          },
+          {
+           "situation": "Tras la conciliación, la conducta persiste. ¿Qué hace el Comité?",
+           "options": [
+            "Despide a la persona.",
+            "Archiva el caso.",
+            "Remite el caso a la alta dirección."
+           ],
+           "correct": 2,
+           "feedback": "Si no hay conciliación o la conducta persiste, el Comité remite el caso a la alta dirección. El Comité no sanciona."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m4-l6",
+       "title": "Pieza gráfica: Ruta de reporte",
+       "kind": "resource",
+       "minutes": 2,
+       "blocks": [
+        {
+         "type": "infographic",
+         "id": "info-m4",
+         "title": "Construyamos espacios seguros",
+         "subtitle": "¿Cómo reportar una presunta situación de acoso? · Conecty 2026",
+         "items": [
+          {
+           "icon": "clipboard",
+           "title": "1. Presenta la queja",
+           "text": "Ante el Secretario del Comité de Convivencia (o cualquiera de sus miembros), por escrito o medio electrónico: tiempo, modo, lugar, pruebas o testigos."
+          },
+          {
+           "icon": "lock",
+           "title": "2. Confidencialidad",
+           "text": "Reserva absoluta. El Comité escucha por separado a cada parte."
+          },
+          {
+           "icon": "handshake",
+           "title": "3. Conciliación",
+           "text": "Reunión conjunta: diálogo, compromisos de convivencia y planes de mejora."
+          },
+          {
+           "icon": "clock",
+           "title": "4. Tiempos y seguimiento",
+           "text": "Máximo 65 días calendario. Sin conciliación o si la conducta persiste, el caso pasa a la alta dirección."
+          }
+         ],
+         "footer": "El Comité de Convivencia es preventivo y conciliatorio: no sanciona."
+        }
+       ]
+      },
+      {
+       "id": "m4-l7",
+       "title": "Evaluación del Módulo 4",
+       "kind": "quiz",
+       "minutes": 6,
+       "blocks": [
+        {
+         "type": "quiz",
+         "id": "quiz-m4",
+         "required": true,
+         "title": "Evaluación · Construyamos espacios seguros",
+         "settings": {
+          "maxAttempts": 2,
+          "passingScore": 85
+         },
+         "questions": [
+          {
+           "prompt": "Según el material, ¿qué características tiene la conducta de acoso laboral?",
+           "options": [
+            "Es persistente y demostrable.",
+            "Es cualquier desacuerdo con el jefe.",
+            "Es una sola discusión puntual."
+           ],
+           "correct": 0,
+           "feedback": "El acoso laboral es toda conducta persistente y demostrable ejercida sobre un trabajador o contratista."
+          },
+          {
+           "prompt": "¿Cuál de estas conductas corresponde al entorpecimiento laboral?",
+           "options": [
+            "Asignar funciones a menosprecio del trabajador.",
+            "Ocultar información, insumos o mensajes electrónicos para obstaculizar la labor.",
+            "Trato diferenciado por religión."
+           ],
+           "correct": 1,
+           "feedback": "El entorpecimiento laboral consiste en obstaculizar o retardar la labor ocultando información, insumos, mensajes electrónicos o dañando instrumentos de trabajo."
+          },
+          {
+           "prompt": "¿Cuál de estas situaciones NO constituye acoso laboral?",
+           "options": [
+            "Insultos en público sobre tu trabajo.",
+            "Incumplir sistemáticamente las políticas de desconexión laboral.",
+            "Un memorando basado en indicadores objetivos de rendimiento."
+           ],
+           "correct": 2,
+           "feedback": "Los memorandos o llamados de atención basados en indicadores objetivos de rendimiento no son acoso laboral."
+          },
+          {
+           "prompt": "¿Qué dice el material sobre el acoso sexual en el contexto laboral?",
+           "options": [
+            "Solo se atiende si ocurre varias veces.",
+            "Es igualmente prohibido y se atiende incluso si ocurre una sola vez.",
+            "No es competencia de la empresa."
+           ],
+           "correct": 1,
+           "feedback": "El acoso sexual en el contexto laboral es igualmente prohibido y se atiende incluso si ocurre una sola vez, bajo la Ley 2365 de 2024."
+          },
+          {
+           "prompt": "¿Ante quién se presenta la queja por presunto acoso laboral?",
+           "options": [
+            "Ante el Secretario del Comité de Convivencia Laboral o cualquiera de sus miembros.",
+            "Ante la Brigada de Emergencias.",
+            "Ante cualquier compañero del área."
+           ],
+           "correct": 0,
+           "feedback": "La queja se presenta al Secretario del Comité de Convivencia Laboral (o a cualquiera de sus miembros), por medio escrito o electrónico."
+          },
+          {
+           "prompt": "¿Cuál es el plazo máximo del trámite preventivo interno?",
+           "options": [
+            "30 días hábiles.",
+            "65 días calendario desde la recepción de la queja.",
+            "6 meses."
+           ],
+           "correct": 1,
+           "feedback": "Todo el trámite preventivo interno debe resolverse en un plazo máximo de 65 días calendario desde la recepción de la queja."
+          },
+          {
+           "prompt": "Si no hay conciliación o la conducta persiste, ¿qué hace el Comité de Convivencia Laboral?",
+           "options": [
+            "Sanciona a la persona.",
+            "Remite el caso a la alta dirección.",
+            "Cierra el caso sin más."
+           ],
+           "correct": 1,
+           "feedback": "El Comité hace seguimiento a los acuerdos y, si no hay conciliación o la conducta persiste, remite el caso a la alta dirección."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "number": 4,
+   "title": "Pongamos en práctica lo aprendido",
+   "purpose": "Verificar la apropiación de los conocimientos adquiridos durante la ruta mediante situaciones relacionadas con los riesgos laborales, el autocuidado y la convivencia.",
+   "color": "#001E62",
+   "ink": "#FFF36D",
+   "icon": "star",
+   "badge": "embajador",
+   "modules": [
+    {
+     "id": "m5",
+     "number": 5,
+     "title": "Evaluación de conocimientos: ¿Qué harías tú en la oficina?",
+     "experience": "¿Qué harías tú en la oficina?",
+     "objective": "Verificar la apropiación de lo aprendido en la ruta mediante once situaciones de la vida en la oficina relacionadas con los riesgos laborales, el autocuidado y la convivencia.",
+     "lessons": [
+      {
+       "id": "m5-l1",
+       "title": "Llegó el momento de ponerlo en práctica",
+       "kind": "intro",
+       "minutes": 3,
+       "blocks": [
+        {
+         "type": "intro",
+         "eyebrow": "Módulo 5 · ¿Qué harías tú en la oficina?",
+         "title": "Once situaciones, una meta",
+         "body": "Recorriste las políticas, tu red de respaldo, los riesgos de tu día a día y la ruta para construir espacios seguros. Ahora vas a decidir qué harías tú en once situaciones de la vida en la oficina.",
+         "art": "star"
+        },
+        {
+         "type": "steps",
+         "title": "Antes de comenzar",
+         "items": [
+          {
+           "icon": "target",
+           "title": "Una situación a la vez",
+           "text": "Lee el caso, elige una opción y confírmala. Recibirás retroalimentación inmediata."
+          },
+          {
+           "icon": "award",
+           "title": "Criterio de aprobación",
+           "text": "Necesitas el 85 % de respuestas correctas. Tienes 2 intentos."
+          },
+          {
+           "icon": "book",
+           "title": "Repasa si lo necesitas",
+           "text": "Antes de comenzar puedes consultar la pieza de síntesis de toda la ruta en la siguiente actividad."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "m5-l2",
+       "title": "Pieza gráfica: Toda la ruta en una mirada",
+       "kind": "resource",
+       "minutes": 4,
+       "blocks": [
+        {
+         "type": "infographic",
+         "id": "info-m5",
+         "title": "¿Qué harías tú en la oficina?",
+         "subtitle": "Síntesis de la ruta de reinducción SST · Conecty 2026",
+         "items": [
+          {
+           "icon": "flag",
+           "title": "Las reglas del juego",
+           "text": "Política Integral de SST; cero tolerancia a alcohol y SPA; espacios libres de acoso y violencia; desconexión laboral y seguridad vial."
+          },
+          {
+           "icon": "network",
+           "title": "Tu red de respaldo",
+           "text": "COPASST: condiciones inseguras. Comité de Convivencia: convivencia y acoso (no sanciona). Brigada: emergencias y primeros auxilios."
+          },
+          {
+           "icon": "search",
+           "title": "Detectives del autocuidado",
+           "text": "Biomecánico, vial, público, eléctrico, psicosocial, físico, locativo y químico: reconócelos y aplica sus controles."
+          },
+          {
+           "icon": "handshake",
+           "title": "Espacios seguros",
+           "text": "El acoso laboral es persistente y demostrable. Queja ante el Comité, confidencialidad, conciliación y máximo 65 días calendario."
+          }
+         ],
+         "footer": "El acuerdo diario para que todos regresemos sanos y salvos a casa."
+        }
+       ]
+      },
+      {
+       "id": "m5-l3",
+       "title": "Evaluación final: ¿Qué harías tú en la oficina?",
+       "kind": "quiz",
+       "minutes": 15,
+       "blocks": [
+        {
+         "type": "quiz",
+         "id": "quiz-m5",
+         "required": true,
+         "title": "Evaluación final · ¿Qué harías tú en la oficina?",
+         "settings": {
+          "maxAttempts": 2,
+          "passingScore": 85
+         },
+         "source": "Preguntas textuales del documento de reinducción de Conecty (Módulo 5).",
+         "questions": [
+          {
+           "tag": "Pregunta 1 · Riesgo Biomecánico",
+           "prompt": "Caso: Son las 3:00 p. m. y llevas cuatro horas redactando un informe. Tu espalda empieza a curvarse como un signo de interrogación y sientes hormigueo en la muñeca derecha. ¿Cuál es la decisión correcta?",
+           "options": [
+            "Tomarte un café doble para aguantar el tirón hasta las 5:00 p. m. y terminar de una vez.",
+            "Hacer una pausa activa de 5 minutos, estirar cuello y muñecas, y ajustar tu postura en el espaldar de la silla.",
+            "Ponerte un cojín decorativo en la cabeza para mejorar la postura mientras sigues tecleando."
+           ],
+           "correct": 1,
+           "feedback": "El hormigueo y la tensión son alarmas tempranas. Realizar pausas activas protege tus articulaciones y previene lesiones osteomusculares."
+          },
+          {
+           "tag": "Pregunta 2 · Riesgo Eléctrico y Locativo",
+           "prompt": "Caso: Llegas a tu puesto con un vaso gigante de café caliente y notas que no hay enchufes libres. Ves una multitoma en el piso que ya tiene conectados dos monitores, un ventilador y otra multitoma más pequeña. ¿Qué haces?",
+           "options": [
+            "Conectas tu cargador en el único huequito libre y pones el café justo al lado.",
+            "Desconectas el monitor de tu compañero de al lado mientras él fue al baño.",
+            "Evitas crear un \"pulpo eléctrico\", ubicas tu café lejos de cables y reportas la falta de tomas para evitar riesgos."
+           ],
+           "correct": 2,
+           "feedback": "Sobrecargar tomas y mezclar líquidos con conexiones eléctricas puede provocar cortocircuitos o incendios."
+          },
+          {
+           "tag": "Pregunta 3 · Riesgo Vial",
+           "prompt": "Caso: Vas caminando rápido hacia la estación de transporte al salir de la oficina. Te llega un mensaje de un grupo laboral justo cuando vas a cruzar la avenida. ¿Cuál es la acción segura?",
+           "options": [
+            "Caminas mirando el celular de reojo usando tu visión periférica.",
+            "Te detienes en un lugar seguro sobre el andén, revisas el mensaje si es urgente, guardas el celular y cruzas por la cebra mirando a ambos lados.",
+            "Corres cruzando la calle mientras dictas un audio."
+           ],
+           "correct": 1,
+           "feedback": "La distracción con el celular es una de las mayores causas de atropellamiento peatonal. Ningún mensaje vale tu vida."
+          },
+          {
+           "tag": "Pregunta 4 · Riesgo Público",
+           "prompt": "Caso: Terminas una diligencia externa en el centro de la ciudad. Al caminar de regreso llevas puesto tu carné de la empresa con foto y cargo, el portátil en la mano y audífonos con cancelación de ruido al máximo. ¿Qué error estás cometiendo?",
+           "options": [
+            "Ninguno, así demuestras orgullo corporativo mientras escuchas música.",
+            "Exponerte innecesariamente al riesgo público: el carné visible, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
+            "El único error es no llevar el cargador en la otra mano."
+           ],
+           "correct": 1,
+           "feedback": "En la vía pública mantén perfil bajo, guarda tu carné y equipos de valor, y mantén tus sentidos alerta."
+          },
+          {
+           "tag": "Pregunta 5 · Riesgo Psicosocial en la jornada",
+           "prompt": "Caso: Son las 10:00 a. m. de un martes. Tienes tres informes urgentes en tu lista y llegan dos compañeros distintos a pedirte favores \"para ya mismo\" porque dicen que \"tú eres muy rápido\". Sientes que te empieza a temblar el párpado del estrés. ¿Cuál es la acción más saludable?",
+           "options": [
+            "Decirle que sí a todo el mundo y saltarte la hora del almuerzo para intentar hacerlo todo.",
+            "Esconderte debajo del escritorio y fingir que saliste a una reunión externa.",
+            "Hacer una pausa breve, priorizar tus entregas reales, comunicar asertivamente tus tiempos a tus compañeros y pedir apoyo a tu líder para organizar la carga."
+           ],
+           "correct": 2,
+           "feedback": "Comunicar tu capacidad real de trabajo y priorizar con tu líder evita la sobrecarga aguda y protege tu salud mental."
+          },
+          {
+           "tag": "Pregunta 6 · Riesgo Locativo",
+           "prompt": "Caso: Buscas una carpeta en el archivo, abres el cajón inferior metálico, pero suena tu teléfono y corres a contestar dejando el cajón abierto. ¿Qué acabas de crear?",
+           "options": [
+            "Una trampa perfecta para que el próximo compañero que pase distraído se tropiece y sufra una caída grave.",
+            "Un sistema de ventilación improvisado para los documentos antiguos.",
+            "Una forma rápida de ahorrar tiempo cuando vuelvas a guardar la carpeta."
+           ],
+           "correct": 0,
+           "feedback": "Los cajones abiertos y el desorden en zonas de paso son causa frecuente de caídas en oficinas. ¡Cajón que se abre, cajón que se cierra!"
+          },
+          {
+           "tag": "Pregunta 7 · Riesgo Físico",
+           "prompt": "Caso: Tu escritorio queda junto a una ventana grande. A las 10:00 a. m. el sol entra directo sobre tu pantalla, obligándote a fruncir el ceño para leer los números. Al mediodía tienes dolor de cabeza. ¿Cuál es la solución correcta?",
+           "options": [
+            "Usar gafas de sol oscuras dentro de la oficina.",
+            "Subir el brillo de la pantalla al 100 % para competir contra el sol.",
+            "Ajustar las persianas, ubicar el monitor perpendicular a la ventana y regular el brillo a un nivel cómodo."
+           ],
+           "correct": 2,
+           "feedback": "Controlar los reflejos y la iluminación evita la fatiga visual y las cefaleas durante la jornada."
+          },
+          {
+           "tag": "Pregunta 8 · Grupos de Apoyo",
+           "prompt": "Caso: Durante una mañana normal de trabajo, notas que una baldosa del pasillo principal está suelta y casi hace caer a un compañero; además, otro compañero empieza a sentirse mareado y con sudoración fría. ¿A qué grupos de apoyo debes acudir?",
+           "options": [
+            "Al Comité de Convivencia Laboral para que sancione a la baldosa y al mareo.",
+            "A la Brigada de Emergencias para que brinde primeros auxilios al compañero mareado, y al COPASST (o SST) para reportar la condición insegura del piso.",
+            "A ninguno, esperas a ver si el mareo se pasa solo y saltas por encima de la baldosa."
+           ],
+           "correct": 1,
+           "feedback": "La Brigada atiende emergencias médicas y primeros auxilios inmediatos, mientras que el COPASST gestiona las condiciones inseguras en las instalaciones."
+          },
+          {
+           "tag": "Pregunta 9 · Prevención de Acoso Laboral",
+           "prompt": "Caso: Tu jefe inmediato te envía un correo formal solicitando un plan de mejora porque durante el último mes entregaste fuera de tiempo tres reportes clave, basándose en los indicadores objetivos del área. Tú te sientes molesto y piensas que te está acosando. Según el Reglamento Interno de Trabajo, ¿esto es acoso laboral?",
+           "options": [
+            "Sí, porque cualquier llamado de atención o exigencia de cumplimiento es acoso laboral.",
+            "No, porque formular exigencias técnicas o evaluar el rendimiento conforme a indicadores objetivos hace parte de las facultades legítimas de dirección y NO constituye acoso laboral.",
+            "Sí, a menos que el correo incluya emojis felices."
+           ],
+           "correct": 1,
+           "feedback": "El Reglamento Interno aclara que exigir el cumplimiento de deberes y evaluar con criterios objetivos no es acoso laboral. El acoso implica conductas persistentes de maltrato, humillación, persecución o discriminación."
+          },
+          {
+           "tag": "Pregunta 10 · Procedimiento ante Acoso Laboral",
+           "prompt": "Caso: Un compañero lleva semanas haciéndote burlas constantes frente al equipo sobre tu forma de hablar y ocultándote información clave para retrasar tus entregas. Decides reportar la situación. ¿Cuál es el conducto correcto y qué debes saber sobre el proceso?",
+           "options": [
+            "Debes gritarle frente a todos para defenderte y luego renunciar.",
+            "Presentas tu queja ante el Comité de Convivencia Laboral, el cual manejará el caso con estricta confidencialidad, escuchará a ambas partes por separado y buscará un acuerdo conciliatorio en un plazo máximo de 65 días calendario.",
+            "Vas directamente al Comité para exigir que ellos mismos despidan inmediatamente a tu compañero."
+           ],
+           "correct": 1,
+           "feedback": "El Comité de Convivencia Laboral es un escenario preventivo y conciliatorio (no sancionatorio) que garantiza confidencialidad y debido proceso para resolver conflictos de convivencia."
+          },
+          {
+           "tag": "Pregunta 11 · Riesgo Químico",
+           "prompt": "Caso: Estás en la cocineta de la oficina y ves una botella de gaseosa transparente llena de un líquido azul sin ninguna etiqueta. Como tienes mucha sed y crees que es una bebida hidratante que dejó un compañero, estás a punto de darle un sorbo, hasta que alguien grita que es limpiavidrios concentrado. ¿Qué norma básica de prevención química se violó en esta situación?",
+           "options": [
+            "Ninguna, porque el color azul del líquido ya advierte por sí solo que no es apto para el consumo humano.",
+            "La prohibición absoluta de reenvasar productos químicos en recipientes de alimentos o bebidas y de mantener sustancias sin su etiqueta de identificación original.",
+            "El error fue dejar la botella en la cocineta en lugar de guardarla debajo de tu escritorio junto a los cables del computador."
+           ],
+           "correct": 1,
+           "feedback": "Reenvasar productos de aseo o sustancias químicas en botellas de bebidas es una de las causas más frecuentes de intoxicación accidental en oficinas y hogares. Todo producto debe conservar su envase y etiqueta original."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reinforcement": {
+  "id": "refuerzo",
+  "title": "Ruta de refuerzo",
+  "intro": "Esta ruta te ayuda a fortalecer los conocimientos de toda la reinducción. Repasa la guía integral con todos los contenidos y luego presenta la evaluación integral.",
+  "criteria": "Para aprobar el refuerzo necesitas el 85 % de respuestas correctas. Tienes 2 intentos.",
+  "guide": {
+   "type": "guide",
+   "id": "guia-integral",
+   "required": true,
+   "title": "Guía integral de la Reinducción SST 2026",
+   "subtitle": "Todos los contenidos de la ruta en un solo lugar · Conecty",
+   "sections": [
+    {
+     "title": "1. Las reglas del juego",
+     "icon": "flag",
+     "intro": "La SST no es un requisito de papel ni una tarea exclusiva del área de talento humano; es el acuerdo diario para que todos regresemos sanos y salvos a casa.",
+     "items": [
+      {
+       "title": "Política Integral de SST",
+       "text": "El compromiso de la dirección con la identificación de peligros, la mejora continua y el cumplimiento de la normativa vigente (Decreto 1072 de 2015, Resolución 0312 de 2019 y actualizaciones laborales vigentes)."
+      },
+      {
+       "title": "Prevención de Consumo de Alcohol, Tabaco y SPA",
+       "text": "Cero tolerancia al trabajo bajo los efectos de sustancias psicoactivas o alcohol, protegiendo la lucidez, la salud y la integridad de todo el equipo."
+      },
+      {
+       "title": "Prevención de Acoso Laboral y Sexual / Entornos Libres de Violencia",
+       "text": "Garantizamos espacios dignos, respetuosos e inclusivos (alineados con la Ley 1010 de 2006, Ley 2365 de 2024 y el Decreto 1040 de 2026), respaldados por nuestro Comité de Convivencia Laboral."
+      },
+      {
+       "title": "Desconexión Laboral y Seguridad Vial",
+       "text": "Respetamos tus tiempos de descanso fuera de la jornada laboral y exigimos prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina."
+      }
+     ]
+    },
+    {
+     "title": "2. Tu red de respaldo",
+     "icon": "network",
+     "intro": "En la empresa no estás solo. Contamos con tres equipos conformados por compañeros como tú que velan por tu bienestar físico, mental y tu seguridad ante emergencias.",
+     "items": [
+      {
+       "title": "COPASST",
+       "text": "Promueve y vigila el cumplimiento de las normas y actividades de medicina, higiene y seguridad industrial. Es el puente directo entre los colaboradores y la dirección para detectar peligros. Recibe tus reportes sobre condiciones inseguras, participa en inspecciones de oficina y en la investigación de accidentes de trabajo."
+      },
+      {
+       "title": "Comité de Convivencia Laboral",
+       "text": "Promueve un ambiente laboral sano, previene conductas de acoso laboral y canaliza de forma confidencial las inquietudes que afecten la convivencia. Escucha individualmente a las partes, promueve acuerdos de convivencia y hace seguimiento a los compromisos. No sanciona: emite recomendaciones a la dirección."
+      },
+      {
+       "title": "Brigada de Emergencias",
+       "text": "Previene y atiende de forma inmediata emergencias, siniestros o evacuaciones. Son los primeros respondientes entrenados: brindan primeros auxilios básicos y te guían hacia el punto de encuentro durante un sismo o evacuación."
+      }
+     ]
+    },
+    {
+     "title": "3. Los riesgos en nuestros lugares de trabajo",
+     "icon": "search",
+     "intro": "Aunque no operamos maquinaria pesada, una oficina tiene trampas silenciosas. Así se manifiestan los riesgos técnicos (GTC 45) y cómo evitarlos.",
+     "items": [
+      {
+       "title": "Riesgo biomecánico",
+       "text": "Es el desgaste que sufre tu cuerpo (músculos, tendones, espalda, cuello y muñecas) por mantener malas posturas durante horas, hacer movimientos repetitivos con el ratón o levantar peso de forma incorrecta.",
+       "list": [
+        "Ajusta la pantalla a la altura de tus ojos y apoya toda la espalda en el espaldar de la silla.",
+        "Realiza pausas activas de 5 minutos cada 2 horas (estira cuello, manos y piernas).",
+        "Si levantas cajas, agáchate flexionando las rodillas y pega la carga al cuerpo."
+       ]
+      },
+      {
+       "title": "Riesgo vial",
+       "text": "Es la probabilidad de sufrir o provocar un accidente de tránsito mientras te movilizas hacia el trabajo, regresas a casa o realizas una diligencia laboral, ya sea como conductor, pasajero o peatón.",
+       "list": [
+        "Cero uso del celular al caminar por la calle o al conducir (ni siquiera en el semáforo).",
+        "Respeta siempre las cebras, puentes peatonales y señales de tránsito.",
+        "Usa siempre el cinturón de seguridad (incluso en el asiento trasero de taxis o vehículos de plataforma) y verifica el estado técnico de tu vehículo o bicicleta."
+       ]
+      },
+      {
+       "title": "Riesgo público",
+       "text": "Son todas las situaciones de inseguridad o violencia externa a las que estamos expuestos por el simple hecho de transitar en la calle o atender público (robos, asonadas, estafas o agresiones de terceros).",
+       "list": [
+        "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones.",
+        "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno.",
+        "Ante un hurto, nunca opongas resistencia: tu vida vale infinitamente más que cualquier equipo de la empresa."
+       ]
+      },
+      {
+       "title": "Riesgo eléctrico",
+       "text": "Es el peligro de recibir una descarga eléctrica (corrientazo) o provocar un cortocircuito e incendio por el mal uso de cables, enchufes y equipos conectados a la red.",
+       "list": [
+        "No sobrecargues las tomas ni conectes multitomas en serie.",
+        "Mantén líquidos (agua, café, jugos) lejos de equipos electrónicos y conexiones en el piso.",
+        "Reporta de inmediato cables pelados, enchufes quemados o chispazos al área de mantenimiento/SST."
+       ]
+      },
+      {
+       "title": "Riesgo psicosocial",
+       "text": "Es el impacto en tu salud mental, emocional y física causado por el estrés crónico, la sobrecarga de tareas, la mala comunicación, el aislamiento o el irrespeto a tus tiempos de descanso.",
+       "list": [
+        "Planifica y prioriza tus tareas diarias; comunica a tu líder con tiempo si tu carga supera tu capacidad.",
+        "Aplica la desconexión digital: silencia notificaciones laborales fuera de tu horario.",
+        "Usa los canales institucionales (Líder, Talento Humano o Comité de Convivencia) ante cualquier conflicto o situación de maltrato."
+       ]
+      },
+      {
+       "title": "Riesgo físico",
+       "text": "Son los factores ambientales de tu espacio de trabajo —como la iluminación, el ruido o la temperatura— que, al estar en niveles inadecuados, generan fatiga, dolor de cabeza o desconcentración.",
+       "list": [
+        "Ubica tu pantalla perpendicular a las ventanas para evitar reflejos y regula el brillo del monitor.",
+        "Usa diademas o audífonos a volumen moderado en reuniones virtuales y mantén un tono de voz adecuado en áreas abiertas.",
+        "Reporta fallas en luminarias parpadeantes o en la climatización del área."
+       ]
+      },
+      {
+       "title": "Riesgo locativo",
+       "text": "Son las fallas o el desorden en la infraestructura física de la oficina (pisos, escaleras, paredes, techos, puertas y almacenamiento) que pueden causar caídas, golpes o atrapamientos.",
+       "list": [
+        "Cierra siempre los cajones después de usarlos y mantén los pasillos y rutas de evacuación 100 % despejados.",
+        "Usa siempre el pasamanos al subir o bajar escaleras y camina (nunca corras).",
+        "Reporta baldosas sueltas, pisos húmedos sin señalización o lámparas flojas."
+       ]
+      },
+      {
+       "title": "Riesgo químico",
+       "text": "Es el peligro de sufrir irritaciones en la piel, alergias, mareos o intoxicaciones al inhalar, tocar o ingerir por accidente sustancias químicas presentes en productos de aseo, desinfección o insumos de oficina.",
+       "list": [
+        "Nunca reenvases productos químicos en botellas de bebidas ni retires sus etiquetas originales.",
+        "Evita mezclar sustancias de limpieza y asegúrate de ventilar bien el área cuando se realicen labores de aseo profundo.",
+        "Lee siempre la ficha de datos de seguridad del producto y utiliza los elementos de protección personal (guantes o tapabocas) si debes manipular algún insumo químico."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4. Construyamos espacios seguros",
+     "icon": "handshake",
+     "intro": "De acuerdo con nuestro Reglamento Interno de Trabajo (Capítulo XIX) y la Ley 1010 de 2006, el acoso laboral es toda conducta persistente y demostrable ejercida sobre un trabajador o contratista por parte de un jefe, compañero o subalterno, encaminada a infundir miedo, intimidación, terror, angustia, causar perjuicio laboral, desmotivación o inducir la renuncia. El acoso sexual en el contexto laboral es igualmente prohibido y se atiende incluso si ocurre una sola vez, bajo la Ley 2365 de 2024.",
+     "items": [
+      {
+       "title": "Maltrato laboral",
+       "text": "Violencia física o moral, expresiones verbales injuriosas, burlas sobre la apariencia física o descalificación profesional humillante frente a compañeros."
+      },
+      {
+       "title": "Persecución laboral",
+       "text": "Conductas reiteradas o arbitrarias para inducir la renuncia (cargas excesivas injustificadas, cambios bruscos de horario o amenazas injustificadas de despido en público)."
+      },
+      {
+       "title": "Discriminación laboral",
+       "text": "Trato diferenciado sin razón objetiva por raza, género, origen, religión, preferencia política o situación social."
+      },
+      {
+       "title": "Entorpecimiento laboral",
+       "text": "Obstaculizar o retardar la labor ocultando información, insumos, mensajes electrónicos o dañando instrumentos de trabajo."
+      },
+      {
+       "title": "Inequidad laboral",
+       "text": "Asignación de funciones a menosprecio del trabajador."
+      },
+      {
+       "title": "Desprotección laboral",
+       "text": "Asignar funciones poniendo en riesgo la integridad del trabajador sin los requisitos mínimos de seguridad."
+      },
+      {
+       "title": "Lo que NO es acoso laboral",
+       "list": [
+        "Exigencias y órdenes necesarias para mantener la disciplina y el cumplimiento de tus funciones.",
+        "Memorandos o llamados de atención basados en indicadores objetivos de rendimiento o incumplimiento de deberes.",
+        "Solicitar colaboración extra razonable para garantizar la continuidad del servicio en momentos críticos de la operación.",
+        "Ejercer la potestad disciplinaria respetando el debido proceso establecido en el Reglamento."
+       ]
+      },
+      {
+       "title": "¿Cómo reportar? Cuatro momentos",
+       "list": [
+        "Presenta la queja ante el Secretario del Comité de Convivencia Laboral (o cualquiera de sus miembros), por escrito o medio electrónico, describiendo tiempo, modo y lugar, con pruebas o testigos si los tienes. Si se trata de acoso sexual, puedes acudir también directamente al empleador por canal físico, electrónico o verbal.",
+        "Confidencialidad y escucha individual: reserva absoluta; el Comité cita por separado a cada parte.",
+        "Espacio de conciliación: reunión conjunta para promover el diálogo, establecer compromisos de convivencia y formular planes de mejora.",
+        "Tiempos y seguimiento: máximo 65 días calendario desde la recepción de la queja. Si no hay conciliación o la conducta persiste, el caso se remite a la alta dirección."
+       ]
+      },
+      {
+       "title": "Recuerda",
+       "text": "Las quejas deben presentarse de buena fe; formular denuncias temerarias o sin fundamento fáctico acarrea sanciones legales."
+      }
+     ]
+    }
+   ],
+   "footer": "El acuerdo diario para que todos regresemos sanos y salvos a casa."
+  },
+  "quiz": {
+   "type": "quiz",
+   "id": "quiz-refuerzo",
+   "required": true,
+   "reinforcement": true,
+   "title": "Evaluación integral de refuerzo",
+   "settings": {
+    "maxAttempts": 2,
+    "passingScore": 85
+   },
+   "questions": [
+    {
+     "tag": "Las reglas del juego",
+     "prompt": "¿Qué exige la Política de Desconexión Laboral y Seguridad Vial en los desplazamientos?",
+     "options": [
+      "Prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina.",
+      "Prudencia solo cuando se conduce un vehículo de la empresa.",
+      "Llegar lo más rápido posible a las reuniones externas."
+     ],
+     "correct": 0,
+     "feedback": "La política exige prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina."
+    },
+    {
+     "tag": "Las reglas del juego",
+     "prompt": "Además del cumplimiento de la normativa vigente, ¿con qué se compromete la dirección en la Política Integral de SST?",
+     "options": [
+      "Con la identificación de peligros y la mejora continua.",
+      "Con eliminar las pausas activas.",
+      "Con sancionar a quien reporte condiciones inseguras."
+     ],
+     "correct": 0,
+     "feedback": "La Política Integral de SST es el compromiso de la dirección con la identificación de peligros, la mejora continua y el cumplimiento de la normativa vigente."
+    },
+    {
+     "tag": "Tu red de respaldo",
+     "prompt": "¿Qué grupo de apoyo es el puente directo entre los colaboradores y la dirección para detectar peligros antes de que ocurran accidentes?",
+     "options": [
+      "El Comité de Convivencia Laboral.",
+      "El COPASST.",
+      "La Brigada de Emergencias."
+     ],
+     "correct": 1,
+     "feedback": "El COPASST es el puente directo entre los colaboradores y la dirección para detectar peligros antes de que ocurran accidentes o enfermedades laborales."
+    },
+    {
+     "tag": "Tu red de respaldo",
+     "prompt": "Un compañero sufre un malestar en la oficina. ¿Quién brinda los primeros auxilios básicos?",
+     "options": [
+      "La Brigada de Emergencias.",
+      "El COPASST.",
+      "El Comité de Convivencia Laboral."
+     ],
+     "correct": 0,
+     "feedback": "La Brigada de Emergencias brinda primeros auxilios básicos en caso de malestar o accidente en la oficina."
+    },
+    {
+     "tag": "Riesgo biomecánico",
+     "prompt": "Para prevenir el riesgo biomecánico, ¿cada cuánto se recomienda una pausa activa de 5 minutos?",
+     "options": [
+      "Una vez al día.",
+      "Cada 2 horas.",
+      "Solo cuando aparezca dolor."
+     ],
+     "correct": 1,
+     "feedback": "Realiza pausas activas de 5 minutos cada 2 horas (estira cuello, manos y piernas)."
+    },
+    {
+     "tag": "Riesgo vial",
+     "prompt": "¿Cuándo se debe usar el cinturón de seguridad?",
+     "options": [
+      "Solo en el asiento delantero.",
+      "Solo en carretera.",
+      "Siempre, incluso en el asiento trasero de taxis o vehículos de plataforma."
+     ],
+     "correct": 2,
+     "feedback": "Usa siempre el cinturón de seguridad, incluso en el asiento trasero de taxis o vehículos de plataforma."
+    },
+    {
+     "tag": "Riesgo público",
+     "prompt": "Al salir de las instalaciones, ¿qué debes hacer con tu carné y tus elementos de valor?",
+     "options": [
+      "Guardarlos apenas salgas de las instalaciones.",
+      "Llevar el carné visible para identificarte.",
+      "Llevar el portátil en la mano para no olvidarlo."
+     ],
+     "correct": 0,
+     "feedback": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+    },
+    {
+     "tag": "Riesgo eléctrico",
+     "prompt": "Encuentras un enchufe quemado o ves chispazos en una conexión. ¿Qué haces?",
+     "options": [
+      "Lo cubres con cinta y sigues trabajando.",
+      "Lo reportas de inmediato al área de mantenimiento/SST.",
+      "Conectas otra multitoma encima."
+     ],
+     "correct": 1,
+     "feedback": "Reporta de inmediato cables pelados, enchufes quemados o chispazos al área de mantenimiento/SST."
+    },
+    {
+     "tag": "Riesgo psicosocial",
+     "prompt": "Si tu carga de trabajo supera tu capacidad, ¿qué recomienda la reinducción?",
+     "options": [
+      "Acumular las tareas sin decir nada.",
+      "Planificar y priorizar tus tareas, y comunicarlo a tu líder con tiempo.",
+      "Responder mensajes laborales en la noche para ponerte al día."
+     ],
+     "correct": 1,
+     "feedback": "Planifica y prioriza tus tareas diarias; comunica a tu líder con tiempo si tu carga supera tu capacidad."
+    },
+    {
+     "tag": "Riesgo físico",
+     "prompt": "¿Qué recomienda la reinducción frente al ruido en reuniones virtuales y áreas abiertas?",
+     "options": [
+      "Usar el altavoz para que todos escuchen.",
+      "Usar diademas o audífonos a volumen moderado y mantener un tono de voz adecuado.",
+      "Subir el volumen al máximo."
+     ],
+     "correct": 1,
+     "feedback": "Usa diademas o audífonos a volumen moderado en reuniones virtuales y mantén un tono de voz adecuado en áreas abiertas."
+    },
+    {
+     "tag": "Riesgo locativo",
+     "prompt": "¿Cómo deben mantenerse los pasillos y las rutas de evacuación?",
+     "options": [
+      "100 % despejados.",
+      "Con cajas solo los fines de mes.",
+      "Con los cables de los cargadores organizados en el piso."
+     ],
+     "correct": 0,
+     "feedback": "Mantén los pasillos y rutas de evacuación 100 % despejados."
+    },
+    {
+     "tag": "Riesgo químico",
+     "prompt": "Antes de manipular un insumo químico, ¿qué debes hacer?",
+     "options": [
+      "Olerlo para identificarlo.",
+      "Leer la ficha de datos de seguridad del producto y usar los elementos de protección personal.",
+      "Pasarlo a una botella más pequeña."
+     ],
+     "correct": 1,
+     "feedback": "Lee siempre la ficha de datos de seguridad del producto y utiliza los elementos de protección personal (guantes o tapabocas) si debes manipular algún insumo químico."
+    },
+    {
+     "tag": "Espacios seguros",
+     "prompt": "¿Quién puede ejercer acoso laboral, según la definición del material?",
+     "options": [
+      "Solo el jefe inmediato.",
+      "Un jefe, un compañero o un subalterno.",
+      "Solo personas externas a la empresa."
+     ],
+     "correct": 1,
+     "feedback": "El acoso laboral es toda conducta persistente y demostrable ejercida sobre un trabajador o contratista por parte de un jefe, compañero o subalterno."
+    },
+    {
+     "tag": "Espacios seguros",
+     "prompt": "Solicitar colaboración extra razonable para garantizar la continuidad del servicio en momentos críticos de la operación, ¿es acoso laboral?",
+     "options": [
+      "Sí, siempre.",
+      "No, no es acoso laboral.",
+      "Solo si ocurre una vez."
+     ],
+     "correct": 1,
+     "feedback": "Solicitar colaboración extra razonable para garantizar la continuidad del servicio en momentos críticos de la operación no es acoso laboral."
+    },
+    {
+     "tag": "Espacios seguros",
+     "prompt": "En el procedimiento de reporte, ¿qué ocurre en el espacio de conciliación?",
+     "options": [
+      "Se sanciona a la persona señalada.",
+      "Se realiza una reunión conjunta para promover el diálogo, establecer compromisos de convivencia y formular planes de mejora.",
+      "Se publica el caso ante todo el equipo."
+     ],
+     "correct": 1,
+     "feedback": "El espacio de conciliación es una reunión conjunta para promover el diálogo, establecer compromisos de convivencia y formular planes de mejora."
+    }
+   ]
+  }
+ }
+}
