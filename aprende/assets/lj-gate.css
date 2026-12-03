@@ -1,0 +1,175 @@
+/* GECA Learning Journeys · Pantalla de ingreso
+ * Concepto: "El conocimiento se transforma cuando lo vives".
+ * Composición editorial asimétrica sobre fondos cálidos; el camino de aprendizaje es el elemento de marca.
+ */
+.lj-gate{
+  --ink:#211C1D; --gray:#545454; --coral:#FF888F; --coral-deep:#E8606A; --sun:#FFEF8F; --mint:#8FD8C2;
+  --ivory:#FBF7F1; --cream:#FFF4E8;
+  position:relative; min-height:100vh; min-height:100dvh; overflow:hidden; isolation:isolate;
+  background:radial-gradient(120% 90% at 0% 0%, #FFF9F1 0%, var(--ivory) 45%, #FDF1EA 100%);
+  color:var(--ink); font-family:'Open Sans',system-ui,sans-serif;
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+  grid-template-rows:auto auto 1fr auto; column-gap:clamp(1.5rem,4vw,4.5rem);
+  grid-template-areas:"top top" "intro card" "art card" "foot foot";
+  padding:clamp(1.2rem,2.6vw,2.4rem) clamp(1.2rem,4.5vw,4.5rem);
+}
+
+/* fondo: manchas orgánicas */
+.lj-gate__bg{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.lj-blob{position:absolute; border-radius:46% 54% 60% 40% / 45% 40% 60% 55%; filter:blur(2px); opacity:.55}
+.lj-blob--coral{width:42vw; height:42vw; max-width:620px; max-height:620px; right:-12vw; top:-14vw; background:radial-gradient(circle at 35% 35%, #FFC2C5, #FF9FA4 60%, transparent 72%)}
+.lj-blob--mint{width:30vw; height:30vw; max-width:440px; max-height:440px; left:-10vw; bottom:-12vw; background:radial-gradient(circle at 60% 40%, #CFF1E6, #A9E4D2 60%, transparent 72%)}
+.lj-blob--sun{width:16vw; height:16vw; max-width:240px; max-height:240px; right:30%; bottom:6%; background:radial-gradient(circle, #FFF6C4, #FFEF8F 55%, transparent 70%); opacity:.6}
+
+/* encabezado */
+.lj-gate__top{grid-area:top; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:clamp(1rem,3vw,2.4rem)}
+.lj-gate__brand img{height:clamp(56px,6vw,78px); width:auto; display:block}
+.lj-gate__back{display:inline-flex; align-items:center; gap:.4rem; font:600 .82rem/1 'Montserrat',sans-serif; color:var(--gray); text-decoration:none;
+  padding:.55rem .9rem; border-radius:999px; background:rgba(255,255,255,.6); border:1px solid rgba(33,28,29,.08); backdrop-filter:blur(6px); transition:background .2s,color .2s}
+.lj-gate__back:hover{background:#fff; color:var(--ink)}
+
+/* zona de bienvenida */
+.lj-gate__intro{grid-area:intro; align-self:end; max-width:720px; position:relative; z-index:2}
+.lj-gate__tag{display:inline-flex; align-items:center; gap:.6rem; margin:0 0 1.1rem; font:800 .72rem/1 'Montserrat',sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--coral-deep)}
+.lj-gate__tag i{width:28px; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--coral),#FF8805,var(--sun))}
+.lj-gate__title{margin:0; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(2.3rem,min(5.2vw,7.2vh),4.6rem); line-height:1.02; letter-spacing:-.035em; text-wrap:balance}
+.lj-gate__title em{font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:600; letter-spacing:-.01em; color:var(--coral-deep); position:relative; white-space:nowrap}
+.lj-gate__title em::after{content:''; position:absolute; left:2%; right:4%; bottom:.06em; height:.16em; border-radius:999px; background:var(--sun); z-index:-1; transform-origin:left; animation:ljUnderline 1s .9s cubic-bezier(.2,.8,.2,1) both}
+.lj-gate__lead{margin:1.2rem 0 0; max-width:34ch; font-size:clamp(1rem,1.25vw,1.15rem); line-height:1.6; color:var(--gray)}
+
+/* ilustración */
+.lj-gate__art{grid-area:art; margin:clamp(.5rem,2vw,1.5rem) 0 0; position:relative; z-index:1; align-self:start; max-width:760px}
+.lj-journey{display:block; width:100%; height:auto; filter:drop-shadow(0 24px 40px rgba(232,96,106,.14))}
+
+/* tarjeta de acceso */
+.lj-gate__card{grid-area:card; align-self:center; position:relative; z-index:3; background:rgba(255,255,255,.86); backdrop-filter:blur(14px);
+  border:1px solid rgba(33,28,29,.06); border-radius:32px; padding:clamp(1.6rem,2.6vw,2.4rem);
+  box-shadow:0 1px 2px rgba(33,28,29,.04), 0 30px 60px -20px rgba(33,28,29,.18), 0 0 0 8px rgba(255,255,255,.35)}
+.lj-gate__card::before{content:''; position:absolute; left:28px; right:28px; top:0; height:4px; border-radius:0 0 6px 6px; background:linear-gradient(90deg,var(--coral),#FF8805,var(--sun))}
+.lj-gate__cardtop{display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem}
+.lj-gate__wave{display:grid; place-items:center; width:48px; height:48px; border-radius:16px; background:var(--cream); font-size:1.5rem; transform-origin:70% 70%; animation:ljWave 2.4s 1.4s ease-in-out 2}
+.lj-gate__steps{display:flex; gap:6px}
+.lj-gate__steps i{width:22px; height:6px; border-radius:6px; background:#F1E6DD}
+.lj-gate__steps i:first-child{background:var(--coral); width:34px}
+.lj-gate__card h2{margin:0; font:800 clamp(1.5rem,2.2vw,1.9rem)/1.15 'Montserrat',sans-serif; letter-spacing:-.02em}
+.lj-gate__sub{margin:.45rem 0 1.5rem; color:var(--gray); font-size:.98rem}
+
+.lj-gate__form{display:grid; gap:1.05rem; position:relative}
+.lj-gate__form.is-shake{animation:ljShake .42s cubic-bezier(.36,.07,.19,.97)}
+.lj-field label{display:block; font:700 .74rem/1 'Montserrat',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:#6b6462; margin:0 0 .5rem .2rem; transition:color .2s}
+.lj-field__box{position:relative; display:flex; align-items:center; background:var(--ivory); border:1.5px solid #EADFD6; border-radius:18px; transition:border-color .2s, box-shadow .25s, background .2s, transform .2s}
+.lj-field__box:hover{border-color:#DCCBBE}
+.lj-field__ic{width:22px; height:22px; margin-left:1rem; flex:none; fill:none; stroke:#9C918C; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s, transform .25s}
+.lj-field input{flex:1; min-width:0; border:0; outline:0; background:transparent; font:600 1.05rem/1.2 'Open Sans',sans-serif; color:var(--ink); padding:1.05rem .9rem 1.05rem .75rem}
+.lj-field input::placeholder{color:#B8ADA6; font-weight:400}
+.lj-field__ok{display:grid; place-items:center; width:26px; height:26px; margin-right:.9rem; border-radius:50%; background:var(--mint); color:#14573B; transform:scale(0); transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.lj-field__ok .lj-ic{width:14px; height:14px}
+.lj-field:focus-within label{color:var(--coral-deep)}
+.lj-field:focus-within .lj-field__box{background:#fff; border-color:var(--coral); box-shadow:0 0 0 5px rgba(255,136,143,.2); transform:translateY(-1px)}
+.lj-field:focus-within .lj-field__ic{stroke:var(--coral-deep); transform:scale(1.08)}
+.lj-field.is-ok .lj-field__ok{transform:scale(1)}
+.lj-field.is-bad .lj-field__box{border-color:#C0434D; box-shadow:0 0 0 5px rgba(192,67,77,.14)}
+.lj-field.is-bad label{color:#9C2F38}
+
+.lj-gate__btn{position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:.7rem; width:100%; margin-top:.35rem; border:0; cursor:pointer;
+  padding:1.15rem 1.4rem; border-radius:20px; background:var(--ink); color:#fff; font:800 1.02rem/1 'Montserrat',sans-serif; letter-spacing:.01em;
+  box-shadow:0 14px 30px -12px rgba(33,28,29,.55); transition:transform .2s, box-shadow .25s}
+.lj-gate__btn::before{content:''; position:absolute; inset:0; background:linear-gradient(100deg,var(--coral) 0%,#FF8805 55%,var(--sun) 110%); transform:translateX(-101%); transition:transform .5s cubic-bezier(.2,.8,.2,1); z-index:0}
+.lj-gate__btn>*{position:relative; z-index:1}
+.lj-gate__btn .lj-ic{width:20px; height:20px; color:var(--sun); transition:transform .3s, color .3s}
+.lj-gate__btn:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 20px 36px -14px rgba(232,96,106,.6)}
+.lj-gate__btn:hover:not(:disabled)::before{transform:translateX(0)}
+.lj-gate__btn:hover:not(:disabled){color:var(--ink)}
+.lj-gate__btn:hover:not(:disabled) .lj-ic{transform:translateX(5px); color:var(--ink)}
+.lj-gate__btn:active:not(:disabled){transform:translateY(0) scale(.99)}
+.lj-gate__btn:focus-visible{outline:3px solid var(--coral); outline-offset:3px}
+.lj-gate__btn:disabled{cursor:progress}
+.lj-gate__btn.is-loading{background:#3A3334}
+.lj-spin{width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(255,239,143,.3); border-top-color:var(--sun); animation:ljSpin .8s linear infinite}
+
+.lj-gate .lj-err{min-height:1.2em; margin:0; color:#9C2F38; font-size:.88rem; font-weight:600}
+.lj-gate .lj-err:empty{position:absolute; min-height:0; height:0; margin:0; overflow:hidden}
+.lj-gate__help{display:flex; gap:.6rem; align-items:flex-start; margin:.2rem 0 0; padding:.9rem 1rem; border-radius:16px; background:#FFF6EC; color:#6b6462; font-size:.84rem; line-height:1.5}
+.lj-gate__help .lj-ic{flex:none; width:18px; height:18px; color:var(--coral-deep); margin-top:.1rem}
+.lj-gate__note{display:flex; gap:.6rem; align-items:flex-start; padding:.85rem 1rem; border-radius:16px; background:#EAF7F2; color:#14573B; font-size:.85rem; line-height:1.45}
+.lj-gate__note .lj-ic{flex:none; margin-top:.1rem}
+.lj-gate__foot{grid-area:foot; margin:1.6rem 0 0; font:600 .74rem/1 'Montserrat',sans-serif; letter-spacing:.08em; color:#9C918C}
+.lj-gate__foot b{color:var(--ink)}
+
+/* ---------- movimiento ---------- */
+.lj-in{animation:ljRise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--d,0) * 110ms)}
+.lj-gate__art{animation:ljArt 1.1s .25s cubic-bezier(.2,.8,.2,1) both}
+.lj-j-road{stroke-dasharray:1; stroke-dashoffset:1; animation:ljDraw 2.4s .7s cubic-bezier(.65,0,.35,1) forwards}
+.lj-j-dash{opacity:0; animation:ljFade .6s 2.8s forwards, ljMarch 6s 2.8s linear infinite}
+.lj-j-pop{transform:scale(0); transform-box:fill-box; transform-origin:center; animation:ljPop .6s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(.7s + var(--n) * .5s)}
+.lj-j-traveler{opacity:0; animation:ljFade .5s 2.4s forwards}
+.lj-j-float{transform-box:fill-box; transform-origin:center; animation:ljFloat 9s ease-in-out infinite}
+.lj-j-f2{animation-duration:11s; animation-delay:-3s}
+.lj-j-f3{animation-duration:13s; animation-delay:-6s}
+.lj-j-l1{animation:ljDrift 16s ease-in-out infinite}
+.lj-j-l2{animation:ljDrift 20s ease-in-out infinite reverse}
+.lj-blob{animation:ljBlob 22s ease-in-out infinite}
+.lj-blob--mint{animation-duration:26s; animation-delay:-8s}
+.lj-blob--sun{animation-duration:18s; animation-delay:-4s}
+
+@keyframes ljRise{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+@keyframes ljArt{from{opacity:0; transform:translateY(24px) scale(.97)} to{opacity:1; transform:none}}
+@keyframes ljDraw{to{stroke-dashoffset:0}}
+@keyframes ljFade{to{opacity:1}}
+@keyframes ljMarch{to{stroke-dashoffset:-180}}
+@keyframes ljPop{to{transform:scale(1)}}
+@keyframes ljFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}}
+@keyframes ljDrift{0%,100%{transform:translateX(0)} 50%{transform:translateX(-10px)}}
+@keyframes ljBlob{0%,100%{transform:translate(0,0) rotate(0) scale(1)} 50%{transform:translate(-2%,3%) rotate(12deg) scale(1.05)}}
+@keyframes ljUnderline{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes ljWave{0%,60%,100%{transform:rotate(0)} 15%,45%{transform:rotate(16deg)} 30%{transform:rotate(-8deg)}}
+@keyframes ljShake{10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(3px)} 30%,50%,70%{transform:translateX(-5px)} 40%,60%{transform:translateX(5px)}}
+@keyframes ljSpin{to{transform:rotate(360deg)}}
+
+/* ---------- escritorio: el paisaje recorre la pantalla y el camino llega a la tarjeta ---------- */
+.lj-journey--wide{display:none}
+@media (min-width:1101px){
+  .lj-gate{height:100vh; height:100dvh; min-height:680px; grid-template-rows:auto auto 1fr auto; grid-template-areas:"top card" "intro card" ". card" "foot foot"}
+  .lj-gate__top{grid-column:1 / -1}
+  .lj-gate__intro{align-self:start}
+  .lj-gate__art{position:absolute; left:0; right:0; bottom:0; height:min(64vh, 620px); margin:0; max-width:none; z-index:0; animation-name:ljFade}
+  .lj-journey--wide{display:block; width:100%; height:100%; filter:none}
+  .lj-journey--card{display:none}
+  .lj-gate__card{align-self:center; grid-row:2 / 4; margin-top:-1rem}
+  .lj-gate__foot{position:relative; z-index:2; align-self:end; justify-self:end; text-align:right}
+}
+/* ---------- tableta: titular, ilustración y la tarjeta de acceso montada sobre ella ---------- */
+@media (max-width:1100px){
+  .lj-gate{grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "intro" "art" "card" "foot"; align-content:start}
+  .lj-gate__intro{max-width:760px}
+  .lj-gate__title{font-size:clamp(2.2rem,6.4vw,3.8rem)}
+  .lj-gate__art{max-width:640px; width:100%; justify-self:center; margin-top:1.6rem}
+  .lj-gate__card{max-width:540px; width:100%; justify-self:center; margin-top:-4.5rem}
+  .lj-gate__foot{text-align:center}
+}
+/* ---------- móvil: el formulario manda ---------- */
+@media (max-width:560px){
+  .lj-gate{grid-template-areas:"top" "intro" "card" "art" "foot"; padding:1rem 1rem 1.5rem}
+  .lj-gate__top{margin-bottom:1rem}
+  .lj-gate__brand img{height:48px}
+  .lj-gate__back span{display:none}
+  .lj-gate__back{padding:.55rem}
+  .lj-gate__tag{margin-bottom:.7rem; font-size:.64rem}
+  .lj-gate__title{font-size:clamp(1.9rem,9vw,2.4rem)}
+  .lj-gate__lead{display:none}
+  .lj-gate__card{margin-top:1.1rem; border-radius:26px; padding:1.3rem 1.15rem 1.2rem}
+  .lj-gate__cardtop{display:none}
+  .lj-gate__sub{margin-bottom:1.1rem}
+  .lj-gate__art{margin-top:1rem}
+  .lj-field input{padding:.95rem .8rem .95rem .7rem; font-size:1rem}
+}
+@media (max-width:560px) and (max-height:760px){ .lj-gate__help{padding:.7rem .8rem; font-size:.8rem} }
+
+/* ---------- menos movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .lj-gate *, .lj-gate *::before, .lj-gate *::after{animation:none !important; transition:none !important}
+  .lj-j-road{stroke-dashoffset:0}
+  .lj-j-dash, .lj-j-traveler{opacity:1}
+  .lj-j-pop{transform:none}
+  .lj-j-traveler{display:none}
+}
