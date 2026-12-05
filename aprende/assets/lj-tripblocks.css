@@ -1,0 +1,243 @@
+/* GECA Learning Journeys · Bloques vestidos de viaje (solo cursos con narrativa: .lj-blocks--trip) */
+
+/* acordeón base (faltaba estilo en todos los cursos) */
+.lj-accordion{display:grid; gap:.55rem}
+.lj-acc{border-radius:16px; background:#fff; border:1px solid #E3EAF1; overflow:hidden}
+.lj-acc__btn{width:100%; display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.85rem 1rem; border:0; background:none; cursor:pointer; text-align:left; font:700 .98rem/1.3 var(--f-h); color:var(--t-primary)}
+.lj-acc__btn > span{flex:1; text-align:left}
+.lj-acc__btn .lj-ic{flex:none; width:18px; height:18px; transition:transform .25s var(--ease)}
+.lj-acc__btn[aria-expanded="true"] .lj-ic{transform:rotate(90deg)}
+.lj-acc__btn:focus-visible{outline:2px solid #1F5FA8; outline-offset:-2px}
+.lj-acc__panel{padding:0 1rem 1rem; font-size:.95rem; line-height:1.6; color:#33415C}
+.lj-acc__panel p{margin:.4rem 0 0}
+.lj-acc__panel ul{margin:.4rem 0 0; padding-left:1.2rem}
+
+/* etiqueta de viaje que encabeza cada bloque */
+.lj-blocks--trip .lj-trip-label, .lj-trip-label{display:inline-flex; justify-self:start; width:auto; max-width:100%; align-items:center; gap:.4rem; margin:0 0 .6rem; padding:.3rem .65rem .3rem .45rem; border-radius:999px; background:#E3F2FC; color:#1F5FA8; font:800 .64rem/1.2 var(--f-b) !important; letter-spacing:.12em; text-transform:uppercase}
+.lj-trip-label .lj-ic{width:14px; height:14px}
+.lj-trip-chip{display:inline-block; margin-right:.5rem; padding:.22rem .5rem; border-radius:6px; background:#001E62; color:#FFD23F; font:800 .6rem/1 var(--f-b); letter-spacing:.1em; text-transform:uppercase; vertical-align:middle}
+
+/* Bitácora de viaje (texto) */
+.lj-blocks--trip .lj-block--text{position:relative; max-width:none; padding:1.2rem 1.4rem 1.3rem 1.6rem; border-radius:20px; background:#fff; box-shadow:0 12px 28px -24px rgba(0,30,98,.6), 0 0 0 1px #E3EAF1;
+}
+.lj-blocks--trip .lj-block--text::before{content:''; position:absolute; left:0; top:18px; bottom:18px; width:5px; border-radius:0 5px 5px 0; background:linear-gradient(180deg,#5BC2E7,#1F5FA8)}
+.lj-blocks--trip .lj-block--text p{line-height:1.65}
+
+/* Aviso de cabina (keypoint) */
+.lj-blocks--trip .lj-keypoint{position:relative; overflow:hidden; border-radius:20px; background:linear-gradient(120deg,#001E62 0%,#0D3A8A 100%)}
+.lj-blocks--trip .lj-keypoint::after{content:''; position:absolute; right:-40px; bottom:-60px; width:160px; height:160px; border-radius:50%; background:rgba(91,194,231,.15)}
+.lj-trip-label--cabin{background:rgba(255,255,255,.12); color:#FFD23F}
+.lj-cabin-light{position:absolute; right:16px; top:16px; width:12px; height:12px; border-radius:50%; background:#3B4C7A; box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.lj-block--keypoint.is-lit .lj-cabin-light{background:#FFD23F; animation:lj-cabin 1.2s ease-in-out 3; box-shadow:0 0 12px 2px rgba(255,210,63,.7)}
+@keyframes lj-cabin{50%{opacity:.25}}
+
+/* Itinerario (pasos): paradas unidas por una ruta punteada */
+.lj-blocks--trip .lj-block--steps .lj-steps{position:relative; counter-reset:stop}
+.lj-blocks--trip .lj-block--steps .lj-step{position:relative; counter-increment:stop; border-radius:18px; border:1px solid #E3EAF1; background:#fff; transition:transform .25s var(--ease), box-shadow .25s}
+.lj-blocks--trip .lj-block--steps .lj-step:hover{transform:translateY(-3px); box-shadow:0 14px 26px -20px rgba(0,30,98,.6)}
+.lj-blocks--trip .lj-block--steps .lj-step::after{content:'Parada ' counter(stop); position:absolute; right:12px; top:12px; font:800 .56rem/1 var(--f-b); letter-spacing:.12em; text-transform:uppercase; color:#7B8BA3}
+.lj-blocks--trip .lj-block--steps .lj-step__icon{background:#E3F2FC; color:#1F5FA8}
+
+/* Preguntas a bordo (acordeón como etiquetas de equipaje) */
+.lj-blocks--trip .lj-acc{position:relative; border-radius:14px 22px 22px 14px; border:0; background:#fff; box-shadow:0 10px 22px -20px rgba(0,30,98,.7), 0 0 0 1px #E3EAF1; margin-left:12px}
+.lj-blocks--trip .lj-acc::before{content:''; position:absolute; left:-12px; top:15px; width:24px; height:24px; border-radius:50%; background:var(--t-bg,#F3F5F8); box-shadow:inset 0 0 0 2px #E3EAF1}
+.lj-blocks--trip .lj-acc__btn{padding:1rem 1rem 1rem 1.6rem}
+.lj-blocks--trip .lj-acc__btn::before{content:''; flex:none; width:10px; height:10px; border-radius:50%; border:2px solid #5BC2E7; margin-right:-.2rem}
+.lj-blocks--trip .lj-acc__btn[aria-expanded="true"]{color:#1F5FA8}
+.lj-blocks--trip .lj-acc__btn[aria-expanded="true"]::before{background:#5BC2E7}
+.lj-blocks--trip .lj-acc__panel{padding-left:1.6rem; border-top:2px dashed #E3EAF1; padding-top:.7rem; animation:lj-in .35s var(--ease) both}
+
+/* Postales (tarjetas): se sellan al abrirlas */
+.lj-blocks--trip .lj-card{position:relative; overflow:hidden; border-radius:18px; background:#fff linear-gradient(180deg,#F4FAFE,#fff); transition:transform .25s var(--ease), box-shadow .25s}
+.lj-blocks--trip .lj-card::before{content:''; position:absolute; right:10px; top:10px; width:34px; height:40px; border-radius:4px; border:2px dashed #C9DCEB; background:repeating-linear-gradient(45deg,#F1F8FD 0 4px,#fff 4px 8px)}
+.lj-blocks--trip .lj-card:hover{transform:translateY(-4px) rotate(-.6deg); box-shadow:0 16px 28px -22px rgba(0,30,98,.6)}
+.lj-blocks--trip .lj-card.is-seen::after{content:'Visto'; position:absolute; right:4px; top:16px; padding:.25rem .35rem; border:2px solid #12805C; border-radius:6px; color:#12805C; font:800 .58rem/1 var(--f-b); letter-spacing:.12em; text-transform:uppercase; transform:rotate(-14deg); background:rgba(255,255,255,.85); animation:lj-seal .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes lj-seal{from{transform:rotate(-30deg) scale(1.8); opacity:0} to{transform:rotate(-14deg) scale(1); opacity:1}}
+.lj-blocks--trip .lj-card.is-seen .lj-card__state{display:none}
+.lj-blocks--trip .lj-card.is-active{box-shadow:0 0 0 3px #FFD23F, 0 16px 28px -22px rgba(0,30,98,.6)}
+.lj-blocks--trip .lj-detail{border-radius:20px; border:2px dashed #BFE3F3; background:#fff}
+
+/* Acuerdo de dos vías (comparación) */
+.lj-blocks--trip .lj-compare{position:relative}
+.lj-blocks--trip .lj-compare__col{border-radius:20px; transition:transform .25s var(--ease)}
+.lj-blocks--trip .lj-compare__col li{animation:lj-in .45s var(--ease) both; animation-delay:calc(var(--i,0) * .1s)}
+.lj-blocks--trip .lj-compare[style*="--cols:2"]::after{content:''; position:absolute; left:50%; top:38px; width:44px; height:44px; margin-left:-22px; border-radius:50%; background:#FFD23F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h13l-3-3M20 15H7l3 3' fill='none' stroke='%23001E62' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow:0 0 0 5px var(--t-bg,#F3F5F8); z-index:1}
+
+/* Puertas de embarque (opciones de las situaciones) */
+.lj-blocks--trip .lj-options{counter-reset:gate}
+.lj-blocks--trip .lj-option{counter-increment:gate; border-radius:14px; transition:transform .2s var(--ease), border-color .2s, background .2s}
+.lj-blocks--trip .lj-option:not([disabled]):hover{transform:translateX(4px)}
+.lj-blocks--trip .lj-option__dot{display:grid; place-items:center; width:28px; height:28px; border-radius:8px; border:0; background:#001E62; color:#FFD23F; flex:none}
+.lj-blocks--trip .lj-option__dot::before{content:counter(gate, upper-alpha); font:800 .8rem/1 var(--f-h)}
+.lj-blocks--trip .lj-option__dot::after{display:none}
+.lj-blocks--trip .lj-option.is-correct .lj-option__dot{background:#2BB38A; color:#fff}
+.lj-blocks--trip .lj-option.is-wrong .lj-option__dot{background:#FF6F73; color:#fff}
+.lj-blocks--trip .lj-scn{border-radius:20px; overflow:hidden}
+.lj-blocks--trip .lj-scn__n{display:inline-flex; align-items:center; gap:.4rem}
+.lj-blocks--trip .lj-scn__n::before{content:''; width:16px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z' fill='%231F5FA8' transform='rotate(90 12 12)'/%3E%3C/svg%3E") center / contain no-repeat}
+
+/* Control de seguridad (verdadero o falso) */
+.lj-blocks--trip .lj-tf__item{position:relative; overflow:hidden; border-radius:18px}
+.lj-blocks--trip .lj-tf__item::before{content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:#E3EAF1; transition:background .3s}
+.lj-blocks--trip .lj-tf__item:has(.is-correct.is-picked, .lj-feedback.ok)::before{background:#2BB38A}
+.lj-blocks--trip .lj-tf__item:has(.lj-feedback.ko)::before{background:#FF6F73}
+.lj-blocks--trip .lj-tf__item:has(.lj-feedback.show)::after{content:''; position:absolute; left:0; right:0; top:0; height:40%; background:linear-gradient(180deg, rgba(91,194,231,0), rgba(91,194,231,.18), rgba(91,194,231,0)); animation:lj-scan .9s ease-out both; pointer-events:none}
+@keyframes lj-scan{from{transform:translateY(-100%)} to{transform:translateY(260%)}}
+
+/* tono sereno para lecciones sensibles: sin animaciones juguetonas */
+.lj-blocks--trip.is-calm .lj-card.is-seen::after{animation:none}
+.lj-blocks--trip.is-calm .lj-card:hover{transform:translateY(-2px)}
+
+@media (max-width:720px){
+  .lj-blocks--trip .lj-compare[style*="--cols:2"]::after{display:none}
+  .lj-blocks--trip .lj-block--text{padding:1rem 1rem 1.1rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .lj-blocks--trip *{animation:none !important; transition:none !important}
+  .lj-blocks--trip .lj-card.is-seen::after{transform:rotate(-14deg)}
+}
+
+/* Torre de control (clasificación) */
+.lj-blocks--trip .lj-cls{position:relative; border-radius:18px; overflow:hidden}
+.lj-cls__call{display:inline-flex; align-items:center; gap:.5rem; margin:0 0 .45rem; font:800 .6rem/1 var(--f-b); letter-spacing:.14em; text-transform:uppercase; color:#1F5FA8}
+.lj-cls__radar{position:relative; width:10px; height:10px; border-radius:50%; background:#FF6F73}
+.lj-cls__radar::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:2px solid #FF6F73; animation:lj-radar 1.6s ease-out infinite}
+@keyframes lj-radar{from{transform:scale(.4); opacity:1} to{transform:scale(1.6); opacity:0}}
+.lj-blocks--trip .lj-cls:has(.lj-feedback.show) .lj-cls__radar{background:#2BB38A}
+.lj-blocks--trip .lj-cls:has(.lj-feedback.show) .lj-cls__radar::after{animation:none; opacity:0}
+.lj-blocks--trip .lj-cls:has(.lj-feedback.show) .lj-cls__call{color:#12805C}
+.lj-blocks--trip .lj-cls .lj-chip{border-left:5px solid var(--t, #5BC2E7); border-radius:10px; transition:transform .2s var(--ease)}
+.lj-blocks--trip .lj-cls .lj-chip:not([disabled]):hover{transform:translateY(-2px)}
+.lj-blocks--trip .lj-cls::after{content:''; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%; border:2px dashed #DCEAF5; pointer-events:none}
+
+/* Mapa de red (explorer): órbita de radar alrededor de "Tú" */
+.lj-blocks--trip .lj-explorer__center{box-shadow:0 0 0 10px rgba(91,194,231,.18), 0 0 0 22px rgba(91,194,231,.08)}
+.lj-blocks--trip .lj-explorer__lines line{stroke-dasharray:2 2}
+
+/* ===== Expediente del detective (fichas de riesgo) ===== */
+.lj-blocks--trip{counter-reset:caso}
+.lj-blocks--trip .lj-risk{counter-increment:caso; position:relative; margin-top:1.6rem; border-radius:6px 22px 22px 22px; background:#FFFDF7; border:1px solid #EFE6CC; box-shadow:0 14px 28px -24px rgba(60,40,0,.5)}
+.lj-blocks--trip .lj-risk::before{content:'Expediente · Caso ' attr(data-caso); position:absolute; left:-1px; top:-26px; height:26px; padding:0 .9rem; display:flex; align-items:center; border-radius:10px 10px 0 0; background:#FFF3C4; border:1px solid #EFE6CC; border-bottom:0; font:800 .6rem/1 var(--f-b); letter-spacing:.14em; text-transform:uppercase; color:#6B5600}
+.lj-blocks--trip .lj-risk:has(.lj-counter.is-done)::after{content:'Caso revisado'; position:absolute; right:22px; bottom:18px; padding:.35rem .6rem; border:3px double #12805C; border-radius:8px; color:#12805C; font:800 .78rem/1 var(--f-h); letter-spacing:.1em; text-transform:uppercase; transform:rotate(-10deg); opacity:.85; animation:lj-seal .45s cubic-bezier(.3,1.5,.5,1) both; pointer-events:none}
+.lj-blocks--trip .lj-risk__tabs button{border-radius:12px 12px 4px 4px; background:#FFF8E1; border-color:#EFE6CC}
+.lj-blocks--trip .lj-risk__tabs button.is-seen:not(.is-active){background:#F1F9F4; border-color:#BFE6D3}
+.lj-blocks--trip .lj-risk__tabs button.is-active{background:#001E62; border-color:#001E62}
+.lj-blocks--trip .lj-risk__icon{background:#001E62; color:#FFD23F}
+.lj-blocks--trip .lj-risk:not(:has(.lj-counter.is-done)) .lj-risk__icon{animation:lj-clue 2.4s ease-in-out infinite}
+@keyframes lj-clue{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.6)} 50%{box-shadow:0 0 0 8px rgba(255,210,63,0)}}
+.lj-blocks--trip .lj-risk__panel{padding-bottom:2.2rem}
+.lj-blocks--trip.is-calm .lj-risk::after{animation:none}
+.lj-blocks--trip.is-calm .lj-risk__icon{animation:none !important}
+
+/* ===== Los ocho riesgos: expedientes abiertos ===== */
+.lj-blocks--trip .lj-riskgrid{counter-reset:rg}
+.lj-blocks--trip .lj-riskgrid li{counter-increment:rg; position:relative; flex-direction:column; align-items:flex-start; gap:.5rem; padding:1.4rem .9rem .9rem; border-radius:4px 14px 14px 14px; background:#FFFDF7; border:1px solid #EFE6CC; animation:lj-filein .5s cubic-bezier(.3,1.3,.5,1) both; animation-delay:calc(var(--i) * 70ms); transition:transform .2s var(--ease)}
+.lj-blocks--trip .lj-riskgrid li::before{content:'Caso 0' counter(rg); position:absolute; left:-1px; top:-1px; padding:.25rem .55rem; border-radius:4px 0 10px 0; background:#FFF3C4; font:800 .52rem/1 var(--f-b); letter-spacing:.12em; text-transform:uppercase; color:#6B5600}
+.lj-blocks--trip .lj-riskgrid li:hover{transform:translateY(-3px) rotate(-1deg)}
+.lj-blocks--trip .lj-riskgrid li span{background:#001E62; color:#FFD23F}
+@keyframes lj-filein{from{opacity:0; transform:translateY(10px) rotate(-3deg)} to{opacity:1; transform:none}}
+
+/* ===== Oficina en modo detective ===== */
+.lj-blocks--trip .lj-office__stage{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='12' cy='12' r='8' fill='rgba(255,255,255,.35)' stroke='%23001E62' stroke-width='3'/%3E%3Cpath d='M18 18 L27 27' stroke='%23001E62' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, zoom-in}
+.lj-blocks--trip .lj-hotspot:not(.is-found)::after{content:''; position:absolute; inset:-7px; border-radius:50%; border:2px solid #FFD23F; animation:lj-radar 1.8s ease-out infinite; pointer-events:none}
+.lj-blocks--trip .lj-hotspot{cursor:inherit}
+
+/* ===== Ruta de vuelo del proceso ===== */
+.lj-process__plane{position:absolute; top:-16px; left:calc(12% + 76% * var(--fill-n, 0)); z-index:2; width:26px; height:26px; margin-left:-13px; color:#1F5FA8; transition:left .8s var(--ease); pointer-events:none}
+.lj-process__plane svg{width:100%; height:100%; filter:drop-shadow(0 2px 3px rgba(0,30,98,.3))}
+.lj-blocks--trip .lj-process__line::before{background:repeating-linear-gradient(90deg,#C9D8E6 0 8px, transparent 8px 14px)}
+.lj-blocks--trip .lj-process__step button .lj-process__n{transition:transform .25s var(--ease)}
+.lj-blocks--trip .lj-process__step.is-active .lj-process__n{transform:scale(1.1)}
+@media (max-width:720px){ .lj-process__plane{display:none} }
+
+/* ===== Desafíos: pase de abordar del desafío ===== */
+.lj-blocks--trip .lj-quiz{border-radius:22px; overflow:visible}
+.lj-blocks--trip .lj-quiz__intro,.lj-blocks--trip .lj-quiz__result{position:relative; background:linear-gradient(180deg,#F4FAFE,#fff); border:2px dashed #BFE3F3; border-radius:22px}
+.lj-blocks--trip .lj-quiz__badge{background:#FFD23F; color:#001E62; box-shadow:0 0 0 6px #FFF3C4, 0 12px 22px -12px rgba(0,30,98,.6)}
+.lj-blocks--trip .lj-quiz__bar{overflow:visible; height:6px; background:repeating-linear-gradient(90deg,#DCE7F1 0 8px, transparent 8px 13px)}
+.lj-blocks--trip .lj-quiz__bar span{position:relative; border-radius:6px; background:linear-gradient(90deg,#5BC2E7,#1F5FA8)}
+.lj-blocks--trip .lj-quiz__bar span::after{content:''; position:absolute; right:-12px; top:-9px; width:24px; height:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z' fill='%23001E62' transform='rotate(90 12 12)'/%3E%3C/svg%3E") center / contain no-repeat}
+.lj-blocks--trip .lj-quiz .lj-option__letter{border:0; border-radius:8px; background:#001E62; color:#FFD23F}
+.lj-blocks--trip .lj-quiz .lj-option.is-selected .lj-option__letter, .lj-blocks--trip .lj-quiz .lj-option[aria-pressed="true"] .lj-option__letter{background:#FFD23F; color:#001E62}
+
+/* ===== Piezas gráficas: recuerdo de viaje ===== */
+.lj-blocks--trip .lj-poster{outline:2px dashed rgba(255,255,255,.28); outline-offset:-12px; transition:transform .3s var(--ease)}
+.lj-blocks--trip .lj-poster:hover{transform:rotate(-.4deg) translateY(-2px)}
+.lj-blocks--trip .lj-poster::after{content:'Recuerdo de viaje'; position:absolute; right:26px; bottom:22px; display:grid; place-items:center; width:84px; height:84px; padding:.4rem; border-radius:50%; border:3px double #FFD23F; color:#FFD23F; font:800 .6rem/1.2 var(--f-b); letter-spacing:.12em; text-transform:uppercase; text-align:center; transform:rotate(-14deg); opacity:.85}
+.lj-blocks--trip .lj-poster__item{transition:transform .25s var(--ease)}
+.lj-blocks--trip .lj-poster__item:hover{transform:translateY(-3px)}
+@media (max-width:720px){ .lj-blocks--trip .lj-poster::after{width:64px; height:64px; font-size:.5rem; right:14px; bottom:14px} }
+
+.lj-blocks--trip .lj-process__line{margin-top:1.4rem}
+/* tono sereno: casos sin radar rojo ni decoraciones de postal */
+.lj-blocks--trip.is-calm .lj-cls__radar{background:#9BB7D4}
+.lj-blocks--trip.is-calm .lj-cls__radar::after{animation:none; opacity:0}
+.lj-blocks--trip.is-calm .lj-cls__call{color:#5B6B82}
+.lj-blocks--trip.is-calm .lj-cls::after{display:none}
+.lj-blocks--trip.is-calm .lj-card::before{display:none}
+.lj-blocks--trip.is-calm .lj-card.is-seen::after{content:'Revisada'; border-color:#5B6B82; color:#5B6B82; transform:none; animation:none}
+
+/* ===== Nubes de pensamiento (look 'clouds') ===== */
+.lj-blocks--trip [data-look="clouds"] .lj-cards__grid{position:relative; padding:1.6rem 1rem 1.2rem; border-radius:24px; background:linear-gradient(180deg,#D7F0FB 0%,#EEF9FE 70%,#fff 100%); gap:1.4rem 1rem}
+.lj-think{display:flex; align-items:flex-end; gap:.2rem; margin:0 0 -.4rem .4rem; position:relative; z-index:2}
+.lj-think__pilot{width:96px}
+.lj-think__dots{display:flex; align-items:flex-end; gap:6px; margin-bottom:46px}
+.lj-think__dots i{display:block; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,30,98,.15); animation:lj-thinkdot 1.6s ease-in-out infinite}
+.lj-think__dots i:nth-child(1){width:8px; height:8px}
+.lj-think__dots i:nth-child(2){width:12px; height:12px; animation-delay:.2s}
+.lj-think__dots i:nth-child(3){width:17px; height:17px; animation-delay:.4s}
+@keyframes lj-thinkdot{50%{transform:translateY(-5px)}}
+.lj-blocks--trip [data-look="clouds"] .lj-card{overflow:visible; border:0; border-radius:60px 60px 46px 46px; background:#fff; padding:1.7rem 1.1rem 1.2rem; text-align:center; box-shadow:none; filter:drop-shadow(0 10px 12px rgba(0,30,98,.16)); animation:lj-cloudfloat 6s ease-in-out infinite; animation-delay:calc(var(--f, 0) * -1.4s)}
+.lj-blocks--trip [data-look="clouds"] .lj-card::before{content:''; display:block; position:absolute; left:16%; top:-22px; width:58px; height:58px; border:0; border-radius:50%; background:#fff; z-index:-1}
+.lj-blocks--trip [data-look="clouds"] .lj-card::after{content:''; position:absolute; right:20%; top:-30px; left:auto; width:76px; height:76px; padding:0; border:0; border-radius:50%; background:#fff; transform:none; z-index:-1; animation:none}
+.lj-blocks--trip [data-look="clouds"] .lj-card{isolation:isolate}
+.lj-blocks--trip [data-look="clouds"] .lj-card:hover{transform:translateY(-6px) scale(1.02)}
+.lj-blocks--trip [data-look="clouds"] .lj-card__icon{margin:0 auto .5rem; border-radius:50%; background:#E3F2FC; color:#1F5FA8}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__icon{background:#DDF4EC; color:#12805C}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__state{display:inline-flex}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-active{box-shadow:none; filter:drop-shadow(0 0 0 #FFD23F) drop-shadow(2px 0 0 #FFD23F) drop-shadow(-2px 0 0 #FFD23F) drop-shadow(0 2px 0 #FFD23F) drop-shadow(0 -2px 0 #FFD23F) drop-shadow(0 12px 14px rgba(0,30,98,.2))}
+.lj-blocks--trip [data-look="clouds"] .lj-cards__detail{border-radius:40px; border:0; background:#fff; box-shadow:0 18px 34px -24px rgba(0,30,98,.5); position:relative}
+.lj-blocks--trip [data-look="clouds"] .lj-cards__detail::before{content:''; position:absolute; left:50%; top:-12px; width:24px; height:24px; margin-left:-12px; border-radius:50%; background:#fff}
+@keyframes lj-cloudfloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
+
+/* ===== Tarjeta de seguridad: Normas a bordo (look 'rules') ===== */
+.lj-blocks--trip [data-look="rules"]{border-radius:22px; overflow:hidden; background:#FFFDF6; border:2px solid #001E62; padding:0 0 1rem}
+.lj-rules__head{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.4rem 1rem; padding:.8rem 1.2rem; background:#001E62; color:#fff}
+.lj-rules__head span{display:inline-flex; align-items:center; gap:.35rem; font:800 .6rem/1 var(--f-b); letter-spacing:.16em; text-transform:uppercase; color:#FFD23F}
+.lj-rules__head span .lj-ic{width:14px; height:14px}
+.lj-rules__head b{font:800 1.15rem/1 var(--f-h)}
+.lj-rules__head em{font-style:normal; font-size:.72rem; color:rgba(255,255,255,.7)}
+.lj-blocks--trip [data-look="rules"] > .lj-h3, .lj-blocks--trip [data-look="rules"] > h3{margin:1rem 1.2rem .4rem}
+.lj-blocks--trip [data-look="rules"] .lj-steps{padding:0 1.2rem; gap:.8rem}
+.lj-blocks--trip [data-look="rules"] .lj-step{position:relative; border:1.5px solid #E7E0C8; border-radius:16px; background:#fff; padding-top:2.4rem; animation:lj-in .5s var(--ease) both; animation-delay:calc(var(--r) * .12s)}
+.lj-blocks--trip [data-look="rules"] .lj-step::after{content:attr(data-tag); position:absolute; left:.9rem; top:.8rem; right:auto; padding:.22rem .5rem; border-radius:6px; font:800 .56rem/1 var(--f-b); letter-spacing:.12em; text-transform:uppercase; color:#fff; background:#D93A43}
+.lj-blocks--trip [data-look="rules"] .lj-rule--check::after{background:#E8A400; color:#001E62}
+.lj-blocks--trip [data-look="rules"] .lj-rule--yes::after{background:#12805C}
+.lj-blocks--trip [data-look="rules"] .lj-step__icon{position:relative; width:58px; height:58px; border-radius:50%; background:#fff; color:#001E62; box-shadow:inset 0 0 0 4px #D93A43}
+.lj-blocks--trip [data-look="rules"] .lj-step__icon .lj-ic{width:26px; height:26px}
+.lj-blocks--trip [data-look="rules"] .lj-rule--no .lj-step__icon::after{content:''; position:absolute; left:8px; right:8px; top:50%; height:5px; margin-top:-2.5px; border-radius:3px; background:#D93A43; transform:rotate(-45deg)}
+.lj-blocks--trip [data-look="rules"] .lj-rule--check .lj-step__icon{box-shadow:inset 0 0 0 4px #E8A400; background:#FFF7DB}
+.lj-blocks--trip [data-look="rules"] .lj-rule--yes .lj-step__icon{box-shadow:inset 0 0 0 4px #2BB38A; background:#E9F8F1; color:#12805C}
+.lj-blocks--trip [data-look="rules"] .lj-rule--no:hover .lj-step__icon{animation:lj-shake .4s ease}
+@keyframes lj-shake{25%{transform:rotate(-8deg)} 75%{transform:rotate(8deg)}}
+
+/* ===== Acuerdo de dos vías: dos tarjetas con volumen ===== */
+.lj-compare--deal .lj-compare{gap:2.6rem}
+.lj-compare--deal .lj-compare__col{position:relative; padding:0; border:0; border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 22px 40px -26px rgba(0,30,98,.55), 0 0 0 1px #E3EAF1}
+.lj-compare--deal .lj-compare__col:hover{transform:translateY(-4px)}
+.lj-compare--deal .lj-compare__head{position:relative; display:flex; align-items:center; gap:.8rem; padding:1.3rem 1.3rem 1.5rem; color:#fff; background:linear-gradient(135deg,#001E62,#1F5FA8)}
+.lj-compare--deal .lj-compare__col:nth-child(2) .lj-compare__head{background:linear-gradient(135deg,#FF8A7A,#FF6F73); }
+.lj-compare--deal .lj-compare__head::after{content:''; position:absolute; right:-24px; top:-30px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.12)}
+.lj-compare--deal .lj-compare__head > .lj-ic{flex:none; width:52px; height:52px; padding:12px; border-radius:16px; background:rgba(255,255,255,.18); color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.lj-compare--deal .lj-compare__head h3{margin:0; color:#fff; font:800 1.12rem/1.25 var(--f-h)}
+.lj-compare--deal .lj-compare__col ul{counter-reset:deal; margin:0; padding:1.1rem 1.2rem 1.3rem; display:grid; gap:.55rem}
+.lj-compare--deal .lj-compare__col li{counter-increment:deal; display:grid; grid-template-columns:auto 1fr; gap:.7rem; align-items:start; padding:.65rem .75rem; border-radius:14px; background:#F5F9FC; line-height:1.45}
+.lj-compare--deal .lj-compare__col:nth-child(2) li{background:#FFF5F4}
+.lj-compare--deal .lj-compare__col li > .lj-ic{display:none}
+.lj-compare--deal .lj-compare__col li::before{content:counter(deal); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#001E62; color:#FFD23F; font:800 .78rem/1 var(--f-h)}
+.lj-compare--deal .lj-compare__col:nth-child(2) li::before{background:#FF6F73; color:#fff}
+.lj-compare--deal .lj-compare[style*="--cols:2"]::after{width:58px; height:58px; margin-left:-29px; top:22px; background-size:28px; box-shadow:0 0 0 6px var(--t-bg,#F3F5F8), 0 10px 20px -8px rgba(0,30,98,.5); animation:lj-dealpulse 2.6s ease-in-out infinite}
+@keyframes lj-dealpulse{50%{transform:scale(1.08)}}
+@media (max-width:720px){ .lj-compare--deal .lj-compare{gap:1.2rem} }
+@media (prefers-reduced-motion:reduce){ .lj-think__dots i, [data-look="clouds"] .lj-card, .lj-compare--deal .lj-compare::after{animation:none !important} }
+.lj-blocks--trip [data-look="clouds"] .lj-card:hover, .lj-blocks--trip [data-look="clouds"] .lj-card:focus-visible{animation-play-state:paused}

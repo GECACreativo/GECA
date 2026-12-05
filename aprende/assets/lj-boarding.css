@@ -1,0 +1,131 @@
+/* GECA Learning Journeys · Sala de embarque y sonido del viaje */
+
+/* ---------- interruptor de sonido (barra del curso) ---------- */
+.lj-sound{display:inline-flex; align-items:center; gap:.45rem; height:34px; padding:0 .8rem 0 .55rem; margin-right:.9rem; border-radius:999px; border:1.5px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; font:800 .7rem/1 var(--f-b, sans-serif); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; transition:background .2s, border-color .2s}
+.lj-sound:hover{background:rgba(255,255,255,.16)}
+.lj-sound:focus-visible{outline:2px solid #FFD23F; outline-offset:2px}
+.lj-sound__ico{position:relative; display:grid; place-items:center; width:18px; height:18px}
+.lj-sound__ico svg{width:18px; height:18px}
+.lj-sound__slash{position:absolute; left:-2px; right:-2px; top:50%; height:2.5px; border-radius:2px; background:#FF6F73; transform:rotate(-40deg); box-shadow:0 0 0 1.5px #001E62}
+.lj-sound.is-on .lj-sound__slash{display:none}
+.lj-sound.is-on{border-color:#FFD23F; color:#FFD23F}
+.lj-sound__eq{display:none; align-items:flex-end; gap:2px; height:12px}
+.lj-sound__eq i{display:block; width:3px; height:100%; border-radius:2px; background:currentColor; transform-origin:bottom; animation:lj-eq 1s ease-in-out infinite}
+.lj-sound__eq i:nth-child(2){animation-delay:-.35s}.lj-sound__eq i:nth-child(3){animation-delay:-.7s}
+.lj-sound.is-playing .lj-sound__eq{display:inline-flex}
+@keyframes lj-eq{0%,100%{transform:scaleY(.3)} 50%{transform:scaleY(1)}}
+@media (max-width:720px){ .lj-sound{padding:0 .5rem; margin-right:.5rem} .lj-sound__txt{display:none} }
+
+/* ---------- sala de embarque ---------- */
+.lj-board{display:flex; flex-direction:column; gap:1.2rem}
+.lj-board__stage{position:relative; border-radius:26px; overflow:hidden; min-height:340px; aspect-ratio:1000 / 380; box-shadow:0 20px 40px -28px rgba(0,30,98,.6)}
+.lj-board__svg{position:absolute; inset:0; width:100%; height:100%; display:block}
+.lj-board__svg *{transform-box:fill-box}
+.lj-board__rays{transform-origin:center; animation:lj-rays 30s linear infinite}
+@keyframes lj-rays{to{transform:rotate(360deg)}}
+.lj-board__cloud{animation:lj-bcloud 18s ease-in-out infinite alternate; animation-delay:var(--d)}
+@keyframes lj-bcloud{from{transform:translateX(0)} to{transform:translateX(var(--x))}}
+.lj-board__beacon{animation:lj-beacon 1.6s ease-in-out infinite}
+@keyframes lj-beacon{0%,100%{opacity:1} 50%{opacity:.15}}
+.lj-board__sock{transform-origin:left center; animation:lj-sock 2.2s ease-in-out infinite}
+@keyframes lj-sock{0%,100%{transform:skewY(0) scaleX(1)} 50%{transform:skewY(6deg) scaleX(.88)}}
+.lj-board__trail{stroke-dasharray:100; stroke-dashoffset:100; opacity:0}
+.lj-board__rumbo{position:absolute; left:56%; bottom:3%; width:min(200px, 21%); transition:transform 2.4s cubic-bezier(.55,.05,.4,1), opacity .6s 1.9s}
+.lj-board__hello{position:absolute; left:3.5%; top:7%; max-width:min(470px, 48%); padding:1.1rem 1.25rem 1.2rem; border-radius:20px; background:rgba(255,255,255,.9); backdrop-filter:blur(6px); box-shadow:0 14px 30px -20px rgba(0,30,98,.55)}
+.lj-board__eyebrow{margin:0 0 .35rem; font:800 .66rem/1 var(--f-b); letter-spacing:.16em; text-transform:uppercase; color:#1F5FA8}
+.lj-board__title{margin:0; font:800 clamp(1.3rem, 2.4vw, 1.9rem)/1.12 var(--f-h); color:#001E62; text-wrap:balance}
+.lj-board__body{margin:.55rem 0 0; font-size:.95rem; line-height:1.5; color:#33415C}
+/* tablero de salidas */
+.lj-fids{position:absolute; right:3%; top:6%; width:min(330px, 36%); padding:.6rem .7rem .7rem; border-radius:14px; background:#0B1A3F; box-shadow:0 14px 28px -16px rgba(0,0,0,.6), inset 0 0 0 2px #1C2E5E; color:#FFD23F}
+.lj-fids__head{display:flex; justify-content:space-between; align-items:center; margin:0 0 .45rem; font:800 .6rem/1 var(--f-b); letter-spacing:.16em; text-transform:uppercase; color:#fff}
+.lj-fids__head span{display:inline-flex; align-items:center; gap:.3rem}
+.lj-fids__head .lj-ic{width:12px; height:12px; color:#FFD23F}
+.lj-fids__clock{color:#8FB4E8}
+.lj-fids ul{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+.lj-fids li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.5rem; align-items:center; padding:.32rem .4rem; border-radius:6px; background:#13234F; font:700 .66rem/1 'Courier New', ui-monospace, monospace; letter-spacing:.06em}
+.lj-fids__code{color:var(--c)}
+.lj-fids li:nth-child(4) .lj-fids__code{color:#FFD23F}
+.lj-fids__dest{color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lj-fids__st{font-size:.58rem; padding:.18rem .3rem; border-radius:4px; background:#1C2E5E; color:#8FB4E8}
+.lj-fids li.is-current .lj-fids__st{background:#FFD23F; color:#001E62; animation:lj-blinkst 1.4s steps(2) infinite}
+.lj-fids li.is-done .lj-fids__st{background:#8FD8C2; color:#001E62}
+@keyframes lj-blinkst{50%{opacity:.55}}
+.lj-flap{display:inline-block; animation:lj-flap .5s cubic-bezier(.3,1.4,.6,1) both; animation-delay:var(--k)}
+@keyframes lj-flap{0%{transform:rotateX(90deg); opacity:0} 60%{transform:rotateX(-20deg); opacity:1} 100%{transform:none}}
+/* despegue */
+.lj-board.is-boarding .lj-board__rumbo{transform:translate(220%, -260%) rotate(-14deg) scale(.55); opacity:0}
+.lj-board.is-boarding .lj-board__trail{opacity:.9; stroke-dashoffset:0; transition:stroke-dashoffset 2.2s .2s cubic-bezier(.55,.05,.4,1), opacity .3s}
+.lj-board.is-boarding .lj-board__runway{animation:lj-runway .5s linear 4}
+@keyframes lj-runway{to{transform:translateX(-70px)}}
+.lj-board.is-boarded .lj-board__rumbo{transition:none; opacity:1; left:76%; bottom:20%; width:min(120px, 13%); animation:lj-flyin 1s cubic-bezier(.2,.8,.3,1) both, lj-flyloop 9s ease-in-out 1s infinite}
+@keyframes lj-flyin{from{transform:translate(-160%, 60%) scale(.6); opacity:0} to{transform:none; opacity:1}}
+@keyframes lj-flyloop{0%,100%{transform:translate(0,0) rotate(-4deg)} 50%{transform:translate(-40%, 14%) rotate(3deg)}}
+
+/* grilla: pase + check-in */
+.lj-board__grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:1.2rem; align-items:start}
+/* pase de abordar */
+.lj-bpass{position:relative; overflow:hidden; border-radius:22px; background:#fff; box-shadow:0 16px 34px -24px rgba(0,30,98,.6), 0 0 0 1px rgba(0,30,98,.06)}
+.lj-bpass__top{display:flex; justify-content:space-between; align-items:center; padding:.8rem 1.1rem; background:linear-gradient(135deg,#001E62,#0D3A8A); color:#fff; font:800 .64rem/1 var(--f-b); letter-spacing:.14em; text-transform:uppercase}
+.lj-bpass__top span{display:inline-flex; align-items:center; gap:.35rem}
+.lj-bpass__top .lj-ic{width:14px; height:14px; color:#FFD23F}
+.lj-bpass__body{padding:1rem 1.1rem 1.1rem 1.1rem; margin-right:46px}
+.lj-bpass__row{display:grid; grid-template-columns:1fr auto; gap:1rem}
+.lj-bpass small{display:block; font:800 .56rem/1 var(--f-b); letter-spacing:.14em; text-transform:uppercase; color:#7B8BA3; margin-bottom:.25rem}
+.lj-bpass__row b{font:800 1.15rem/1.15 var(--f-h); color:#001E62}
+.lj-bpass__route{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.7rem; margin:.9rem 0; padding:.7rem .8rem; border-radius:14px; background:#F1F8FD}
+.lj-bpass__route b{display:block; font:800 1.5rem/1 var(--f-h); color:#001E62}
+.lj-bpass__route div:last-child{text-align:right}
+.lj-bpass__route div:last-child b{color:#1F5FA8}
+.lj-bpass__route small{margin:.25rem 0 0; letter-spacing:.06em; text-transform:none; font-weight:700; font-size:.68rem}
+.lj-bpass__line{position:relative; height:2px; border-top:2px dashed #9BB7D4}
+.lj-bpass__line i{position:absolute; left:0; top:-7px; width:12px; height:12px; border-radius:50%; background:#FFD23F; box-shadow:0 0 0 3px #fff; animation:lj-dotfly 3s ease-in-out infinite alternate}
+@keyframes lj-dotfly{to{left:calc(100% - 12px)}}
+.lj-bpass__purpose small{display:flex; align-items:center; gap:.35rem; color:#1F5FA8}
+.lj-bpass__purpose small .lj-ic{width:13px; height:13px}
+.lj-bpass__purpose p{margin:.2rem 0 0; font-size:.88rem; line-height:1.5; color:#33415C}
+.lj-bpass__barcode{position:absolute; right:12px; top:56px; bottom:14px; width:24px; border-left:2px dashed #D3DEE9; padding-left:6px; background:repeating-linear-gradient(180deg,#001E62 0 2px, transparent 2px 4px, #001E62 4px 7px, transparent 7px 9px, #001E62 9px 10px, transparent 10px 13px) right / 16px 100% no-repeat}
+.lj-bpass__stamp{position:absolute; left:calc(50% - 70px); top:96px; display:grid; place-items:center; width:92px; height:92px; border-radius:50%; border:4px double #12805C; color:#12805C; transform:rotate(-14deg) scale(1.6); opacity:0; pointer-events:none; text-align:center; background:rgba(221,244,236,.55)}
+.lj-bpass__stamp span{font:800 .9rem/1 var(--f-h); letter-spacing:.08em; text-transform:uppercase}
+.lj-bpass__stamp small{color:#12805C; font-size:.5rem; margin:.3rem 0 0}
+.lj-board.is-boarded .lj-bpass__stamp{opacity:.92; transform:rotate(-14deg) scale(1); transition:transform .45s cubic-bezier(.3,1.5,.5,1), opacity .2s}
+/* check-in */
+.lj-checkin{padding:1.1rem 1.15rem 1.2rem; border-radius:22px; background:#fff; box-shadow:0 16px 34px -24px rgba(0,30,98,.6), 0 0 0 1px rgba(0,30,98,.06)}
+.lj-checkin__eyebrow{margin:0; font:800 .64rem/1 var(--f-b); letter-spacing:.16em; text-transform:uppercase; color:#1F5FA8}
+.lj-checkin__title{margin:.3rem 0 .2rem; font:800 1.2rem/1.2 var(--f-h); color:#001E62}
+.lj-checkin__hint{margin:0 0 .8rem; font-size:.84rem; color:var(--t-muted)}
+.lj-checkin__list{list-style:none; margin:0; padding:0; display:grid; gap:.5rem}
+.lj-checkin__item{width:100%; display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; gap:.7rem; align-items:center; padding:.7rem .8rem; border-radius:16px; border:1.5px solid #DCEAF5; background:#F7FBFE; text-align:left; cursor:pointer; color:inherit; font:inherit; transition:border-color .2s, background .2s, transform .2s}
+.lj-checkin__item:hover{transform:translateY(-2px); border-color:#5BC2E7}
+.lj-checkin__item:focus-visible{outline:2px solid #1F5FA8; outline-offset:2px}
+.lj-checkin__n{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#001E62; color:#fff; font:800 .72rem/1 var(--f-h)}
+.lj-checkin__ic{display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:#E3F2FC; color:#1F5FA8}
+.lj-checkin__ic .lj-ic{width:20px; height:20px}
+.lj-checkin__txt b{display:block; font:800 .92rem/1.25 var(--f-h); color:#001E62}
+.lj-checkin__more{display:block; max-height:0; overflow:hidden; opacity:0; font-size:.84rem; line-height:1.45; color:#33415C; transition:max-height .35s ease, opacity .3s, margin .3s}
+.lj-checkin__item[aria-expanded="true"] .lj-checkin__more{max-height:120px; opacity:1; margin-top:.25rem}
+.lj-checkin__ok{display:grid; place-items:center; width:26px; height:26px; border-radius:50%; border:2px solid #C5D4E3; color:transparent; transition:all .25s cubic-bezier(.3,1.5,.5,1)}
+.lj-checkin__ok .lj-ic{width:14px; height:14px}
+.lj-checkin__item.is-checked{border-color:#8FD8C2; background:#F2FBF8}
+.lj-checkin__item.is-checked .lj-checkin__ok{background:#2BB38A; border-color:#2BB38A; color:#fff; transform:scale(1.08)}
+.lj-checkin__item.is-checked .lj-checkin__ic{background:#DDF4EC; color:#12805C}
+.lj-checkin__foot{display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap; margin-top:.9rem}
+.lj-checkin__count{font-size:.8rem; font-weight:700; color:var(--t-muted)}
+.lj-checkin__go[disabled]{opacity:.45; cursor:not-allowed}
+.lj-checkin__after{margin:.7rem 0 0; font-size:.88rem; color:#12805C}
+.lj-checkin__after:empty{display:none}
+
+@media (max-width:900px){
+  .lj-board__grid{grid-template-columns:minmax(0,1fr)}
+  .lj-board__stage{aspect-ratio:auto; min-height:0; display:flex; flex-direction:column}
+  .lj-board__svg{position:relative; height:240px; inset:auto}
+  .lj-board__rumbo{bottom:auto; top:120px; left:52%; width:130px}
+  .lj-board__hello{position:relative; left:auto; top:auto; max-width:none; margin:-30px .8rem .8rem; background:#fff}
+  .lj-fids{position:relative; right:auto; top:auto; width:auto; margin:0 .8rem .9rem}
+  .lj-board.is-boarded .lj-board__rumbo{top:30px; bottom:auto; left:58%; width:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lj-board__rays, .lj-board__cloud, .lj-board__beacon, .lj-board__sock, .lj-flap, .lj-fids li.is-current .lj-fids__st, .lj-bpass__line i, .lj-board.is-boarded .lj-board__rumbo, .lj-sound__eq i{animation:none !important}
+  .lj-board__rumbo, .lj-checkin__more, .lj-checkin__ok{transition:none !important}
+}
+.lj-checkin__go[hidden]{display:none}
+.lj-checkin__go[hidden]{display:none}
