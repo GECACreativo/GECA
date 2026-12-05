@@ -40,6 +40,9 @@
   };
   function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
   function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  function certOn() { return !!(NAR() && LJ.Cert && LJ.Cert.enabled(J)); }
+  function certOpts() { return { name: (session && session.name) || '' }; }
+  function certFor(key) { return certOn() ? LJ.Cert.list(J).filter(function (x) { return x.key === key; })[0] : null; }
   function firstName() { return (session && session.name || '').split(' ')[0] || 'viajero'; }
 
   /* ---------- sesión ----------
@@ -124,14 +127,21 @@
       /* 2. Barra del curso: identidad gráfica del cliente */
       '<section class="lj-coursebar" aria-label="Curso">' + (t.motif === 'line' ? lineBand() : '') + '<div class="lj-coursebar__in">' +
       (brand.logoOnDark ? '<img class="lj-coursebar__logo" src="' + esc(brand.logoOnDark) + '" alt="' + esc(brand.name || J.course.organization.name) + '">' : '<span class="lj-coursebar__orgname">' + esc(J.course.organization.name) + '</span>') +
-      '<div class="lj-coursebar__title"><small>' + esc(J.course.modality || 'Ruta de aprendizaje') + '</small><b>' + esc(J.course.shortTitle) + '</b></div>' +
+      '<div class="lj-coursebar__title"><small>' + esc(NAR() ? J.course.shortTitle : (J.course.modality || 'Ruta de aprendizaje')) + '</small><b>' + esc(NAR() ? NAR().title : J.course.shortTitle) + '</b></div>' +
       (PREVIEW ? '' : '<span class="lj-save is-saved" id="ljSave" role="status">' + I('check') + '<span>Avance guardado</span></span>') +
+      (NAR() && LJ.Sound && LJ.Sound.supported ? LJ.Sound.button() : '') +
       '<div class="lj-coursebar__progress" title="Avance real sobre las actividades publicadas"><div class="lj-minibar"><span style="width:' + p.pct + '%"></span></div><span>' + p.pct + '%</span></div>' +
       '</div></section>';
   }
   function lineBand() {
     return '<svg class="lj-coursebar__line" viewBox="0 0 1400 70" preserveAspectRatio="none" aria-hidden="true"><path class="lj-draw" style="--len:1500" d="M520 -10 L600 52 Q612 62 626 52 L760 -10 M1080 80 L1180 12 Q1192 4 1204 14 L1300 80"/><circle cx="520" cy="-2" r="5"/></svg>';
   }
+  /* ---------- capa narrativa (solo si el curso declara un personaje guía) ---------- */
+  function NAR() { return J && J.course.guide && J.course.narrative ? J.course.narrative : null; }
+  function stageNar(s) { var n = NAR(); return (n && n.stages && n.stages[s.id]) || {}; }
+  function modNick(m) { var n = NAR(); return (n && n.modules && n.modules[m.id] && n.modules[m.id].nick) || ('Módulo ' + m.number); }
+  function stageIdx(s) { var k = -1; J.idx.stages.forEach(function (x, i) { if (x.ref.id === s.id) k = i; }); return k; }
+  function rumboSay(pose, html, title, cls) { return LJ.Rumbo.bubble({ pose: pose, say: html, title: title, cls: cls }); }
   function goalName() {
     var last = J.idx.stages[J.idx.stages.length - 1], b = last && J.badge(last.ref.badge);
     return b ? b.name : 'Ruta completa';
@@ -140,6 +150,8 @@
     return '<footer class="lj-geca-foot">GECA Learning Journeys · una plataforma de <a href="../">GECA Creativo</a></footer>';
   }
   function bindShell() {
+    if (LJ.Sound) LJ.Sound.bind(document);
+    if (certOn()) LJ.Cert.bind(document, J, certOpts());
     var u = document.getElementById('ljUser');
     if (u) u.onclick = function () {
       if (!confirm('¿Cerrar sesión? Tu avance queda guardado.')) return;
@@ -318,6 +330,7 @@
 
   /* ---------- bienvenida ---------- */
   function viewWelcome() {
+    if (NAR()) return viewWelcomeTrip();
     var c = J.course, p = J.progress();
     app.innerHTML = header('inicio') +
       '<main class="lj-welcome lj-wrap">' +
@@ -333,6 +346,53 @@
     document.getElementById('ljStart').onclick = function () { J.touch(); go('#/leccion/' + J.nextLesson().ref.id); };
   }
 
+  /* Bienvenida narrativa: RUMBO presenta el viaje y los cuatro destinos */
+  function viewWelcomeTrip() {
+    var c = J.course, n = NAR(), p = J.progress();
+    app.innerHTML = header('inicio') +
+      '<main class="lj-trip lj-wrap">' +
+      '<section class="lj-trip__hero lj-rise"><div class="lj-trip__copy">' +
+        '<p class="lj-eyebrow">' + esc(c.organization.name) + ' · ' + esc(c.shortTitle) + '</p>' +
+        '<h1 class="lj-trip__title">' + esc(n.title) + '</h1>' +
+        '<p class="lj-lead">' + esc(n.subtitle) + '</p>' +
+        '<p class="lj-trip__concept">' + I('heart') + '<span>' + esc(n.concept) + '</span></p>' +
+        '<div class="lj-meta">' + (c.estimatedMinutes ? '<span>' + I('clock') + 'Aprox. ' + Math.round(c.estimatedMinutes / 6) / 10 + ' h</span>' : '') + '<span>' + I('map') + c.stages.length + ' destinos · ' + J.idx.modules.length + ' escalas</span><span>' + I('user') + esc(c.modality) + '</span></div>' +
+        '<button class="lj-btn lj-btn--primary lj-btn--lg" id="ljStart">' + I('play') + '<span>' + (p.done ? 'Continuar mi viaje' : '¡Despeguemos!') + '</span></button>' +
+      '</div><div class="lj-trip__pilot">' + rumboSay(n.welcome.pose || 'saluda', esc(n.welcome.say).replace(/^(¡Hola!)/, '¡Hola, ' + esc(firstName()) + '!'), J.course.guide.role, 'rb-say--hero') + '</div></section>' +
+      '<section class="lj-trip__plan lj-rise" style="--d:.1s"><div class="lj-row"><h2 class="lj-h2">Tu plan de vuelo</h2><span class="lj-muted">' + I('target') + esc(c.objective) + '</span></div>' +
+      destinationCards() + '</section></main>' + gecaFoot();
+    bindShell();
+    document.getElementById('ljStart').onclick = function () { J.touch(); go('#/leccion/' + J.nextLesson().ref.id); };
+  }
+  function destinationCards() {
+    var stages = J.idx.stages;
+    var code = function (i) { return i < 0 ? 'INI' : 'D0' + (i + 1); };
+    return '<ol class="lj-dests lj-passes">' + stages.map(function (s, i) {
+      var sn = stageNar(s.ref), sp = J.stageProgress(s), done = sp.total && sp.done === sp.total, b = J.badge(s.ref.badge), got = !!J.badgeAt(s.ref.badge);
+      var prevName = i ? (stageNar(stages[i - 1].ref).nick || 'Destino ' + i) : 'Inicio del viaje';
+      var nLessons = 0, mins = 0;
+      s.modules.forEach(function (m) { m.lessonIds.forEach(function (id) { nLessons++; mins += +(J.idx.byId[id].ref.minutes || 0); }); });
+      var state = done ? 'is-done' : (sp.done ? 'is-current' : 'is-todo');
+      var status = done ? I('check') + 'Aterrizado' : (sp.done ? 'En vuelo · ' + sp.pct + ' %' : 'Por despegar');
+      return '<li class="lj-pass ' + state + '" style="--c:' + s.ref.color + ';--i:' + i + '">' +
+        '<div class="lj-pass__top"><div class="lj-pass__row"><span class="lj-pass__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor" transform="rotate(45 12 12)"/></svg>Pase de abordar</span><span class="lj-pass__status">' + status + '</span></div>' +
+          '<div class="lj-pass__route"><span class="lj-pass__city"><b>' + code(i - 1) + '</b><small>' + esc(prevName) + '</small></span>' +
+          '<span class="lj-pass__flight" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor" transform="rotate(90 12 12)"/></svg></span>' +
+          '<span class="lj-pass__city lj-pass__city--to"><b>' + code(i) + '</b><small>' + esc(sn.nick || ('Destino ' + (i + 1))) + '</small></span></div></div>' +
+        '<div class="lj-pass__art">' + LJ.Journeyart.dest(i + 1) + '</div>' +
+        '<div class="lj-pass__body"><p class="lj-pass__nick">' + esc(sn.nick || ('Etapa ' + s.ref.number)) + '</p><p class="lj-pass__t">' + esc(s.ref.title) + '</p>' +
+          '<dl class="lj-pass__info"><div><dt>Escalas</dt><dd>' + s.modules.length + '</dd></div><div><dt>Paradas</dt><dd>' + nLessons + '</dd></div><div><dt>Vuelo</dt><dd>' + (mins ? '~' + mins + ' min' : '—') + '</dd></div></dl>' +
+          '<ul class="lj-pass__legs">' + s.modules.map(function (m) { var mp = J.moduleProgress(m), md = mp.total && mp.done === mp.total; return '<li class="' + (md ? 'is-done' : (mp.done ? 'is-going' : '')) + '"><span class="lj-pass__leg">' + (md ? I('check') : '') + '</span><span><b>' + esc(modNick(m.ref)) + '</b> · ' + esc(m.ref.experience) + '</span><i style="--w:' + mp.pct + '%"></i></li>'; }).join('') + '</ul></div>' +
+        '<div class="lj-pass__tear" aria-hidden="true"></div>' +
+        '<div class="lj-pass__stub">' + LJ.Journeyart.medal(b, s.ref.color, got, 'pass') +
+          '<div class="lj-pass__seal"><small>' + (got ? 'Sello obtenido' : 'Sello del destino') + '</small><strong>' + esc(b ? b.name : '') + '</strong>' +
+          (b && b.competence ? '<span>' + esc(b.competence) + '</span>' : '') +
+          '<em class="' + (got ? 'is-got' : '') + '">' + (got ? I('check') + '¡Sellado en tu pasaporte!' : I('lock') + 'Por sellar · ' + sp.pct + ' %') + '</em>' +
+          (function () { var ct = got && certFor(s.ref.id); return ct && ct.ready ? '<button type="button" class="lj-pass__cert" data-cert="' + s.ref.id + '">' + I('award') + '<span>Mi certificado</span></button>' : ''; })() +
+          '</div></div></li>';
+    }).join('') + '</ol>';
+  }
+
   /* ---------- mapa del viaje (dashboard) ---------- */
   function journeyMap() {
     var stages = J.idx.stages;
@@ -343,12 +403,91 @@
       var sp = J.stageProgress(s);
       var state = sp.comingSoon ? 'soon' : (sp.total && sp.done === sp.total ? 'done' : (sp.done ? 'current' : 'todo'));
       html += '<div class="lj-station is-' + state + '" data-t="' + (0.12 + i * 0.25) + '" style="--c:' + s.ref.color + ';--sink:' + s.ref.ink + '">' +
-        '<span class="lj-station__dot">' + I(state === 'done' ? 'check' : s.ref.icon) + '</span><span class="lj-station__label"><b>Etapa ' + s.ref.number + '</b>' + esc(s.ref.title) + '</span></div>';
+        '<span class="lj-station__dot">' + I(state === 'done' ? 'check' : s.ref.icon) + '</span><span class="lj-station__label"><b>' + (NAR() ? 'Destino ' + s.ref.number + ' · ' + esc(stageNar(s.ref).nick || '') : 'Etapa ' + s.ref.number) + '</b>' + esc(s.ref.title) + '</span></div>';
     });
-    html += '<div class="lj-station lj-station--goal' + (J.state.completedAt ? ' is-done' : '') + '" data-t="1"><span class="lj-station__dot">' + I('flag') + '</span><span class="lj-station__label"><b>Meta</b>Ruta completa</span></div></div>';
+    html += '<div class="lj-station lj-station--goal' + (J.state.completedAt ? ' is-done' : '') + '" data-t="1"><span class="lj-station__dot">' + I('flag') + '</span><span class="lj-station__label"><b>Meta</b>Ruta completa</span></div>' +
+      (NAR() ? '<div class="lj-jmap__plane" id="ljPlane" title="Aquí vas">' + LJ.Rumbo.svg(J.state.completedAt ? 'celebra' : 'vuela', { label: 'RUMBO: tu posición en el viaje' }) + '</div>' : '') + '</div>';
     return html;
   }
+  /* ---------- mapa de vuelo ilustrado (cursos con narrativa) ---------- */
+  // Puntos fijos en un lienzo de 1000 x 380: despegue, 4 destinos y meta. Cada tramo i lleva al destino i.
+  var FM = {
+    start: [70, 300], goal: [952, 128],
+    dest: [[250, 250], [455, 172], [665, 262], [865, 182]],
+    legs: ['M70 300 C 140 300, 170 258, 250 250', 'M250 250 C 340 240, 360 172, 455 172', 'M455 172 C 560 172, 570 262, 665 262', 'M665 262 C 770 262, 770 182, 865 182', 'M865 182 C 905 182, 930 156, 952 128'],
+    labelUp: [false, true, false, true]
+  };
+  function tripMap() {
+    var stages = J.idx.stages, cur = 0;
+    var legPct = stages.map(function (s) { var sp = J.stageProgress(s); return sp.total ? sp.pct : 0; });
+    legPct.push(J.state.completedAt ? 100 : 0);
+    var svg = '<svg class="lj-fmap__svg" viewBox="0 0 1000 380" aria-hidden="true"><defs>' +
+      '<linearGradient id="fmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF2FC"/><stop offset="1" stop-color="#F7FCFF"/></linearGradient>' +
+      '<pattern id="fmGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#5BC2E7" stroke-width=".8" opacity=".22"/></pattern>' +
+      '<linearGradient id="fmTrail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BC2E7"/><stop offset="1" stop-color="#1F5FA8"/></linearGradient></defs>' +
+      '<rect width="1000" height="380" rx="22" fill="url(#fmSky)"/><rect width="1000" height="380" rx="22" fill="url(#fmGrid)"/>' +
+      // tierra lejana y mar
+      '<path d="M0 330 C 120 310, 220 340, 340 322 S 560 300, 700 326 S 900 312, 1000 330 V380 H0Z" fill="#CFEFE6" opacity=".7"/>' +
+      '<path d="M0 352 C 160 340, 300 364, 480 350 S 820 340, 1000 356 V380 H0Z" fill="#B7E3F3" opacity=".7"/>' +
+      // rosa de los vientos
+      '<g transform="translate(64 64)" opacity=".85"><circle r="30" fill="#fff" stroke="#BFE3F3" stroke-width="2"/><path d="M0 -24 L5 -5 L24 0 L5 5 L0 24 L-5 5 L-24 0 L-5 -5Z" fill="#001E62" opacity=".85"/><path d="M0 -24 L5 -5 L0 0 L-5 -5Z" fill="#FF6F73"/><text y="-34" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="11" fill="#001E62">N</text></g>' +
+      // nubes
+      '<g class="lj-fmap__clouds" fill="#fff"><g class="lj-fmap__cloud" style="--d:0s"><ellipse cx="330" cy="58" rx="46" ry="15"/><ellipse cx="352" cy="46" rx="24" ry="17"/><ellipse cx="312" cy="50" rx="18" ry="12"/></g>' +
+      '<g class="lj-fmap__cloud" style="--d:-9s"><ellipse cx="740" cy="70" rx="40" ry="13"/><ellipse cx="760" cy="60" rx="20" ry="14"/></g>' +
+      '<g class="lj-fmap__cloud" style="--d:-4s"><ellipse cx="560" cy="300" rx="34" ry="11"/><ellipse cx="576" cy="292" rx="17" ry="11"/></g></g>' +
+      // pista de despegue
+      '<g transform="translate(' + FM.start[0] + ' ' + FM.start[1] + ')"><path d="M-46 14 L30 14 L44 -2 L-32 -2Z" fill="#4A5A75"/><path d="M-30 6 h10 M-10 6 h10 M10 6 h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<rect x="-46" y="-30" width="10" height="28" rx="2" fill="#E3EDF5" stroke="#001E62" stroke-width="2"/><rect x="-50" y="-38" width="18" height="10" rx="3" fill="#5BC2E7" stroke="#001E62" stroke-width="2"/></g>';
+    // tramos: recorrido (sólido) y por recorrer (punteado)
+    FM.legs.forEach(function (d, i) {
+      svg += '<path d="' + d + '" class="lj-fmap__ahead"/><path d="' + d + '" pathLength="100" class="lj-fmap__done" data-leg="' + i + '" data-pct="' + legPct[i] + '" style="stroke-dasharray:100;stroke-dashoffset:100"/>';
+    });
+    // islas de cada destino con su ilustración
+    stages.forEach(function (s, i) {
+      var pt = FM.dest[i];
+      svg += '<g class="lj-fmap__isle" transform="translate(' + (pt[0] - 66) + ' ' + (pt[1] - 74) + ') scale(.55)">' + LJ.Journeyart.dest(i + 1).replace('<svg class="lj-dest" viewBox="0 0 240 196" aria-hidden="true">', '<svg width="240" height="196" viewBox="0 0 240 196">') + '</g>';
+    });
+    // meta: cumbre con bandera
+    svg += '<g transform="translate(' + FM.goal[0] + ' ' + FM.goal[1] + ')"><path d="M-30 22 L0 -6 L30 22Z" fill="#9EB5E2"/><path d="M-12 22 L0 -6 L12 22Z" fill="#C9D7F2"/><path d="M0 -6 V-44" stroke="#001E62" stroke-width="3" stroke-linecap="round"/><path class="lj-fmap__flag" d="M0 -44 L24 -36 L0 -28Z" fill="' + (J.state.completedAt ? '#FFD23F' : '#FF6F73') + '"/></g></svg>';
+
+    var html = '<div class="lj-fmap__scroll"><div class="lj-fmap" id="ljMap">' + svg;
+    // pines y tarjetas de cada destino (HTML encima del lienzo)
+    stages.forEach(function (s, i) {
+      var sp = J.stageProgress(s), sn = stageNar(s.ref), pt = FM.dest[i];
+      var st = sp.total && sp.done === sp.total ? 'done' : (sp.done ? 'current' : 'todo');
+      if (st === 'current' || (st === 'todo' && !cur)) cur = cur || i + 1;
+      var status = st === 'done' ? I('check') + 'Aterrizado' : (st === 'current' ? 'En vuelo · ' + sp.pct + ' %' : 'Por despegar');
+      var inStage = J.idx.lessons.filter(function (l) { return l.stage === s; });
+      var target = inStage.filter(function (l) { return J.isLessonUnlocked(l.ref.id) && !J.isLessonDone(l.ref.id); })[0] || (st === 'done' ? inStage[0] : null);
+      var tagOpen = target ? '<a class="lj-fmap__pin is-' + st + (FM.labelUp[i] ? ' is-up' : '') + '" href="#/leccion/' + esc(target.ref.id) + '"' : '<span class="lj-fmap__pin is-' + st + (FM.labelUp[i] ? ' is-up' : '') + '"';
+      html += tagOpen + ' style="left:' + (pt[0] / 10) + '%;top:' + (pt[1] / 3.8) + '%;--c:' + s.ref.color + '" aria-label="Destino ' + s.ref.number + ': ' + esc(sn.nick || s.ref.title) + ' (' + (st === 'done' ? 'aterrizado' : st === 'current' ? 'en vuelo' : 'por despegar') + ')">' +
+        '<span class="lj-fmap__marker"><span>' + (st === 'done' ? I('check') : s.ref.number) + '</span></span>' +
+        '<span class="lj-fmap__tag"><b>Destino ' + s.ref.number + '</b><strong>' + esc(sn.nick || s.ref.title) + '</strong><em>' + status + '</em></span>' + (target ? '</a>' : '</span>');
+    });
+    html += '<span class="lj-fmap__lbl lj-fmap__lbl--start" style="left:' + (FM.start[0] / 10) + '%;top:' + (FM.start[1] / 3.8) + '%">Despegue</span>' +
+      '<span class="lj-fmap__lbl lj-fmap__lbl--goal' + (J.state.completedAt ? ' is-done' : '') + '" style="left:' + (FM.goal[0] / 10) + '%;top:' + (FM.goal[1] / 3.8) + '%">Meta</span>' +
+      '<div class="lj-fmap__plane" id="ljPlane">' + LJ.Rumbo.svg(J.state.completedAt ? 'celebra' : 'vuela', { label: 'RUMBO: tu posición en el viaje' }) + '</div>';
+    return html + '</div></div><ul class="lj-fmap__legend"><li class="is-done"><i></i>Tramo recorrido</li><li><i></i>Por recorrer</li><li class="is-plane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor" transform="rotate(90 12 12)"/></svg>RUMBO marca dónde vas</li><li class="lj-fmap__swipe">Desliza para ver todo el mapa →</li></ul>';
+  }
+  function layoutTripMap() {
+    var map = document.getElementById('ljMap'); if (!map) return;
+    var legs = map.querySelectorAll('.lj-fmap__done'), plane = document.getElementById('ljPlane');
+    var at = null;
+    legs.forEach(function (leg) {
+      var pct = +leg.getAttribute('data-pct');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { leg.style.strokeDashoffset = String(100 - pct); }); });
+      if (at === null && pct < 100) at = { leg: leg, pct: pct };
+    });
+    if (!plane) return;
+    var pt;
+    if (at === null) pt = { x: 940, y: 262 };
+    else { var L = at.leg.getTotalLength(); pt = at.leg.getPointAtLength(L * Math.max(0.04, at.pct / 100)); }
+    plane.style.left = (pt.x / 10) + '%'; plane.style.top = (pt.y / 3.8) + '%';
+    // en móvil, desplaza el mapa para que RUMBO quede a la vista
+    var sc = map.parentNode; if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = Math.max(0, pt.x / 1000 * sc.scrollWidth - sc.clientWidth / 2);
+  }
   function layoutMap() {
+    if (NAR()) return layoutTripMap();
     var map = document.getElementById('ljMap'), road = document.getElementById('ljRoad');
     if (!map || !road) return;
     var L = road.getTotalLength(), box = map.getBoundingClientRect();
@@ -360,8 +499,11 @@
     var frac = 0;
     J.idx.stages.forEach(function (s, i) { var sp = J.stageProgress(s); frac += (sp.comingSoon && !sp.total ? 0 : sp.pct / 100) * (i === 0 ? 12 : 25); });
     var fill = document.getElementById('ljRoadFill');
-    var target = Math.min(100, frac);
+    var target = J.state.completedAt ? 100 : Math.min(100, frac);
+    var planeAt = J.state.completedAt ? 96 : target;
     fill.style.strokeDasharray = '100'; fill.style.strokeDashoffset = '100';
+    var plane = document.getElementById('ljPlane');
+    if (plane) { var pp = road.getPointAtLength(L * Math.max(0.02, Math.min(1, planeAt / 100))); plane.style.left = (pp.x / 1000 * 100) + '%'; plane.style.top = (pp.y / 220 * box.height) + 'px'; }
     requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.strokeDashoffset = String(100 - target); }); });
   }
 
@@ -369,37 +511,50 @@
     var p = J.progress(), next = J.nextLesson(), c = J.course;
     var allDone = p.total > 0 && p.done === p.total;
     var stagesDone = J.idx.stages.filter(function (s) { var sp = J.stageProgress(s); return !sp.comingSoon && sp.total && sp.done === sp.total; }).length;
-    var badges = (c.badges || []).map(function (b) { var got = J.badgeAt(b.id); return '<li class="lj-badge' + (got ? ' is-got' : '') + '" title="' + esc(b.description) + '"><span>' + I(got ? b.icon : 'lock') + '</span><p>' + esc(b.name) + '</p></li>'; }).join('');
+    var badges = (c.badges || []).map(function (b) { var got = J.badgeAt(b.id);
+      if (NAR()) { var st = J.idx.stages.filter(function (s) { return s.ref.badge === b.id; })[0]; return '<li class="lj-badge lj-badge--medal' + (got ? ' is-got' : '') + '" title="' + esc(b.description) + '">' + LJ.Journeyart.medal(b, st ? st.ref.color : null, !!got) + '<p>' + esc(b.name) + '</p>' + (b.competence ? '<small>' + esc(b.competence) + '</small>' : '') + '</li>'; }
+      return '<li class="lj-badge' + (got ? ' is-got' : '') + '" title="' + esc(b.description) + '"><span>' + I(got ? b.icon : 'lock') + '</span><p>' + esc(b.name) + '</p></li>'; }).join('');
     var quizzes = [];
     J.idx.lessons.forEach(function (l) { l.ref.blocks.forEach(function (b) { if (b.type === 'quiz') quizzes.push({ b: b, l: l }); }); });
     var qhtml = quizzes.map(function (q) {
       var r = J.quizRecord(q.b.id) || {}, tries = (r.attempts || []).length, st = quizStatus(q.b, r);
-      return '<li class="is-' + st.cls + '"><span class="lj-qdot">' + I(st.icon) + '</span><span>Módulo ' + q.l.module.ref.number +
+      return '<li class="is-' + st.cls + '"><span class="lj-qdot">' + I(st.icon) + '</span><span>' + (NAR() ? 'Desafío · ' + esc(modNick(q.l.module.ref)) : 'Módulo ' + q.l.module.ref.number) +
         (tries ? '<small>' + tries + ' intento' + (tries > 1 ? 's' : '') + ' · mejor ' + (r.best || 0) + ' %</small>' : '') + '</span><b>' + st.label + '</b></li>';
     }).join('');
     J.idx.modules.forEach(function (m) { if (m.ref.comingSoon) qhtml += '<li class="is-soon"><span class="lj-qdot">' + I('construction') + '</span><span>Módulo ' + m.ref.number + '</span><b>Próximamente</b></li>'; });
 
     app.innerHTML = header('inicio') +
       '<main class="lj-dash lj-wrap">' +
-      '<section class="lj-dash__hello lj-rise"><div><p class="lj-eyebrow">' + esc(c.organization.name) + ' · ' + esc(c.shortTitle) + '</p><h1 class="lj-h1">Hola, ' + esc(firstName()) + '.</h1><p class="lj-lead">' + (p.done ? (p.pct === 100 ? '¡Completaste todo el contenido publicado!' : 'Vas muy bien. Tu próxima estación te espera.') : 'Tu viaje está a punto de comenzar.') + '</p>' + complianceChip() + '</div>' +
-      '<button class="lj-btn lj-btn--primary lj-btn--lg" id="ljContinue">' + I(allDone ? 'refresh' : 'play') + '<span>' + (allDone ? 'Repasar mi recorrido' : 'Continuar mi recorrido') + '</span></button></section>' +
+      (NAR() ? dashHello(p, next, allDone) :
+      '<section class="lj-dash__hello lj-rise"><div><p class="lj-eyebrow">' + esc(c.organization.name) + ' · ' + esc(c.shortTitle) + '</p><h1 class="lj-h1">Hola, ' + esc(firstName()) + '.</h1><p class="lj-lead">' + (p.done ? (p.pct === 100 ? '¡Completaste todo el contenido publicado!' : 'Vas muy bien. Tu próxima estación te espera.') : 'Tu viaje está a punto de comenzar.') + '</p>' + complianceChip() + '</div>') +
+      '<button class="lj-btn lj-btn--primary lj-btn--lg" id="ljContinue">' + I(allDone ? 'refresh' : 'play') + '<span>' + (allDone ? (NAR() ? 'Repasar mi viaje' : 'Repasar mi recorrido') : (NAR() ? (p.done ? 'Continuar mi viaje' : '¡Despeguemos!') : 'Continuar mi recorrido')) + '</span></button></section>' +
       reinforcementCard() +
-      '<section class="lj-card-s lj-rise" style="--d:.05s"><div class="lj-row"><h2 class="lj-h3">Tu mapa de viaje</h2><span class="lj-muted">' + p.done + ' de ' + p.total + ' actividades publicadas completadas</span></div>' + journeyMap() + '</section>' +
+      (NAR() ? '<section class="lj-card-s lj-rise lj-fmapcard" style="--d:.05s"><div class="lj-row"><div><p class="lj-eyebrow">Carta de navegación</p><h2 class="lj-h3">Tu mapa de viaje</h2></div><div class="lj-fmap__tools">' + (LJ.Sound && LJ.Sound.supported ? LJ.Sound.musicButton() : '') + '<span class="lj-fmap__count"><b>' + p.done + '</b> de ' + p.total + ' paradas completadas</span></div></div>' + tripMap() + '</section>' : '<section class="lj-card-s lj-rise" style="--d:.05s"><div class="lj-row"><h2 class="lj-h3">Tu mapa de viaje</h2><span class="lj-muted">' + p.done + ' de ' + p.total + ' actividades completadas</span></div>' + journeyMap() + '</section>') +
+      (NAR() ? '<section class="lj-rise" style="--d:.08s"><h2 class="lj-h3 lj-dests__h">Tu plan de vuelo</h2>' + destinationCards() + '</section>' : '') +
       '<section class="lj-stats">' +
       stat('lj-stat--accent', '<div class="lj-ring lj-ring--sm" style="--p:' + p.pct + '"><span>' + p.pct + '%</span></div>', 'Avance de la ruta', p.done + ' / ' + p.total + ' actividades', 0) +
-      stat('', '<span class="lj-stat__big">' + stagesDone + '<small>/' + c.stages.length + '</small></span>', 'Etapas completadas', 'Cada etapa otorga una insignia', 1) +
-      stat('', '<span class="lj-stat__icon">' + I('book') + '</span>', 'Módulo actual', allDone ? 'Contenido publicado completado' : 'Módulo ' + next.module.ref.number + ' · ' + esc(next.module.ref.experience), 2) +
+      stat('', '<span class="lj-stat__big">' + stagesDone + '<small>/' + c.stages.length + '</small></span>', NAR() ? 'Destinos alcanzados' : 'Etapas completadas', NAR() ? 'Cada destino otorga una insignia' : 'Cada etapa otorga una insignia', 1) +
+      stat('', '<span class="lj-stat__icon">' + I('book') + '</span>', NAR() ? 'Escala actual' : 'Módulo actual', allDone ? (NAR() ? 'Todas las escalas completadas' : 'Contenido publicado completado') : (NAR() ? esc(modNick(next.module.ref)) : 'Módulo ' + next.module.ref.number) + ' · ' + esc(next.module.ref.experience), 2) +
       stat('', '<span class="lj-stat__icon">' + I(allDone ? 'construction' : 'arrowRight') + '</span>', 'Próxima actividad', allDone ? (J.hasComingSoon() ? 'Nuevos módulos en preparación' : 'Recorrido finalizado') : esc(next.ref.title), 3) +
       '</section>' +
       '<section class="lj-two">' +
       '<div class="lj-card-s lj-rise" style="--d:.15s"><h2 class="lj-h3">Insignias</h2><ul class="lj-badges">' + badges + '</ul></div>' +
-      '<div class="lj-card-s lj-rise" style="--d:.2s"><h2 class="lj-h3">Evaluaciones</h2><ul class="lj-qlist">' + qhtml + '</ul></div>' +
+      (NAR() ? challengeLog(quizzes) : '<div class="lj-card-s lj-rise" style="--d:.2s"><h2 class="lj-h3">Evaluaciones</h2><ul class="lj-qlist">' + qhtml + '</ul></div>') +
       '</section></main>' + gecaFoot();
     bindShell();
     document.getElementById('ljContinue').onclick = function () { go('#/leccion/' + (allDone ? J.idx.lessons[0].ref.id : next.ref.id)); };
     layoutMap();
     window.onresize = layoutMap;
     function stat(cls, visual, label, value, i) { return '<div class="lj-stat ' + cls + ' lj-rise" style="--d:' + (0.08 + i * 0.04) + 's">' + visual + '<div><p class="lj-stat__label">' + label + '</p><p class="lj-stat__value">' + value + '</p></div></div>'; }
+  }
+
+  function dashHello(p, next, allDone) {
+    var n = NAR(), d = n.dashboard || {}, say, pose;
+    if (allDone) { say = esc(d.done); pose = 'felicita'; }
+    else if (!p.done) { say = esc(d.start); pose = 'saluda'; }
+    else { var sn = stageNar(next.stage.ref); say = esc(d.going).replace('{destino}', '<b>' + esc((sn.nick || 'Etapa ' + next.stage.ref.number)) + '</b> (' + esc(modNick(next.module.ref)) + ')').replace('{actividad}', '<b>' + esc(next.ref.title) + '</b>'); pose = 'explora'; }
+    return '<section class="lj-dash__hello lj-dash__hello--trip lj-rise"><div class="lj-dash__hellocopy"><p class="lj-eyebrow">' + esc(n.title) + ' · ' + esc(J.course.organization.name) + '</p>' +
+      '<h1 class="lj-h1">Hola, ' + esc(firstName()) + '.</h1>' + complianceChip() + '</div>' + rumboSay(pose, say, J.course.guide.role, 'rb-say--dash');
   }
 
   var COMPLIANCE = {
@@ -434,6 +589,40 @@
     return { cls: 'ko', icon: 'info', label: 'No aprobada · refuerzo' };
   }
 
+  /* ---------- bitácora de desafíos (cursos con narrativa) ---------- */
+  function challengeLog(quizzes) {
+    var ok = 0;
+    var items = quizzes.map(function (q, k) {
+      var b = q.b, r = J.quizRecord(b.id) || {}, att = r.attempts || [], st = quizStatus(b, r);
+      var set = b.settings || {}, max = set.maxAttempts || 0, pass = set.passingScore;
+      var open = J.isLessonUnlocked(q.l.ref.id), last = k === quizzes.length - 1;
+      var state = st.cls === 'todo' && !open ? 'locked' : st.cls;
+      if (state === 'ok') ok++;
+      var rf = J.state.reinforcement, rfs = state === 'ko' && rf ? rf.status : null;
+      var label = { locked: 'Aún no llegas', todo: 'Listo para despegar', open: 'En curso', ok: 'Superado', warn: 'Un intento más', ko: rfs === 'aprobado' ? 'Superado por refuerzo' : (rfs === 'no_aprobado' ? 'No aprobado' : 'Refuerzo activo') }[state];
+      var icon = { locked: 'lock', todo: 'play', open: 'refresh', ok: 'check', warn: 'refresh', ko: 'book' }[state];
+      var href = '#/leccion/' + esc(q.l.ref.id), act = '';
+      if (state === 'todo') act = '<a class="lj-chk__go" href="' + href + '">Presentar ' + I('arrowRight') + '</a>';
+      else if (state === 'open') act = '<a class="lj-chk__go" href="' + href + '">Continuar ' + I('arrowRight') + '</a>';
+      else if (state === 'warn') act = '<a class="lj-chk__go" href="' + href + '">Reintentar ' + I('arrowRight') + '</a>';
+      else if (state === 'ko') act = '<a class="lj-chk__go lj-chk__go--soft" href="#/refuerzo">' + (rfs === 'aprobado' || rfs === 'no_aprobado' ? 'Ver mi refuerzo' : 'Ir a mi refuerzo') + ' ' + I('arrowRight') + '</a>';
+      else if (state === 'ok') act = '<a class="lj-chk__go lj-chk__go--soft" href="' + href + '">Repasar</a>';
+      var dots = ''; for (var d = 0; d < max; d++) { var a = att[d]; dots += '<i class="' + (a ? (a.passed ? 'is-ok' : 'is-ko') : (r.open && d === att.length ? 'is-open' : '')) + '" title="Intento ' + (d + 1) + (a ? ': ' + a.score + ' %' : '') + '"></i>'; }
+      var bar = att.length ? '<div class="lj-chk__score" title="Mejor resultado ' + (r.best || 0) + ' %"><span style="--w:' + (r.best || 0) + '%"></span>' + (pass != null ? '<em style="--p:' + pass + '%"></em>' : '') + '</div><b class="lj-chk__best">' + (r.best || 0) + ' %</b>' : '';
+      return '<li class="lj-chk__item is-' + state + (rfs === 'aprobado' ? ' is-rfok' : '') + '" style="--c:' + q.l.stage.ref.color + '">' +
+        '<span class="lj-chk__gate"><small>' + (last ? 'Final' : 'Escala') + '</small><b>' + (last ? I('flag') : q.l.module.ref.number) + '</b></span>' +
+        '<div class="lj-chk__main"><p class="lj-chk__t">' + esc(q.l.module.ref.experience) + '</p>' +
+          '<p class="lj-chk__meta"><span>' + b.questions.length + ' preguntas</span>' + (pass != null ? '<span>Meta ' + pass + ' %</span>' : '') + (max ? '<span class="lj-chk__dots" aria-label="' + att.length + ' de ' + max + ' intentos usados">' + dots + '</span>' : '') + '</p>' +
+          (bar ? '<div class="lj-chk__res">' + bar + '</div>' : '') + '</div>' +
+        '<div class="lj-chk__side"><span class="lj-chk__pill">' + I(icon) + label + '</span>' + act + '</div></li>';
+    }).join('');
+    var seg = quizzes.map(function (q) { var r = J.quizRecord(q.b.id) || {}; var c = quizStatus(q.b, r).cls; return '<i class="is-' + c + '"></i>'; }).join('');
+    return '<div class="lj-card-s lj-rise lj-chkcard" style="--d:.2s"><div class="lj-chk__head"><div><p class="lj-eyebrow">Bitácora de vuelo</p><h2 class="lj-h3">Desafíos</h2></div>' +
+      '<div class="lj-chk__sum"><span><b>' + ok + '</b> de ' + quizzes.length + ' superados</span><span class="lj-chk__segs" aria-hidden="true">' + seg + '</span></div></div>' +
+      (function () { var st0 = (quizzes[0] && quizzes[0].b.settings) || {}; return st0.passingScore != null ? '<p class="lj-chk__intro">' + I('award') + 'Cada escala cierra con un desafío. La meta es ' + st0.passingScore + ' %' + (st0.maxAttempts ? ' y tienes ' + st0.maxAttempts + ' intento' + (st0.maxAttempts > 1 ? 's' : '') : '') + (J.course.reinforcement ? '; si no lo logras, se activa tu ruta de refuerzo.' : '.') + '</p>' : ''; })() +
+      '<ol class="lj-chk">' + items + '</ol></div>';
+  }
+
   /* ---------- línea de tiempo (mapa del recorrido) ---------- */
   function timeline(currentId) {
     var html = '<nav class="lj-tl" aria-label="Mapa del recorrido">';
@@ -441,9 +630,9 @@
       var sp = J.stageProgress(s);
       var sDone = !sp.comingSoon && sp.total && sp.done === sp.total;
       html += '<section class="lj-tl__stage' + (sDone ? ' is-done' : '') + '" style="--c:' + s.ref.color + ';--sink:' + s.ref.ink + ';--fill:' + sp.pct + '%">' +
-        '<header class="lj-tl__head"><span class="lj-tl__badge">' + I(sDone ? 'check' : s.ref.icon) + '</span><div><p class="lj-tl__n">Etapa ' + s.ref.number + (sp.total ? ' · ' + sp.pct + '%' : '') + '</p><p class="lj-tl__t">' + esc(s.ref.title) + '</p></div></header>';
+        '<header class="lj-tl__head"><span class="lj-tl__badge">' + I(sDone ? 'check' : s.ref.icon) + '</span><div><p class="lj-tl__n">' + (NAR() ? 'Destino ' + s.ref.number : 'Etapa ' + s.ref.number) + (sp.total ? ' · ' + sp.pct + '%' : '') + '</p><p class="lj-tl__t">' + esc(NAR() ? (stageNar(s.ref).nick || s.ref.title) : s.ref.title) + '</p></div></header>';
       s.modules.forEach(function (m) {
-        html += '<div class="lj-tl__mod"><p class="lj-tl__mt">Módulo ' + m.ref.number + ' · ' + esc(m.ref.experience) + '</p>';
+        html += '<div class="lj-tl__mod"><p class="lj-tl__mt">' + (NAR() ? esc(modNick(m.ref)) : 'Módulo ' + m.ref.number) + ' · ' + esc(m.ref.experience) + '</p>';
         if (m.ref.comingSoon) { html += '<p class="lj-tl__soon">' + I('construction') + 'Próximamente</p></div>'; return; }
         html += '<ol class="lj-tl__list"><span class="lj-tl__rail"><span style="height:' + J.moduleProgress(m).pct + '%"></span></span>';
         m.lessonIds.forEach(function (id) {
@@ -461,6 +650,40 @@
     return html + '<div class="lj-tl__goal' + (J.state.completedAt ? ' is-done' : '') + '">' + I('flag') + '<span>Meta · ' + esc(goalName()) + '</span></div></nav>';
   }
 
+  /* ---------- "Mi ruta" del viaje: línea de tiempo vertical (cursos con narrativa) ---------- */
+  var CHEV = '<svg class="lj-ts__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function tripTimeline(currentId) {
+    var cur = J.idx.byId[currentId], p = J.progress();
+    var html = '<nav class="lj-ts" aria-label="Mapa del recorrido"><div class="lj-ts__sum"><span>' + p.done + ' de ' + p.total + ' actividades</span><i style="--w:' + (p.total ? Math.round(p.done * 100 / p.total) : 0) + '%"></i></div><ol class="lj-ts__stages">';
+    J.idx.stages.forEach(function (s) {
+      var sp = J.stageProgress(s), sn = stageNar(s.ref);
+      var sDone = !sp.comingSoon && sp.total && sp.done === sp.total;
+      var here = cur && cur.stage && cur.stage.ref === s.ref;
+      var st = sDone ? 'is-done' : (here ? 'is-current' : (sp.done ? 'is-going' : 'is-todo'));
+      html += '<li class="lj-ts__stage ' + st + '" style="--c:' + s.ref.color + '"><details' + (here ? ' open' : '') + '>' +
+        '<summary class="lj-ts__head"><span class="lj-ts__dot">' + (sDone ? I('check') : '') + '</span>' +
+        '<span class="lj-ts__txt"><b>Destino ' + s.ref.number + (sp.total ? ' · ' + sp.pct + ' %' : '') + '</b><strong>' + esc(sn.nick || s.ref.title) + '</strong><small>' + esc(s.ref.title) + '</small></span>' + CHEV + '</summary><ul class="lj-ts__mods">';
+      s.modules.forEach(function (m) {
+        var mp = J.moduleProgress(m), mDone = mp.total && mp.done === mp.total, mHere = cur && cur.module && cur.module.ref === m.ref;
+        html += '<li class="lj-ts__mod' + (mHere ? ' is-current' : '') + (mDone ? ' is-done' : '') + '"><details' + (mHere ? ' open' : '') + '>' +
+          '<summary><span class="lj-ts__mdot">' + I(mDone ? 'check' : (mHere ? 'play' : (mp.done ? 'play' : 'map'))) + '</span><span class="lj-ts__mtxt"><b>' + esc(modNick(m.ref)) + '</b><span>' + esc(m.ref.experience) + '</span></span>' + CHEV + '</summary>';
+        if (m.ref.comingSoon) { html += '<p class="lj-ts__soon">Próximamente</p></details></li>'; return; }
+        html += '<ol class="lj-ts__lessons">';
+        m.lessonIds.forEach(function (id) {
+          var l = J.idx.byId[id], done = J.isLessonDone(id), open = J.isLessonUnlocked(id), isCur = id === currentId;
+          var cls = done ? 'is-done' : (open ? 'is-open' : 'is-locked');
+          var icon = done ? 'check' : (open ? (l.ref.kind === 'quiz' ? 'award' : (l.ref.kind === 'resource' ? 'download' : 'play')) : 'lock');
+          html += '<li class="lj-ts__l ' + cls + (isCur ? ' is-current' : '') + '">' + (open ? '<a href="#/leccion/' + id + '"' + (isCur ? ' aria-current="step"' : '') + '>' : '<span aria-disabled="true">') +
+            '<span class="lj-ts__ln">' + I(icon) + '</span><span class="lj-ts__lt">' + esc(l.ref.title) + '</span>' + (open ? '</a>' : '</span>') + '</li>';
+        });
+        html += '</ol></details></li>';
+      });
+      html += '</ul></details></li>';
+    });
+    html += '<li class="lj-ts__stage lj-ts__goal' + (J.state.completedAt ? ' is-done' : '') + '"><div class="lj-ts__head"><span class="lj-ts__dot">' + I('flag') + '</span><span class="lj-ts__txt"><b>Meta</b><strong>' + esc(goalName()) + '</strong></span></div></li>';
+    return html + '</ol><div class="lj-ts__deco" aria-hidden="true"></div></nav>';
+  }
+
   /* ---------- vista de aprendizaje ---------- */
   function viewLesson(id) {
     var l = J.idx.byId[id];
@@ -470,16 +693,18 @@
     var m = l.module, s = l.stage, pos = m.lessonIds.indexOf(id);
     var prev = J.idx.lessons[l.index - 1], next = J.idx.lessons[l.index + 1];
     document.title = l.ref.title + ' · ' + J.course.shortTitle;
+    var boarding = !!(NAR() && LJ.Boarding && l.index === 0 && l.ref.kind === 'intro');
 
     app.innerHTML = header() +
       '<div class="lj-learn" style="--c:' + s.ref.color + ';--sink:' + s.ref.ink + '">' +
-      '<aside class="lj-learn__side" id="ljSide"><div class="lj-learn__sidehead"><p class="lj-h3">Mi ruta</p><button class="lj-icon-btn" id="ljCloseSide" aria-label="Cerrar mapa">' + I('x') + '</button></div>' + timeline(id) + '</aside>' +
+      '<aside class="lj-learn__side' + (NAR() ? ' lj-learn__side--trip' : '') + '" id="ljSide"><div class="lj-learn__sidehead"><p class="lj-h3">Mi ruta</p><button class="lj-icon-btn" id="ljCloseSide" aria-label="Cerrar mapa">' + I('x') + '</button></div>' + (NAR() ? tripTimeline(id) : timeline(id)) + '</aside>' +
       '<main class="lj-learn__main" id="ljMain" tabindex="-1">' +
-      '<div class="lj-crumbs"><button class="lj-chipbtn" id="ljOpenSide">' + I('map') + '<span>Mi ruta</span></button><span class="lj-crumbs__stage">Etapa ' + s.ref.number + '</span><span>' + I('arrowRight') + '</span><span>Módulo ' + m.ref.number + ' · ' + esc(m.ref.title) + '</span></div>' +
+      '<div class="lj-crumbs"><button class="lj-chipbtn" id="ljOpenSide">' + I('map') + '<span>Mi ruta</span></button><span class="lj-crumbs__stage">' + (NAR() ? 'Destino ' + s.ref.number + ' · ' + esc(stageNar(s.ref).nick || '') : 'Etapa ' + s.ref.number) + '</span><span>' + I('arrowRight') + '</span><span>' + (NAR() ? esc(modNick(m.ref)) + ' · ' + esc(m.ref.experience) : 'Módulo ' + m.ref.number + ' · ' + esc(m.ref.title)) + '</span></div>' +
       '<div class="lj-lessonbar"><div class="lj-lessonbar__dots" aria-label="Actividad ' + (pos + 1) + ' de ' + m.lessonIds.length + ' del módulo">' +
       m.lessonIds.map(function (x, k) { return '<span class="' + (J.isLessonDone(x) ? 'is-done' : '') + (x === id ? ' is-current' : '') + '"></span>'; }).join('') +
       '</div><span class="lj-muted">Actividad ' + (pos + 1) + ' de ' + m.lessonIds.length + (l.ref.minutes ? ' · ' + I('clock') + l.ref.minutes + ' min' : '') + '</span></div>' +
       (pos === 0 ? '<p class="lj-modobj">' + I('target') + '<span><b>Objetivo del módulo:</b> ' + esc(m.ref.objective) + '</span></p>' : '') +
+      (boarding || (NAR() && LJ.Scene && l.ref.kind === 'intro' && (l.ref.blocks || []).some(function (b) { return b.type === 'intro'; })) ? '' : lessonGuide(l, s, m, pos)) +
       '<h1 class="lj-h1 lj-lesson-title">' + esc(l.ref.title) + '</h1>' +
       '<div class="lj-blocks" id="ljBlocks"></div>' +
       '<footer class="lj-learn__foot"><div>' + (prev ? '<a class="lj-btn lj-btn--ghost" href="#/leccion/' + prev.ref.id + '">' + I('arrowLeft') + '<span>Anterior</span></a>' : '') + '</div>' +
@@ -491,10 +716,18 @@
     var wrap = document.getElementById('ljBlocks');
     var btn = document.getElementById('ljNext');
     var ready = false;   // los bloques pueden guardar estado mientras se construyen; la UI se refresca al final
-    l.ref.blocks.forEach(function (b, i) {
+    var sceneSpec = (!boarding && NAR() && LJ.Scene && l.ref.kind === 'intro') ? LJ.Scene.fromLesson(l.ref, m.ref, { calm: l.ref.tone === 'sensible', closing: l.ref.rumbo && l.ref.rumbo.say, dests: m === J.idx.modules[J.idx.modules.length - 1] ? J.idx.stages.map(function (st) { return { nick: stageNar(st.ref).nick || st.ref.title, color: st.ref.color }; }) : null }) : null;
+    if (sceneSpec) { var snode = LJ.Scene.render(sceneSpec); snode.classList.add('lj-rise', 'lj-block'); wrap.appendChild(snode); }
+    if (boarding) {
+      var nStages = J.idx.stages.map(function (st, k) { var sp = J.stageProgress(st); return { code: 'D0' + (k + 1), nick: stageNar(st.ref).nick || st.ref.title, color: st.ref.color, state: sp.total && sp.done === sp.total ? 'done' : (sp.done || k === 0 ? 'current' : 'todo') }; });
+      var bnode = LJ.Boarding.render(l.ref, { name: (session && session.name) || firstName(), flight: J.course.shortTitle, stages: nStages, escalas: J.idx.modules.length, courseId: J.course.id });
+      bnode.classList.add('lj-rise'); wrap.appendChild(bnode);
+    }
+    (boarding ? [] : l.ref.blocks).forEach(function (b, i) {
+      if (sceneSpec && b.type === 'intro') return;
       var key = J.blockKey(id, b, i);
       var ctx = {
-        journey: J, course: J.course, lessonId: id, key: key, state: J.getBlock(key),
+        journey: J, course: J.course, lessonId: id, key: key, state: J.getBlock(key), tone: l.ref.tone,
         save: function (data, done) { J.setBlock(key, { data: data, done: !!done || !!(J.getBlock(key) || {}).done }); if (ready) { refreshFoot(); refreshSide(); } },
         notify: function () { if (ready) { refreshFoot(); refreshSide(); } }
       };
@@ -503,6 +736,8 @@
       node.classList.add('lj-rise');
       wrap.appendChild(node);
     });
+
+    if (NAR() && LJ.TripBlocks && !boarding) LJ.TripBlocks.enhance(wrap, { tone: l.ref.tone, riskOrder: (function () { var o = []; J.idx.lessons.some(function (x) { return x.ref.blocks.some(function (b) { if (b.type === 'riskgrid') { o = b.items.map(function (it) { return it.name; }); return true; } return false; }); }); return o; })() });
 
     function refreshFoot() {
       var pending = J.requiredPending(id);
@@ -514,13 +749,15 @@
     }
     function refreshSide() {
       var side = document.getElementById('ljSide');
-      var tl = side.querySelector('.lj-tl'); tl.outerHTML = timeline(id);
+      var tl = side.querySelector('.lj-tl, .lj-ts'); if (tl) { var wasOpen = [].map.call(tl.querySelectorAll('details'), function (d) { return d.open; }); tl.outerHTML = NAR() ? tripTimeline(id) : timeline(id); var now = side.querySelectorAll('.lj-ts details'); if (now.length === wasOpen.length) [].forEach.call(now, function (d, k) { d.open = wasOpen[k]; }); }
       var p = J.progress();
       var mb = document.querySelector('.lj-minibar span'); if (mb) mb.style.width = p.pct + '%';
       var mt = document.querySelector('.lj-coursebar__progress > span'); if (mt) mt.textContent = p.pct + '%';
     }
     ready = true;
     refreshFoot();
+    if (NAR()) LJ.Copilot.mount(document.getElementById('ljMain'), { pose: l.ref.tone === 'sensible' ? 'explica' : 'anima', help: l.ref.help,
+      where: 'Destino ' + s.ref.number + ' · ' + esc(stageNar(s.ref).nick || s.ref.title) + ' — ' + esc(modNick(m.ref)) + ', actividad ' + (pos + 1) + ' de ' + m.lessonIds.length });
     btn.onclick = function () {
       if (btn.disabled) return;
       btn.disabled = true; var label = btn.innerHTML; btn.innerHTML = '<span>Guardando…</span>';
@@ -529,6 +766,7 @@
         var after = function () { if (next) go('#/leccion/' + next.ref.id); else go('#/inicio'); };
         if (ev.stage) celebrateStage(ev, after);
         else if (ev.module) celebrateModule(ev.module, after);
+        else if (pos === m.lessonIds.length - 1 && certReminder(s, !next, after)) return;   // módulo ya completado: vuelve a ofrecer el certificado
         else after();
       }, function (e) {
         btn.innerHTML = label; btn.disabled = false;
@@ -543,6 +781,18 @@
     document.getElementById('ljMain').focus({ preventScroll: true });
   }
 
+  /* RUMBO al inicio de la lección: aterrizaje en un nuevo destino o mensaje de la lección */
+  function lessonGuide(l, s, m, pos) {
+    if (!NAR()) return '';
+    var firstOfStage = s.modules[0].ref.id === m.ref.id && pos === 0, sn = stageNar(s.ref);
+    if (firstOfStage && sn.arrive) {
+      return '<section class="lj-arrive lj-rise" style="--c:' + s.ref.color + '"><div class="lj-arrive__art">' + LJ.Journeyart.dest(stageIdx(s.ref) + 1) + '</div>' +
+        '<div class="lj-arrive__copy"><p class="lj-arrive__n">' + I('flag') + 'Destino ' + s.ref.number + ' de ' + J.idx.stages.length + '</p><h2 class="lj-arrive__t">' + esc(sn.nick) + '</h2><p class="lj-arrive__off">' + esc(s.ref.title) + '</p></div>' +
+        '<div class="lj-arrive__pilot">' + rumboSay(sn.pose || 'aterriza', esc(sn.arrive) + (l.ref.rumbo ? '<p>' + esc(l.ref.rumbo.say) + '</p>' : ''), 'Aterrizamos') + '</div></section>';
+    }
+    return l.ref.rumbo ? '<div class="lj-lessonguide lj-rise">' + rumboSay(l.ref.rumbo.pose, esc(l.ref.rumbo.say), l.ref.tone === 'sensible' ? null : J.course.guide.role) + '</div>' : '';
+  }
+
   /* ---------- logros y recursos ---------- */
   function viewAchievements() {
     var c = J.course;
@@ -550,7 +800,11 @@
     J.idx.lessons.forEach(function (l) { l.ref.blocks.forEach(function (b) { if (b.type === 'infographic') res.push({ b: b, l: l }); }); });
     app.innerHTML = header('logros') + '<main class="lj-wrap lj-ach">' +
       '<section class="lj-rise"><p class="lj-eyebrow">Tus logros</p><h1 class="lj-h1">Insignias del recorrido</h1><p class="lj-lead">Cada etapa completada desbloquea una insignia. Avanza a tu ritmo: aquí no se premia la velocidad.</p>' +
-      '<ul class="lj-badges lj-badges--big">' + (c.badges || []).map(function (b) { var got = J.badgeAt(b.id); return '<li class="lj-badge' + (got ? ' is-got' : '') + '"><span>' + I(got ? b.icon : 'lock') + '</span><p>' + esc(b.name) + '</p><small>' + esc(b.description) + (got ? '<br><b>Obtenida el ' + new Date(got).toLocaleDateString('es-CO') + '</b>' : '') + '</small></li>'; }).join('') + '</ul></section>' +
+      '<ul class="lj-badges lj-badges--big">' + (c.badges || []).map(function (b) { var got = J.badgeAt(b.id);
+        var st = J.idx.stages.filter(function (s) { return s.ref.badge === b.id; })[0];
+        var vis = NAR() ? LJ.Journeyart.medal(b, st ? st.ref.color : null, !!got, 'lg') : '<span>' + I(got ? b.icon : 'lock') + '</span>';
+        return '<li class="lj-badge' + (NAR() ? ' lj-badge--medal' : '') + (got ? ' is-got' : '') + '">' + vis + '<p>' + esc(b.name) + '</p>' + (NAR() && b.competence ? '<p class="lj-badge__comp">' + esc(b.competence) + '</p>' : '') + '<small>' + esc(NAR() && st && stageNar(st.ref).badgeStory ? stageNar(st.ref).badgeStory : b.description) + (got ? '<br><b>Obtenida el ' + new Date(got).toLocaleDateString('es-CO') + '</b>' : '') + '</small></li>'; }).join('') + '</ul></section>' +
+      (certOn() ? '<section class="lj-rise lj-certsec" style="--d:.05s"><h2 class="lj-h2">Mis certificados</h2><p class="lj-muted">Cada destino aprobado suma un certificado a tu pasaporte. Descárgalo en PDF o como imagen.</p><ul class="lj-certs">' + LJ.Cert.list(J).map(function (it) { return LJ.Cert.card(J, it); }).join('') + '</ul></section>' : '') +
       '<section class="lj-rise" style="--d:.1s"><h2 class="lj-h2">Recursos de consulta</h2><p class="lj-muted">Piezas gráficas de síntesis de cada módulo. Se habilitan al llegar a ellas en la ruta.</p><ul class="lj-res">' +
       res.map(function (r) { var open = J.isLessonUnlocked(r.l.ref.id); return '<li class="' + (open ? '' : 'is-locked') + '"><span class="lj-res__icon">' + I(open ? 'download' : 'lock') + '</span><div><p class="lj-res__t">' + esc(r.b.title) + '</p><p class="lj-muted">Módulo ' + r.l.module.ref.number + ' · ' + esc(r.l.module.ref.experience) + '</p></div>' + (open ? '<a class="lj-btn lj-btn--ghost lj-btn--sm" href="#/leccion/' + r.l.ref.id + '">Ver</a>' : '') + '</li>'; }).join('') +
       '</ul></section></main>' + gecaFoot();
@@ -599,20 +853,64 @@
     btn.focus();
     function close() { m.classList.add('is-out'); setTimeout(function () { m.remove(); if (prevFocus && prevFocus.focus) prevFocus.focus(); onClose && onClose(); }, LJ.motionOk() ? 220 : 0); }
     btn.onclick = close;
-    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); btn.focus(); } });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); if (e.key === 'Tab') { var f = [].slice.call(m.querySelectorAll('button,a[href]')), k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } });
+    if (certOn()) LJ.Cert.bind(m, J, certOpts());
   }
   function celebrateModule(mod, after) {
     LJ.confetti();
+    if (NAR() && LJ.Sound && LJ.Sound.announce) LJ.Sound.announce();   // aviso de aeropuerto al cerrar una escala
+    if (NAR()) {
+      var msgs = NAR().moduleDone || [], k = (mod.number - 1) % (msgs.length || 1);
+      modal('<div class="lj-modal__pilot">' + LJ.Rumbo.svg('celebra') + '</div><p class="lj-eyebrow">' + esc(modNick(mod)) + ' completada</p><h2 class="lj-h2" id="ljModalT">' + esc(mod.experience) + '</h2><p>' + esc(msgs[k] || '¡Escala completada!') + '</p><button class="lj-btn lj-btn--primary" data-close>Seguir el viaje ' + I('arrowRight') + '</button>', after);
+      return;
+    }
     modal('<span class="lj-modal__icon">' + I('sparkle') + '</span><p class="lj-eyebrow">Módulo ' + mod.number + ' completado</p><h2 class="lj-h2" id="ljModalT">' + esc(mod.experience) + '</h2><p>Completaste todas las actividades de este módulo. ¡Sigue avanzando en tu recorrido!</p><button class="lj-btn lj-btn--primary" data-close>Continuar ' + I('arrowRight') + '</button>', after);
   }
   function celebrateStage(ev, after) {
     LJ.confetti();
+    if (NAR() && LJ.Sound) LJ.Sound.plane();
+    // música del destino: solo si la persona obtuvo su certificado
+    var withCert = certOn() && (certFor(ev.stage.id) || {}).ready;
+    if (withCert && LJ.Sound && LJ.Sound.celebrate) { LJ.Sound.celebrate(); var prevAfter = after; after = function () { LJ.Sound.endCelebrate(); if (prevAfter) prevAfter(); }; }
     var nextStage = J.idx.stages[J.idx.stages.findIndex(function (s) { return s.ref.id === ev.stage.id; }) + 1];
+    if (NAR()) {
+      var sn = stageNar(ev.stage), nn = nextStage ? stageNar(nextStage.ref) : null, fin = NAR().finale || {};
+      modal('<div class="lj-modal__award">' + LJ.Journeyart.medal(ev.badge, ev.stage.color, true, 'xl') + '<div class="lj-modal__pilot lj-modal__pilot--side">' + LJ.Rumbo.svg(nextStage ? 'celebra' : 'felicita') + '</div></div>' +
+        '<p class="lj-eyebrow">' + (nextStage ? '¡Destino ' + ev.stage.number + ' superado!' : esc(fin.title || '¡Llegamos a la meta!')) + '</p>' +
+        '<h2 class="lj-h2" id="ljModalT">' + (ev.badge ? esc(ev.badge.name) : esc(ev.stage.title)) + '</h2>' +
+        '<p>' + esc(sn.badgeStory || (ev.badge ? ev.badge.description : '')) + '</p>' +
+        (function () {
+          if (!certOn()) return '';
+          var ct = certFor(ev.stage.id), fc = !nextStage && certFor('final'), out = '';
+          if (ct && ct.ready) out += '<button type="button" class="lj-btn lj-btn--ghost" data-cert="' + ev.stage.id + '">' + I('award') + '<span>Ver mi certificado del destino ' + ev.stage.number + '</span></button>';
+          if (fc && fc.ready) out += '<button type="button" class="lj-btn lj-btn--ghost" data-cert="final">' + I('award') + '<span>Certificado de la travesía</span></button>';
+          if (ct && !ct.ready) return '<p class="lj-muted lj-cert-note">' + I('info') + ' ' + esc(ct.reason) + '</p>';
+          return out ? '<div class="lj-cert-cta">' + out + '</div>' : '';
+        })() +
+        (nextStage ? '<div class="lj-nextdest">' + LJ.Rumbo.svg('vuela', { cls: 'lj-nextdest__plane' }) + '<p><small>Próximo destino</small><b>Destino ' + nextStage.ref.number + ' · ' + esc(nn.nick || nextStage.ref.title) + '</b></p></div>' : '<p class="lj-finale">' + esc(fin.say || '') + '</p>') +
+        '<button class="lj-btn lj-btn--primary" data-close>' + (nextStage ? '¡Despeguemos! ' : 'Ver mi viaje ') + I('arrowRight') + '</button>', after);
+      return;
+    }
     modal('<div class="lj-medal" style="--c:' + ev.stage.color + '">' + I(ev.badge ? ev.badge.icon : 'award') + '</div>' +
       '<p class="lj-eyebrow">¡Etapa ' + ev.stage.number + ' superada!</p><h2 class="lj-h2" id="ljModalT">' + (ev.badge ? esc(ev.badge.name) : esc(ev.stage.title)) + '</h2>' +
       '<p>' + (ev.badge ? esc(ev.badge.description) : '') + '</p>' +
       (nextStage ? '<p class="lj-muted">Siguiente estación: <b>Etapa ' + nextStage.ref.number + ' · ' + esc(nextStage.ref.title) + '</b></p>' : '') +
       '<button class="lj-btn lj-btn--primary" data-close>' + (nextStage ? 'Ir a la siguiente etapa' : 'Ver mi recorrido') + ' ' + I('arrowRight') + '</button>', after);
+  }
+  /* Destino ya completado: al cerrar de nuevo un módulo se vuelve a ofrecer el certificado */
+  function certReminder(st, isEnd, after) {
+    if (!certOn()) return false;
+    var ct = certFor(st.ref.id); if (!ct || !ct.ready) return false;
+    var fc = certFor('final'), b = J.badge(st.ref.badge), sn = stageNar(st.ref);
+    var showFinal = fc && fc.ready && (isEnd || st.ref.number === J.idx.stages.length);
+    modal('<div class="lj-modal__award">' + (b ? LJ.Journeyart.medal(b, st.ref.color, true, 'xl') : '') + '</div>' +
+      '<p class="lj-eyebrow">Destino ' + st.ref.number + ' · ' + esc(sn.nick || st.ref.title) + '</p>' +
+      '<h2 class="lj-h2" id="ljModalT">Tu certificado te espera</h2>' +
+      '<p>Ya completaste este destino. Puedes ver y descargar tu certificado cuando quieras; también está en <a href="#/logros">Logros</a>.</p>' +
+      '<div class="lj-cert-cta"><button type="button" class="lj-btn lj-btn--primary" data-cert="' + st.ref.id + '">' + I('award') + '<span>Ver mi certificado del destino ' + st.ref.number + '</span></button>' +
+      (showFinal ? '<button type="button" class="lj-btn lj-btn--ghost" data-cert="final">' + I('award') + '<span>Certificado de la travesía</span></button>' : '') + '</div>' +
+      '<button class="lj-btn lj-btn--ghost" data-close>Continuar ' + I('arrowRight') + '</button>', after);
+    return true;
   }
   function toast(msg, icon) {
     var t = h('<div class="lj-toast" role="status">' + I(icon || 'info') + '<span>' + esc(msg) + '</span></div>');
@@ -629,6 +927,7 @@
   function render() {
     var hash = location.hash || '#/';
     window.onresize = null;
+    if (LJ.Sound && LJ.Sound.atLogin) { if (!session || !J) LJ.Sound.atLogin(); else LJ.Sound.inSession(); }
     if (!session || !J) { viewLogin(); return; }
     var m;
     if (hash === '#/' || hash === '#/inicio') viewDashboard();

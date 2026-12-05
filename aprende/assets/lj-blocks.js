@@ -7,6 +7,7 @@
   'use strict';
   var I = window.LJIcon;
   var registry = {};
+  var LEADS = {};
 
   function el(tag, attrs, html) {
     var n = document.createElement(tag);
@@ -43,12 +44,39 @@
     motif: motif,
     register: function (type, fn) { registry[type] = fn; },
     has: function (type) { return !!registry[type]; },
+    get: function (type) { return registry[type]; },
     render: function (block, ctx) {
       var fn = registry[block.type];
       if (!fn) return el('div', { class: 'lj-block lj-unknown' }, 'Tipo de bloque no soportado: ' + esc(block.type));
+      var fr = block.frame, wrap = null;
+      if (fr && ctx) {
+        // Marco de actividad: título, introducción e instrucción arriba; cierre al completarla.
+        var save = ctx.save;
+        ctx.save = function (data, done) { save(data, done); if (done && wrap) wrap.classList.add('is-done'); };
+      }
       var node = fn(block, ctx);
       node.classList.add('lj-block', 'lj-block--' + block.type);
-      return node;
+      if (block.look) node.setAttribute('data-look', block.look);
+      if (!fr) return node;
+      wrap = el('section', { class: 'lj-act' + (ctx && ctx.state && ctx.state.done ? ' is-done' : '') });
+      wrap.innerHTML = '<header class="lj-act__head"><span class="lj-act__tag">' + I('target') + 'Desafío en ruta</span>' +
+        (fr.title ? '<h3 class="lj-act__title">' + esc(fr.title) + '</h3>' : '') +
+        (fr.intro ? '<p class="lj-act__intro">' + esc(fr.intro) + '</p>' : '') +
+        (fr.instruction ? '<p class="lj-act__how">' + I('hand') + '<span>' + esc(fr.instruction) + '</span></p>' : '') + '</header>';
+      wrap.appendChild(node);
+      if (fr.outro) wrap.appendChild(el('p', { class: 'lj-act__outro' }, I('check') + '<span>' + esc(fr.outro) + '</span>'));
+      wrap.classList.add('lj-block');
+      return wrap;
+    },
+    /* Frase inicial de la retroalimentación: varía según la narrativa del curso y avisa al copiloto. */
+    lead: function (ok, ctx, fallback) {
+      var nar = ctx && ctx.course && ctx.course.narrative, fb = nar && nar.feedback;
+      var calm = ctx && ctx.tone === 'sensible';
+      var list = fb && fb[(ok ? 'ok' : 'ko') + (calm ? 'Calm' : '')];
+      var text = fallback;
+      if (list && list.length) { var k = (ok ? 'o' : 'k') + (calm ? 'c' : ''); LEADS[k] = ((LEADS[k] == null ? -1 : LEADS[k]) + 1) % list.length; text = list[LEADS[k]]; }
+      try { document.dispatchEvent(new CustomEvent('lj:react', { detail: { ok: ok, text: list ? text : null } })); } catch (e) {}
+      return text;
     },
     el: el, esc: esc
   };
@@ -173,6 +201,18 @@
   });
 
   /* ---------------- Situaciones de decisión ---------------- */
+  /* Orden de las opciones en pantalla. El curso ya trae las respuestas correctas repartidas de forma pareja
+     entre A, B y C; aquí se rotan todas las preguntas de un bloque en la misma cantidad (distinta por persona e
+     intento), lo que conserva ese reparto. Solo cambia la presentación: se valida con la posición original. */
+  LJB.order = function (n, seed, shift) {
+    var h = 2166136261; seed = String(seed);
+    for (var c = 0; c < seed.length; c++) { h ^= seed.charCodeAt(c); h = Math.imul(h, 16777619); }
+    var r = ((h >>> 0) + (shift || 0)) % n, a = [];
+    for (var i = 0; i < n; i++) a.push((i + r) % n);
+    return a;
+  };
+  function seedOf(ctx) { var st = ctx.journey && ctx.journey.state; return (st && (st.startedAt || st.createdAt)) || ''; }
+
   LJB.register('scenarios', function (b, ctx) {
     var answers = (ctx.state && ctx.state.data && ctx.state.data.answers) || {};
     var root = el('section', { class: 'lj-scenarios' });
@@ -186,17 +226,19 @@
       var opts = el('div', { class: 'lj-options', role: 'group', 'aria-label': 'Opciones de la situación ' + (i + 1) });
       var fb = el('div', { class: 'lj-feedback', 'aria-live': 'polite' });
       function lock(choice) {
-        opts.querySelectorAll('button').forEach(function (btn, k) {
+        opts.querySelectorAll('button').forEach(function (btn) {
+          var k = +btn.getAttribute('data-k');
           btn.disabled = true;
           if (k === it.correct) btn.classList.add('is-correct');
           if (k === choice && choice !== it.correct) btn.classList.add('is-wrong');
         });
         var ok = choice === it.correct;
         fb.className = 'lj-feedback show ' + (ok ? 'ok' : 'ko');
-        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + (ok ? '¡Bien!' : 'No exactamente.') + '</strong> ' + esc(it.feedback) + '</div>';
+        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + esc(LJB.lead(ok, ctx, ok ? '¡Bien!' : 'No exactamente.')) + '</strong> ' + esc(it.feedback) + '</div>';
       }
-      it.options.forEach(function (o, k) {
-        var btn = el('button', { class: 'lj-option' }, '<span class="lj-option__dot"></span><span>' + esc(o) + '</span>');
+      LJB.order(it.options.length, (b.id || 'scn') + ':' + seedOf(ctx)).forEach(function (k) {
+        var o = it.options[k];
+        var btn = el('button', { class: 'lj-option', 'data-k': k }, '<span class="lj-option__dot"></span><span>' + esc(o) + '</span>');
         btn.addEventListener('click', function () {
           answers[i] = k; lock(k);
           ctx.save({ answers: answers }, count() >= b.items.length); updHead();
@@ -235,7 +277,7 @@
         });
         var ok = choice === it.answer;
         fb.className = 'lj-feedback show ' + (ok ? 'ok' : 'ko');
-        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + (ok ? 'Correcto.' : 'Corresponde a: ' + esc(catById[it.answer].label) + '.') + '</strong> ' + esc(it.feedback) + '</div>';
+        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + esc(LJB.lead(ok, ctx, ok ? 'Correcto.' : 'No exactamente.')) + (ok ? '' : ' Corresponde a: ' + esc(catById[it.answer].label) + '.') + '</strong> ' + esc(it.feedback) + '</div>';
       }
       b.categories.forEach(function (c) {
         var btn = el('button', { class: 'lj-chip', 'data-id': c.id }, I(c.icon) + '<span>' + esc(c.label) + '</span>');
@@ -325,7 +367,7 @@
           panel.innerHTML = '<div class="lj-detail lj-hazard"><div class="lj-detail__head">' + I(r.icon) + '<div><p class="lj-eyebrow">' + esc(r.name) + '</p><h3>' + esc(h.label) + '</h3></div></div>' +
             '<p>' + esc(h.text) + '</p><div class="lj-hazard__tip">' + I('shield') + '<div><p class="lj-detail__label">Cómo prevenirlo</p><p>' + esc(h.prevent) + '</p></div></div></div>';
           if (found.indexOf(h.id) === -1) {
-            found.push(h.id); btn.classList.add('is-found'); btn.innerHTML = I('check'); btn.setAttribute('aria-label', h.label);
+            found.push(h.id); btn.classList.add('is-found'); btn.innerHTML = I('check'); btn.setAttribute('aria-label', h.label); LJB.lead(true, ctx, '');
             LJ.sparkle(btn);
             ctx.save({ found: found }, found.length >= total);
             updHead(); renderTabs();
@@ -404,7 +446,7 @@
         });
         var ok = v === it.answer;
         fb.className = 'lj-feedback show ' + (ok ? 'ok' : 'ko');
-        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + (ok ? '¡Bien!' : 'No exactamente.') + '</strong> ' + esc(it.feedback) + '</div>';
+        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + esc(LJB.lead(ok, ctx, ok ? '¡Bien!' : 'No exactamente.')) + '</strong> ' + esc(it.feedback) + '</div>';
       }
       [[true, 'Verdadero', 'check'], [false, 'Falso', 'x']].forEach(function (o) {
         var btn = el('button', { class: 'lj-tf__btn', 'data-v': String(o[0]) }, I(o[2]) + '<span>' + o[1] + '</span>');
@@ -521,6 +563,11 @@
     function intro(errMsg) {
       var rec = J.quizRecord(b.id) || {};
       var tries = rec.attempts || [];
+      if (tries.length && !rec.open && !errMsg) {
+        var lt = tries[tries.length - 1];
+        result({ score: lt.score != null ? lt.score : Math.round(100 * lt.correct / (lt.total || 1)), correct: lt.correct, total: lt.total, passed: lt.passed }, false);
+        return;
+      }
       var left = J.quizAttemptsLeft(b);
       var html = '<div class="lj-quiz__intro"><span class="lj-quiz__badge">' + I('award') + '</span><h2 class="lj-h2">' + esc(b.title) + '</h2><p class="lj-muted">' + settingsText() + '</p>';
       if (tries.length) {
@@ -559,8 +606,10 @@
         '<div class="lj-quiz__q">' + (q.tag ? '<p class="lj-eyebrow">' + esc(q.tag) + '</p>' : '') + '<p class="lj-quiz__prompt" tabindex="-1">' + esc(q.prompt) + '</p></div>';
       var opts = el('div', { class: 'lj-options', role: 'radiogroup', 'aria-label': 'Opciones de respuesta' });
       var letters = 'ABCDEF';
-      q.options.forEach(function (o, k) {
-        var btn = el('button', { class: 'lj-option', role: 'radio', 'aria-checked': 'false' }, '<span class="lj-option__letter">' + letters[k] + '</span><span>' + esc(o) + '</span>');
+      var recQ = J.quizRecord(b.id) || {}, attemptNo = (recQ.attempts || []).length;
+      LJB.order(q.options.length, b.id + ':' + seedOf(ctx), attemptNo).forEach(function (k, d) {
+        var o = q.options[k];
+        var btn = el('button', { class: 'lj-option', role: 'radio', 'aria-checked': 'false', 'data-k': k }, '<span class="lj-option__letter">' + letters[d] + '</span><span>' + esc(o) + '</span>');
         btn.addEventListener('click', function () {
           if (confirmed || busy) return;
           sel = k;
@@ -581,14 +630,15 @@
           J.quizAnswer(b, i, sel).then(function (r) {
             busy = false; confirmed = true; result = r;
             var ok = r.correct;
-            opts.querySelectorAll('.lj-option').forEach(function (x, k) {
+            opts.querySelectorAll('.lj-option').forEach(function (x) {
+              var k = +x.getAttribute('data-k');
               x.disabled = true;
               if (k === r.correctIndex) x.classList.add('is-correct');
               if (k === sel && !ok) x.classList.add('is-wrong');
             });
             fb.className = 'lj-feedback show ' + (ok ? 'ok' : 'ko');
-            fb.innerHTML = I(ok ? 'check' : 'x') + '<div><strong>' + (ok ? 'Respuesta correcta.' : 'Respuesta incorrecta.') + '</strong> ' + esc(r.feedback || '') + '</div>';
-            if (ok) LJ.sparkle(opts.querySelectorAll('.lj-option')[sel]);
+            LJB.lead(ok, ctx, ''); fb.innerHTML = I(ok ? 'check' : 'x') + '<div><strong>' + (ok ? 'Respuesta correcta.' : 'Respuesta incorrecta.') + '</strong> ' + esc(r.feedback || '') + '</div>';
+            if (ok) LJ.sparkle(opts.querySelector('.lj-option[data-k="' + sel + '"]'));
             action.disabled = false;
             action.innerHTML = '<span>' + (r.finished ? 'Ver resultado' : 'Siguiente pregunta') + '</span>' + I('arrowRight');
             action.focus();
@@ -618,18 +668,46 @@
       return '<p class="lj-quiz__state is-ko">' + I('info') + '<span><b>No alcanzaste el ' + pass + ' % en tus intentos.</b> Tu resultado quedó registrado y se activó para ti una <a href="#/refuerzo">ruta de refuerzo</a> con todos los contenidos. Puedes continuar con tu recorrido.</span></p>';
     }
 
+    /* Resumen de intentos: una ficha por intento, con su puntaje */
+    function attemptsHTML(rec) {
+      var tries = rec.attempts || [], max = b.settings && b.settings.maxAttempts, pass = b.settings && b.settings.passingScore;
+      var chips = tries.map(function (t, k) {
+        var sc = t.score != null ? t.score : Math.round(100 * t.correct / (t.total || 1));
+        var ok = t.passed != null ? t.passed : (pass == null || sc >= pass);
+        return '<li class="lj-tries__i ' + (ok ? 'is-ok' : 'is-ko') + '"><span class="lj-tries__n">Intento ' + (k + 1) + '</span><b>' + sc + '%</b><span class="lj-tries__c">' + t.correct + '/' + t.total + '</span></li>';
+      });
+      if (max != null) for (var k = tries.length; k < max; k++) chips.push('<li class="lj-tries__i is-free"><span class="lj-tries__n">Intento ' + (k + 1) + '</span><b>—</b><span class="lj-tries__c">Disponible</span></li>');
+      return '<div class="lj-tries"><p class="lj-tries__h">Resumen de intentos · <b>Mejor resultado: ' + (rec.best || 0) + '%</b></p><ol class="lj-tries__list">' + chips.join('') + '</ol></div>';
+    }
+    /* Resultado, resumen de intentos y botón para reintentar en un mismo recuadro */
+    function result(r, fresh) {
+      var pass = b.settings && b.settings.passingScore;
+      var rec = J.quizRecord(b.id) || {};
+      var left = J.quizAttemptsLeft(b);
+      root.innerHTML = '<div class="lj-quiz__result">' +
+        '<div class="lj-quiz__res-top"><div class="lj-ring" style="--p:' + r.score + '"><span>' + r.score + '%</span></div>' +
+        '<div class="lj-quiz__res-txt"><p class="lj-eyebrow">' + (fresh ? 'Resultado de este intento' : 'Tu último intento') + '</p><h2 class="lj-h2">' + (r.correct === r.total ? '¡Excelente!' : r.passed ? '¡Buen trabajo!' : 'Sigue fortaleciendo tu aprendizaje') + '</h2>' +
+        '<p>Respondiste correctamente <strong>' + r.correct + ' de ' + r.total + '</strong> preguntas.</p></div></div>' +
+        resultNote(r, pass) + attemptsHTML(rec) + '</div>';
+      var wrap = el('div', { class: 'lj-quiz__actions' });
+      if (left > 0 && !rec.passed) {
+        var go = el('button', { class: 'lj-btn lj-btn--primary lj-quiz__retry' }, I('refresh') + '<span>Intentar de nuevo</span>');
+        go.addEventListener('click', function () {
+          if (busy) return; busy = true; go.disabled = true;
+          J.quizStart(b).then(function (x) { busy = false; i = x.answered || 0; question(); root.querySelector('.lj-quiz__prompt').focus(); },
+            function (e2) { busy = false; go.disabled = false; wrap.insertAdjacentHTML('beforeend', errorBox(e2.message)); });
+        });
+        wrap.appendChild(go);
+      } else if (!rec.passed && !b.reinforcement && J.state.reinforcement) {
+        wrap.innerHTML = '<a class="lj-btn lj-btn--ghost" href="#/refuerzo">' + I('book') + '<span>Ir a mi ruta de refuerzo</span></a>';
+      }
+      if (wrap.childNodes.length) root.querySelector('.lj-quiz__result').appendChild(wrap);
+    }
+
     function finish(r) {
       ctx.notify();
-      var pass = b.settings && b.settings.passingScore;
-      root.innerHTML = '<div class="lj-quiz__result"><div class="lj-ring" style="--p:' + r.score + '"><span>' + r.score + '%</span></div>' +
-        '<h2 class="lj-h2">' + (r.correct === r.total ? '¡Excelente!' : r.score >= 60 ? '¡Buen trabajo!' : 'Sigue fortaleciendo tu aprendizaje') + '</h2>' +
-        '<p>Respondiste correctamente <strong>' + r.correct + ' de ' + r.total + '</strong> preguntas.</p>' +
-        resultNote(r, pass) + '</div>';
-      var wrap = el('div', { class: 'lj-quiz__actions' });
-      var review = el('button', { class: 'lj-btn lj-btn--ghost' }, I('refresh') + '<span>Ver resumen de intentos</span>');
-      review.addEventListener('click', function () { intro(); });
-      wrap.appendChild(review);
-      root.querySelector('.lj-quiz__result').appendChild(wrap);
+      result(r, true);
+      if (r.passed && LJ.Sound && LJ.Sound.ding) LJ.Sound.ding();   // campanita de cabina al aprobar
       if (r.correct === r.total) LJ.confetti();
     }
 

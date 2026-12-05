@@ -1,0 +1,178 @@
+/* GECA Learning Journeys · Piezas gráficas del viaje */
+.lj-post{position:relative; overflow:hidden; border-radius:26px; background:linear-gradient(180deg,#EAF6FD 0%,#FFFFFF 46%); color:#001E62; font-family:var(--f-b); box-shadow:0 24px 44px -30px rgba(0,30,98,.6), 0 0 0 1px #DCEAF5}
+.lj-post__sky{position:absolute; inset:0 0 auto 0; height:260px; pointer-events:none; background-image:linear-gradient(rgba(91,194,231,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(91,194,231,.12) 1px, transparent 1px); background-size:44px 44px; -webkit-mask-image:linear-gradient(180deg,#000 40%,transparent); mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.lj-post__sky i{position:absolute; display:block; height:22px; border-radius:22px; background:#fff; box-shadow:18px -10px 0 4px #fff, -16px -4px 0 0 #fff}
+.lj-post__sky i:nth-child(1){left:8%; top:34px; width:70px}
+.lj-post__sky i:nth-child(2){left:44%; top:20px; width:52px; opacity:.8}
+.lj-post__sky i:nth-child(3){right:30%; top:120px; width:60px; opacity:.7}
+.lj-post__head{position:relative; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:1rem; align-items:center; padding:1.6rem 1.8rem .6rem}
+.lj-post__kicker{display:inline-block; margin:0 0 .6rem; padding:.4rem .8rem .4rem .6rem; border-radius:999px; background:#001E62; color:#FFD23F; font-size:.64rem; font-weight:800; line-height:1.2; letter-spacing:.12em; text-transform:uppercase}
+.lj-post__kicker svg{width:14px; height:14px; margin-right:.35rem; vertical-align:-2px}
+.lj-post__title{margin:0; font:800 clamp(1.5rem, 3vw, 2.2rem)/1.08 var(--f-h); color:#001E62; text-wrap:balance}
+.lj-post__sub{margin:.45rem 0 0; font-size:.95rem; color:#33415C}
+.lj-post__dest{display:inline-block; margin:.7rem 0 0; padding:.35rem .7rem; border-radius:10px; background:#fff; border:2px solid var(--c); font-size:.78rem; font-weight:700; line-height:1.3}
+.lj-post__dest b{margin-right:.45rem; font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#1F5FA8}
+.lj-post__art{position:relative; justify-self:end; width:100%; max-width:300px}
+.lj-post__art .lj-dest{display:block; width:100%; height:auto}
+.lj-post__pilot{position:absolute; right:-6%; top:-8%; width:42%; filter:drop-shadow(0 8px 10px rgba(0,30,98,.25))}
+/* ruta de paradas */
+.lj-post__route{list-style:none; margin:0; padding:.6rem 1.8rem 0; display:grid; grid-template-columns:repeat(var(--cols), minmax(0,1fr)); gap:1.6rem 1rem; position:relative}
+.lj-post__stop{position:relative; display:flex; flex-direction:column; align-items:center}
+.lj-post__stop::before{content:''; position:absolute; top:19px; left:50%; width:calc(100% + 1rem); border-top:3px dashed #9BC6E3; z-index:0}
+.lj-post__stop:nth-child(4n)::before, .lj-post__stop:last-child::before{display:none}
+.lj-post[style*="--cols:3"] .lj-post__stop:nth-child(4n)::before{display:block}
+.lj-post[style*="--cols:3"] .lj-post__stop:nth-child(3n)::before{display:none}
+.lj-post__pin{position:relative; z-index:1; display:block; width:40px; height:47px; filter:drop-shadow(0 5px 6px rgba(0,30,98,.3))}
+.lj-post--export .lj-post__pin{filter:none}
+.lj-post__card{position:relative; margin-top:.5rem; width:100%; flex:1; padding:1rem .95rem 1.05rem; border-radius:18px; background:#fff; border:1px solid #DCE7F1; box-shadow:0 14px 26px -20px rgba(0,30,98,.55); text-align:left}
+.lj-post__icon{display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:#001E62; color:#FFD23F; margin-bottom:.55rem}
+.lj-post__icon .lj-ic{width:20px; height:20px}
+.lj-post__card h3{margin:0 0 .3rem; font:800 .95rem/1.25 var(--f-h); color:#001E62}
+.lj-post__card p{margin:0; font-size:.82rem; line-height:1.5; color:#33415C}
+/* mensaje de cabina y colaboración */
+.lj-post__msg{position:relative; margin:1.5rem 1.8rem 0; padding:1rem 1.2rem 1rem 1.2rem; border-radius:18px; background:#001E62; color:#fff; overflow:hidden}
+.lj-post__msg::after{content:''; position:absolute; right:-30px; top:-40px; width:140px; height:140px; border-radius:50%; background:var(--c); opacity:.25}
+.lj-post__msgtag{display:inline-block; margin-bottom:.35rem; font:800 .58rem/1 var(--f-b); letter-spacing:.16em; text-transform:uppercase; color:#FFD23F}
+.lj-post__msg p{position:relative; z-index:1; margin:0; font:800 1.05rem/1.35 var(--f-h); max-width:86%}
+.lj-post__bar{position:absolute; right:18px; top:16px; bottom:16px; width:34px; background:repeating-linear-gradient(180deg,#fff 0 2px, transparent 2px 4px, #fff 4px 7px, transparent 7px 9px); opacity:.55}
+.lj-post__collab{display:flex; align-items:center; justify-content:center; gap:1.1rem; margin-top:1.4rem; padding:.9rem 1.2rem; background:#fff; border-top:1px solid #E3EAF1}
+.lj-post__collab img{height:34px; width:auto; display:block}
+.lj-post__collab img.lj-post__geca{height:52px}
+.lj-post__collab span{font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#7B8BA3}
+/* animación al aparecer (solo en pantalla) */
+.lj-post__stop{animation:lj-in .55s var(--ease) both; animation-delay:calc(var(--i) * 90ms)}
+.lj-post--export .lj-post__stop{animation:none}
+.lj-post--export{box-shadow:none; border-radius:0}
+/* la etiqueta de recuerdo y los adornos de la versión anterior no aplican aquí */
+.lj-blocks--trip .lj-post::after{content:none}
+@media (max-width:760px){
+  .lj-post__head{grid-template-columns:minmax(0,1fr); padding:1.2rem 1.1rem .4rem}
+  .lj-post__art{justify-self:center; max-width:240px}
+  .lj-post__route{grid-template-columns:minmax(0,1fr); padding:.4rem 1.1rem 0; gap:1rem}
+  .lj-post__stop{flex-direction:row; align-items:flex-start; gap:.7rem}
+  .lj-post__stop::before{top:36px; left:17px; width:0; height:calc(100% + 1rem); border-top:0; border-left:3px dashed #9BC6E3; display:block !important}
+  .lj-post__stop:last-child::before{display:none !important}
+  .lj-post__card{margin-top:0}
+  .lj-post__card::before{display:none}
+  .lj-post__msg{margin:1.2rem 1.1rem 0}
+  .lj-post__msg p{max-width:80%}
+  .lj-post__collab{flex-wrap:wrap; gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){ .lj-post__stop{animation:none} }
+
+/* ajustes para la imagen descargada (el motor de dibujo no hace sombras ni transparencias complejas) */
+.lj-post--export .lj-post__msg::after, .lj-post--export .lj-post__bar{display:none}
+.lj-post--export .lj-post__card{box-shadow:none}
+.lj-post--export .lj-post__pilot{filter:none}
+
+/* ======================= Formatos distintos por pieza ======================= */
+
+/* --- Equipaje de mano: maleta y etiquetas --- */
+.lj-pz-suit{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,2fr); gap:1.4rem; align-items:center; padding:.6rem 1.8rem 0}
+.lj-pz-suit__art{width:100%; max-width:250px; justify-self:center}
+.lj-pz-suit__tags{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+.lj-pz-tag{position:relative; padding:1rem 1rem 1.05rem 2.6rem; border-radius:10px 22px 22px 10px; background:var(--t); border:2px solid #001E62}
+.lj-pz-tag:nth-child(odd){transform:rotate(-1.2deg)}.lj-pz-tag:nth-child(even){transform:rotate(1.2deg)}
+.lj-pz-tag__hole{position:absolute; left:.8rem; top:50%; width:14px; height:14px; margin-top:-7px; border-radius:50%; background:#fff; border:2px solid #001E62}
+.lj-pz-tag__hole::before{content:''; position:absolute; right:12px; top:4px; width:26px; height:2px; background:#001E62}
+.lj-pz-tag__top{display:flex; align-items:center; justify-content:space-between; margin-bottom:.45rem}
+.lj-pz-tag__icon{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#001E62; color:#FFD23F}
+.lj-pz-tag__icon .lj-ic{width:18px; height:18px}
+.lj-pz-tag__no{font-size:.58rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#1F5FA8}
+.lj-pz-tag h3{margin:0 0 .25rem; font:800 .98rem/1.25 var(--f-h); color:#001E62}
+.lj-pz-tag p{margin:0; font-size:.8rem; line-height:1.45; color:#33415C}
+
+/* --- Directorio de a bordo: tablero de aeropuerto (toda la pieza en modo oscuro) --- */
+.lj-post--board{background:linear-gradient(180deg,#0B1A3F 0%,#0F2557 100%); color:#fff}
+.lj-post--board .lj-post__sky{opacity:.25}
+.lj-post--board .lj-post__sky i{display:none}
+.lj-post--board .lj-post__dest b{color:#8FB4E8}
+.lj-post--board .lj-post__title{color:#fff}
+.lj-post--board .lj-post__sub{color:#B9C8E6}
+.lj-post--board .lj-post__kicker{background:#FFD23F; color:#001E62}
+.lj-post--board .lj-post__dest{background:#13234F; color:#fff}
+.lj-pz-board{margin:.4rem 1.8rem 0; padding:.8rem; border-radius:16px; background:#13234F; border:2px solid #1C2E5E}
+.lj-pz-board__head{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 64px; gap:1rem; padding:.2rem .9rem .6rem; font-size:.58rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#8FB4E8}
+.lj-pz-board__row{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 64px; gap:1rem; align-items:center; padding:.9rem; margin-top:.5rem; border-radius:10px; background:#0B1A3F; border:1px solid #22366B}
+.lj-pz-board__team{display:flex; align-items:center; gap:.7rem}
+.lj-pz-board__icon{flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:10px; background:#FFD23F; color:#001E62}
+.lj-pz-board__icon .lj-ic{width:20px; height:20px}
+.lj-pz-board__row h3{margin:0; font:800 .95rem/1.2 'Courier New', ui-monospace, monospace; letter-spacing:.04em; text-transform:uppercase; color:#FFD23F}
+.lj-pz-board__row p{margin:0; font-size:.86rem; line-height:1.45; color:#E4ECF8}
+.lj-pz-board__gate{justify-self:center; display:grid; place-items:center; width:46px; height:46px; border-radius:10px; background:#5BC2E7; color:#001E62; font:800 1.3rem/1 'Courier New', monospace}
+.lj-post--board .lj-post__msg{background:#FFD23F; color:#001E62}
+.lj-post--board .lj-post__msgtag{color:#001E62}
+.lj-post--board .lj-post__msg::after{background:#fff}
+
+/* --- Mapa del detective: tablero de corcho --- */
+.lj-post--detective .lj-post__pilot{display:none}
+.lj-pz-cork{position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3, auto); gap:1.1rem; margin:.4rem 1.8rem 0; padding:1.3rem; border-radius:18px; background:#D9A86C; border:10px solid #8A5A2B}
+.lj-pz-cork__strings{position:absolute; inset:1.3rem; width:calc(100% - 2.6rem); height:calc(100% - 2.6rem); pointer-events:none; z-index:0}
+.lj-pz-cork__center{grid-row:2 / span 2; grid-column:2 / span 2; position:relative; z-index:1; align-self:center; justify-self:center; display:flex; flex-direction:column; align-items:center; gap:.2rem; width:78%; padding:1rem; border-radius:50%; aspect-ratio:1; justify-content:center; background:#fff; border:6px solid #001E62; text-align:center}
+.lj-pz-cork__lens{display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#FFD23F; color:#001E62}
+.lj-pz-cork__lens .lj-ic{width:24px; height:24px}
+.lj-pz-cork__center b{font:800 1.4rem/1.1 var(--f-h); color:#001E62}
+.lj-pz-cork__center > span:not(.lj-pz-cork__lens):not(.lj-pz-cork__pilot){font-size:.75rem; color:#33415C}
+.lj-pz-cork__pilot{width:60%; margin-top:.2rem}
+.lj-pz-note{position:relative; z-index:1; padding:1.1rem .85rem .9rem; background:var(--t); transform:rotate(var(--r)); border-radius:3px; border:1px solid #E6D9B8}
+.lj-pz-note__pin{position:absolute; left:50%; top:-7px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#D93A43; border:2px solid #8C1E26}
+.lj-pz-note__head{display:flex; align-items:center; gap:.45rem; margin-bottom:.35rem}
+.lj-pz-note__icon{display:grid; place-items:center; width:28px; height:28px; border-radius:8px; background:#001E62; color:#FFD23F}
+.lj-pz-note__icon .lj-ic{width:15px; height:15px}
+.lj-pz-note__head b{font-size:.56rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#8A5A2B}
+.lj-pz-note h3{margin:0 0 .2rem; font:800 .86rem/1.2 var(--f-h); color:#001E62}
+.lj-pz-note p{margin:0; font-size:.74rem; line-height:1.4; color:#33415C}
+.lj-post--detective .lj-post__msg{background:#3B2A18}
+
+/* --- Plan de vuelo: ruta vertical en tono sereno --- */
+.lj-post--flightplan{background:linear-gradient(180deg,#EEF7FA 0%,#FFFFFF 40%)}
+.lj-pz-plan{list-style:none; margin:.6rem 1.8rem 0; padding:0; position:relative}
+.lj-pz-plan::before{content:''; position:absolute; left:27px; top:18px; bottom:18px; border-left:3px dashed #7FC4D9}
+.lj-pz-plan__step{position:relative; display:grid; grid-template-columns:58px minmax(0,1fr); gap:1rem; align-items:start; padding-bottom:1rem}
+.lj-pz-plan__wp{position:relative; z-index:1; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:#fff; border:3px solid #00AAD5}
+.lj-pz-plan__wp span{font:800 1.3rem/1 var(--f-h); color:#001E62}
+.lj-pz-plan__step:last-child .lj-pz-plan__wp{background:#001E62; border-color:#001E62}
+.lj-pz-plan__step:last-child .lj-pz-plan__wp span{color:#fff}
+.lj-pz-plan__body{padding:.9rem 1.1rem 1rem; border-radius:16px; background:#fff; border:1px solid #D3E7EF; border-left:5px solid #00AAD5}
+.lj-pz-plan__phase{margin:0 0 .25rem; font-size:.58rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#00839F}
+.lj-pz-plan__body{position:relative; padding-right:4rem}
+.lj-pz-plan__body h3{margin:0 0 .3rem; font:800 1.02rem/1.3 var(--f-h); color:#001E62}
+.lj-pz-plan__icon{position:absolute; right:1rem; top:.9rem; display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:#E0F4F9; color:#00839F}
+.lj-pz-plan__icon .lj-ic{width:20px; height:20px}
+.lj-pz-plan__body p{margin:0; font-size:.86rem; line-height:1.5; color:#33415C}
+.lj-post--flightplan .lj-post__msg{background:#0E3A5C}
+
+/* --- Diario de viaje: página de pasaporte con sellos --- */
+.lj-post--journal{background:#FBF6EA}
+.lj-post--journal .lj-post__sky{background-image:linear-gradient(#EDE3CB 1px, transparent 1px); background-size:100% 30px; -webkit-mask-image:none; mask-image:none; height:100%; opacity:.6}
+.lj-post--journal .lj-post__sky i{display:none}
+.lj-pz-journal{position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; padding:.6rem 1.8rem 0}
+.lj-pz-page{position:relative; padding:1rem 1.1rem 1.1rem; border-radius:6px; background:#fff; border:1px solid #E6DCC3; transform:rotate(calc(var(--r) / 4))}
+.lj-pz-page__art{width:46%; max-width:150px}
+.lj-pz-page__art .lj-dest{display:block; width:100%; height:auto}
+.lj-pz-stamp{position:absolute; right:14px; top:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; width:104px; height:104px; border-radius:50%; border:4px double var(--c); color:#001E62; transform:rotate(var(--r)); text-align:center; background:#fff}
+.lj-pz-stamp small{font-size:.5rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#1F5FA8}
+.lj-pz-stamp b{margin:.15rem .4rem; font:800 .74rem/1.15 var(--f-h)}
+.lj-pz-page h3{margin:.5rem 0 .3rem; font:800 1rem/1.25 var(--f-h); color:#001E62}
+.lj-pz-page p{margin:0; font-size:.82rem; line-height:1.5; color:#33415C}
+.lj-post--journal .lj-post__msg{background:#5A3E1B}
+
+/* exportación: sin giros sutiles que el motor de imagen dibuja con bordes dentados */
+.lj-post--export .lj-pz-tag, .lj-post--export .lj-pz-page{transform:none}
+
+@media (max-width:760px){
+  .lj-pz-suit{grid-template-columns:minmax(0,1fr); padding:.4rem 1.1rem 0}
+  .lj-pz-suit__art{max-width:160px}
+  .lj-pz-suit__tags{grid-template-columns:minmax(0,1fr)}
+  .lj-pz-board{margin:.4rem 1.1rem 0}
+  .lj-pz-board__head{display:none}
+  .lj-pz-board__row{grid-template-columns:minmax(0,1fr) 46px; gap:.6rem}
+  .lj-pz-board__row p{grid-column:1 / -1; grid-row:2}
+  .lj-pz-cork{grid-template-columns:minmax(0,1fr); margin:.4rem 1.1rem 0; border-width:6px}
+  .lj-pz-cork__strings{display:none}
+  .lj-pz-cork__center{grid-row:auto; grid-column:auto; order:-1; width:60%}
+  .lj-pz-note{grid-row:auto !important; grid-column:auto !important}
+  .lj-pz-plan{margin:.4rem 1.1rem 0}
+  .lj-pz-journal{grid-template-columns:minmax(0,1fr); padding:.4rem 1.1rem 0}
+  .lj-pz-stamp{width:84px; height:84px}
+}
