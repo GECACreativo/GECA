@@ -1,0 +1,62 @@
+/* Constructor › Participantes */
+.bp-loading{min-height:30vh}
+.bp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1rem}
+.bp-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-kpi b{font-family:var(--g-font);font-weight:800;font-size:1.5rem;line-height:1.1}
+.bp-kpi span{font-size:.78rem;color:var(--muted)}
+.bp-kpis--sm .bp-kpi{padding:.55rem .8rem}
+.bp-kpis--sm .bp-kpi b{font-size:1.2rem}
+.bp-warn{margin-bottom:1rem;border-color:#F2C46B;background:#FFFBF0}
+.bp-tabs{display:flex;gap:.35rem;border-bottom:1.5px solid var(--line);margin:0 0 1rem}
+.bp-tab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;padding:.6rem .9rem;font-family:var(--g-font);font-weight:700;font-size:.82rem;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.bp-tab em{font-style:normal;font-size:.7rem;background:var(--bg);border-radius:999px;padding:.1rem .45rem}
+.bp-tab.is-on{color:var(--g-ink);border-bottom-color:var(--g-orange)}
+.bp-tab:focus-visible{outline:2px solid var(--g-ink);outline-offset:2px}
+.bp-filters .pn-search{max-width:520px}
+.bp-count{font-size:.78rem;color:var(--muted);margin:.5rem 0 0}
+.bp-t td{vertical-align:top}
+.bp-t tr.is-off td{opacity:.62}
+.bp-sub{display:block;color:var(--muted);font-size:.75rem;margin-top:.15rem}
+.bp-dim{color:var(--muted)}
+.bp-none{color:var(--muted);padding:1.2rem;text-align:center}
+.bp-ced-miss{color:#9A5B00}
+.bp-ced-miss .lj-ic{color:#E08A00}
+.bp-q{display:inline-block;margin:0 .25rem .25rem 0;padding:.15rem .45rem;border-radius:6px;font-size:.7rem;font-weight:700;white-space:nowrap;border:1px solid var(--line);background:#fff}
+.bp-q.is-ok{background:#E9F6EF;border-color:#9BD3B5;color:#1E6B49}
+.bp-q.is-ko{background:#FBEAEC;border-color:#E3A6AD;color:#9A2F3A}
+.bp-q.is-mid{background:#E6F6FB;border-color:#9AD6EA;color:#0B6B88}
+.pn-t tr.is-static{cursor:default}
+.pn-t tr.is-static:hover{background:none}
+.bp-nowrap{white-space:nowrap}
+.bp-act{display:inline-block;padding:.15rem .5rem;border-radius:6px;font-size:.72rem;font-weight:700;background:var(--bg);white-space:nowrap}
+.bp-act--reiniciar_evaluacion,.bp-act--reiniciar_curso{background:#FFF1DC;color:#8A4B00}
+.bp-act--desactivar{background:#FBEAEC;color:#9A2F3A}
+.bp-act--crear,.bp-act--importar,.bp-act--activar{background:#E9F6EF;color:#1E6B49}
+.bd-modal__in.bp-modal--wide{width:min(860px,100%)}
+.bp-h3{font-family:var(--g-font);font-size:.9rem;margin:1.1rem 0 .5rem}
+.bp-quizzes{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.bp-quiz{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .8rem;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;background:#fff}
+.bp-quiz small{display:block;color:var(--muted);font-size:.76rem;margin-top:.1rem}
+.bp-quiz.is-ok{border-left-color:var(--s-aprobado)}
+.bp-quiz.is-ko{border-left-color:var(--s-no)}
+.bp-note{display:flex;gap:.4rem;align-items:flex-start;font-size:.82rem;color:#4b4544;margin:.6rem 0}
+.bp-lead{margin:0 0 .6rem}
+.bp-effects{margin:0 0 1rem;padding-left:1.2rem;font-size:.86rem;color:#3d3735;display:grid;gap:.3rem}
+.pn-btn.bp-danger{border-color:#B93A44;color:#9A2F3A}
+.pn-btn.pn-btn--dark.bp-danger{background:#9A2F3A;border-color:#9A2F3A;color:#fff}
+.pn-btn.pn-btn--dark.bp-danger .lj-ic{color:#fff}
+.bp-imp{display:grid;gap:.7rem}
+.bp-impt{max-height:42vh;overflow:auto}
+.bp-res{display:inline-block;padding:.12rem .45rem;border-radius:6px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.bp-res--nuevo{background:#E9F6EF;color:#1E6B49}
+.bp-res--actualizar{background:#E6F6FB;color:#0B6B88}
+.bp-res--sin_cambios{background:var(--bg);color:var(--muted)}
+.bp-res--error{background:#FBEAEC;color:#9A2F3A}
+@media (max-width:760px){
+  .bp-t thead{display:none}
+  .bp-t tr{display:grid;grid-template-columns:1fr;padding:.6rem 0;border-bottom:1px solid var(--hair)}
+  .bp-t td{border:0;padding:.2rem .75rem}
+  .bp-t td.num{text-align:left}
+  .bp-quiz{flex-direction:column;align-items:flex-start}
+}
+.bd-modal textarea,.bd-modal input{font:inherit}

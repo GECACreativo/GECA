@@ -26,6 +26,9 @@
   var SBY = {}; STATUS.forEach(function (s) { SBY[s.key] = s; });
   // estado detallado -> grupo del gráfico
   function bucket(c) { return c === 'en_curso_refuerzo_aprobado' ? 'en_curso' : (SBY[c] ? c : 'sin_iniciar'); }
+  // cédula completa (GECA y administración del cliente); si aún no está cifrada, solo los últimos 4 dígitos
+  function cedText(p) { return p.cedula ? esc(p.cedula) : '•••• ' + esc(p.cedula_last4 || ''); }
+  function cedExport(p) { return p.cedula || '****' + (p.cedula_last4 || ''); }
   function statusLabel(c) { return c === 'en_curso_refuerzo_aprobado' ? 'En curso · refuerzo aprobado' : (SBY[c] ? SBY[c].label : c); }
 
   var S = { sb: null, user: null, courses: [], slug: null, data: null, includeTest: false, loading: false,
@@ -137,7 +140,7 @@
         p.mod[m.id] = n >= m.lessons && m.lessons > 0 ? 'done' : (n > 0 ? 'part' : 'none');
       });
       p.q = p.quizzes || {};
-      p._search = norm([p.nombre, p.email, p.cedula_last4, p.cargo, p.area].join(' '));
+      p._search = norm([p.nombre, p.email, p.cedula || p.cedula_last4, p.cargo, p.area].join(' '));
     });
     d.areas = Array.from(new Set((d.participants || []).map(function (p) { return p.area; }).filter(Boolean))).sort();
     d.modTitle = {}; mods.forEach(function (m, i) { m.n = i + 1; d.modTitle[m.id] = 'Módulo ' + (i + 1) + ' · ' + m.title; });
@@ -245,7 +248,7 @@
       '<section class="pn-card" aria-labelledby="hMod"><h2 id="hMod">Avance por módulo</h2><p class="pn-sub">Participantes que completaron todas las actividades de cada módulo.</p>' + moduleChart(all) + '</section>' +
       '</div>' +
       '<section class="pn-card" aria-labelledby="hEv"><h2 id="hEv">Resultados por evaluación</h2><p class="pn-sub">Mejor puntaje de cada participante. "Sin aprobar tras 2 intentos" activa la ruta de refuerzo.</p>' + quizTable(all) + '</section>' +
-      '<section class="pn-card" aria-labelledby="hPart"><h2 id="hPart">Seguimiento individual</h2><p class="pn-sub">Toca una fila para ver el detalle. La cédula se muestra solo con sus últimos 4 dígitos.</p>' +
+      '<section class="pn-card" aria-labelledby="hPart"><h2 id="hPart">Seguimiento individual</h2><p class="pn-sub">Toca una fila para ver el detalle.</p>' +
       filtersBar(d) + '<div id="pnTable"></div></section>' +
       '</main>' + foot();
     app.innerHTML = html;
@@ -314,7 +317,7 @@
       '</tr></thead><tbody>' + rows.map(function (p) {
         return '<tr tabindex="0" data-id="' + p.id + '">' +
           '<td class="pn-name"><b>' + esc(p.nombre) + (p.es_prueba ? '<span class="pn-test">PRUEBA</span>' : '') + '</b><small>' + esc(p.email) + '</small></td>' +
-          '<td class="pn-mono">•••• ' + esc(p.cedula_last4 || '') + '</td>' +
+          '<td class="pn-mono">' + cedText(p) + '</td>' +
           '<td>' + esc(p.area || '—') + '</td><td>' + esc(p.cargo || '—') + '</td>' +
           '<td><div class="pn-prog"><i><span style="width:' + (p.progress_pct || 0) + '%"></span></i><b>' + (p.progress_pct || 0) + ' %</b></div></td>' +
           '<td><div class="pn-mods">' + d.modules.map(function (m, i) {
@@ -353,7 +356,7 @@
     el.innerHTML = '<aside class="pn-drawer__in" role="dialog" aria-modal="true" aria-labelledby="pnDrTitle">' +
       '<div class="pn-drawer__head"><div><h3 id="pnDrTitle">' + esc(p.nombre) + (p.es_prueba ? '<span class="pn-test">PRUEBA</span>' : '') + '</h3><p>' + esc([p.cargo, p.area].filter(Boolean).join(' · ') || '—') + '</p><p style="margin-top:.5rem">' + chip(p.compliance) + '</p></div>' +
       '<button class="pn-close" aria-label="Cerrar detalle">' + I('x') + '</button></div>' +
-      '<dl class="pn-dl"><dt>Correo</dt><dd>' + esc(p.email) + '</dd><dt>Cédula</dt><dd class="pn-mono">•••• ' + esc(p.cedula_last4 || '') + '</dd>' +
+      '<dl class="pn-dl"><dt>Correo</dt><dd>' + esc(p.email) + '</dd><dt>Cédula</dt><dd class="pn-mono">' + cedText(p) + '</dd>' +
       '<dt>Avance</dt><dd>' + (p.progress_pct || 0) + ' % · ' + (p.lessons_done || 0) + ' de ' + d.course.total_lessons + ' actividades</dd>' +
       '<dt>Primer ingreso</dt><dd>' + esc(fmtDate(p.first_login_at)) + '</dd><dt>Último ingreso</dt><dd>' + esc(fmtDate(p.last_login_at)) + '</dd>' +
       '<dt>Inició la ruta</dt><dd>' + esc(fmtDate(p.started_at)) + '</dd><dt>Última actividad</dt><dd>' + esc(fmtDate(p.last_activity_at)) + '</dd>' +
@@ -402,13 +405,13 @@
   /* ---------------- exportación (datos reales, filtro aplicado) ---------------- */
   function participantSheet(rows) {
     var d = S.data, isGeca = d.viewer.role === 'geca';
-    var head = ['Nombre', 'Correo', 'Cédula (últimos 4)', 'Cargo', 'Área', 'Estado de cumplimiento', 'Avance %', 'Actividades completadas']
+    var head = ['Nombre', 'Correo', 'Cédula', 'Cargo', 'Área', 'Estado de cumplimiento', 'Avance %', 'Actividades completadas']
       .concat(d.modules.map(function (m, i) { return 'Módulo ' + (i + 1); }))
       .concat([].concat.apply([], d.quizzes.map(function (q) { var t = q.reinforcement ? 'Refuerzo' : 'Eval. M' + (d.modules.filter(function (m) { return m.id === q.module_id; })[0] || {}).n; return [t + ' · mejor %', t + ' · intentos', t + ' · aprobada']; })))
       .concat(['Estado del refuerzo', 'Primer ingreso', 'Última actividad', 'Terminó la ruta'])
       .concat(isGeca && d.viewer.include_test ? ['Usuario de prueba'] : []);
     var body = rows.map(function (p) {
-      return [p.nombre, p.email, '****' + (p.cedula_last4 || ''), p.cargo || '', p.area || '', statusLabel(p.compliance), p.progress_pct || 0, p.lessons_done || 0]
+      return [p.nombre, p.email, cedExport(p), p.cargo || '', p.area || '', statusLabel(p.compliance), p.progress_pct || 0, p.lessons_done || 0]
         .concat(d.modules.map(function (m) { return { done: 'Completo', part: 'En curso', none: 'Pendiente' }[p.mod[m.id]]; }))
         .concat([].concat.apply([], d.quizzes.map(function (q) { var r = p.q[q.id]; return r && r.attempts ? [r.best || 0, r.attempts, r.passed ? 'Sí' : 'No'] : ['', 0, '']; })))
         .concat([p.reinforcement ? ({ aprobado: 'Aprobado', no_aprobado: 'No aprobado' }[p.reinforcement.status] || 'En curso') : '', fmtDate(p.first_login_at), fmtDate(p.last_activity_at), fmtDate(p.completed_at)])
@@ -447,8 +450,8 @@
       ['Estado de cumplimiento', 'Participantes', '%']
     ].concat(STATUS.map(function (s) { return [s.label, sm.counts[s.key], pct(sm.counts[s.key], sm.n) + ' %']; })), [46, 40, 10]);
     add('Participantes', [t.head].concat(t.body), t.head.map(function (h, i) { return i < 2 ? 30 : Math.max(12, Math.min(28, h.length + 2)); }));
-    var ev = [['Nombre', 'Correo', 'Cédula (últimos 4)', 'Evaluación', 'Intentos', 'Mejor puntaje %', 'Aprobada', 'Último intento']];
-    rows.forEach(function (p) { d.quizzes.forEach(function (q) { var r = p.q[q.id]; if (r && r.attempts) ev.push([p.nombre, p.email, '****' + (p.cedula_last4 || ''), q.title, r.attempts, r.best || 0, r.passed ? 'Sí' : 'No', fmtDate(r.last_at)]); }); });
+    var ev = [['Nombre', 'Correo', 'Cédula', 'Evaluación', 'Intentos', 'Mejor puntaje %', 'Aprobada', 'Último intento']];
+    rows.forEach(function (p) { d.quizzes.forEach(function (q) { var r = p.q[q.id]; if (r && r.attempts) ev.push([p.nombre, p.email, cedExport(p), q.title, r.attempts, r.best || 0, r.passed ? 'Sí' : 'No', fmtDate(r.last_at)]); }); });
     add('Evaluaciones', ev, [30, 30, 14, 44, 10, 14, 10, 22]);
     var mod = [['Módulo', 'Actividades', 'Completaron', 'En curso', 'Pendientes', '% completaron']];
     d.modules.forEach(function (m, i) {
