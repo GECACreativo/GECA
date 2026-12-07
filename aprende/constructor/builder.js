@@ -314,6 +314,8 @@
     tree.appendChild(el('p', { class: 'bd-tree__h', text: 'Complementos' }));
     tree.appendChild(item('Ruta de refuerzo', { t: 'reinf' }, 'book', '', c.reinforcement ? null : 'inactiva'));
     tree.appendChild(item('Notas internas', { t: 'notes' }, 'clipboard', '', (c.reviewNotes || []).length ? String(c.reviewNotes.length) : null));
+    tree.appendChild(el('p', { class: 'bd-tree__h', text: 'Personas' }));
+    tree.appendChild(item('Participantes', { t: 'people' }, 'user'));
     tree.appendChild(el('p', { class: 'bd-tree__h', text: 'Publicación' }));
     tree.appendChild(item('Revisión antes de publicar', { t: 'check' }, 'check', '', B.errors.length ? String(B.errors.length) : null));
     tree.appendChild(item('Ajustes del curso', { t: 'settings' }, 'lock'));
@@ -329,7 +331,7 @@
     pane.innerHTML = '';
     var s = B.sel, c = B.content, f = {
       meta: paneMeta, theme: paneTheme, badges: paneBadges, route: paneRoute, stage: paneStage, module: paneModule, lesson: paneLesson,
-      reinf: paneReinf, notes: paneNotes, check: paneCheck, settings: paneSettings, history: paneHistory }[s.t] || paneMeta;
+      reinf: paneReinf, notes: paneNotes, check: paneCheck, settings: paneSettings, history: paneHistory, people: panePeople }[s.t] || paneMeta;
     try { f(pane, c, s); } catch (e) { console.error(e); B.sel = { t: 'route' }; pane.appendChild(el('p', { text: 'No se encontró el elemento seleccionado.' })); }
   }
   function head(eyebrow, title, desc, actions) {
@@ -817,6 +819,12 @@
         field('Copias (CC) a la organización', cc, 'Uno por línea. Ej.: la persona responsable de SST.'),
         field('Destinatario de pruebas', test, 'Los correos de participantes de prueba solo llegan aquí, sin copia a la organización.')]),
       msg, btn]));
+  }
+
+  /* --- participantes (builder-people.js) --- */
+  function panePeople(p) {
+    if (!window.LJPeople) { p.appendChild(el('p', { text: 'No se pudo cargar la sección de participantes.' })); return; }
+    LJPeople.render(p, { slug: B.slug, rpc: rpc, el: el, I: I, esc: esc, fmt: fmt, toast: toast, modal: modal, field: field });
   }
 
   /* --- historial --- */

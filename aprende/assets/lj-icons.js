@@ -34,7 +34,11 @@
     logout: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
     refresh: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',
     book: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
-    construction: '<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9l-4 6M13 9l-4 6M19 9l-4 6M6 15v5M18 15v5"/>'
+    construction: '<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9l-4 6M13 9l-4 6M19 9l-4 6M6 15v5M18 15v5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    userPlus: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0"/><path d="M19 8v6M16 11h6"/>'
   };
   window.LJIcon = function (name, cls) {
     var body = P[name] || P.sparkle;
