@@ -1,13 +1,13 @@
 /* GECA Learning Journeys · Sonidos del viaje
  * Dos pistas musicales del curso:
- *  - musica-inicio.mp3: suena desde la pantalla de ingreso; al iniciar sesión continúa 7 s y se desvanece hasta parar.
+ *  - musica-inicio.mp3: suena desde la pantalla de ingreso; al iniciar sesión continúa 2 s y se desvanece hasta parar.
  *  - musica-destino.mp3: suena al cerrar cada destino, solo cuando la persona obtuvo su certificado.
  * Sonidos de aeropuerto (generados en el navegador): despegue del avión, campanita de cabina, aviso de abordaje
  * y tonos suaves de respuesta, en los momentos clave del viaje.
  * LJ.Sound.button()       -> interruptor general (música + efectos) para la barra del curso
  * LJ.Sound.musicButton()  -> interruptor solo de la música, en la carta de navegación
  * LJ.Sound.atLogin()      -> pantalla de ingreso: prepara la música de inicio
- * LJ.Sound.inSession()    -> sesión iniciada: la música de inicio sigue 7 s y se desvanece
+ * LJ.Sound.inSession()    -> sesión iniciada: la música de inicio sigue 2 s y se desvanece
  * LJ.Sound.celebrate() / endCelebrate() -> música del destino aprobado
  * LJ.Sound.plane(), ding(), announce(), duck(bool)
  * Los navegadores solo permiten sonar después de que la persona interactúa: si no deja arrancar sola, arranca con el primer toque.
@@ -25,8 +25,8 @@
   var T = {};               // pistas: { el, gain, timer }
   var introDone = false, inSess = false, outTimer = null, userTouched = false;
   try { introDone = sessionStorage.getItem(DONE) === '1'; } catch (e) {}
-  var HOLD = 7;             // segundos que sigue la música de inicio después de entrar
-  var FADE = 3.5;           // duración del desvanecimiento
+  var HOLD = 2;             // segundos que sigue la música de inicio después de entrar
+  var FADE = 2;             // duración del desvanecimiento
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function musicAllowed() { return on && musicOn && !document.hidden; }
 
@@ -102,7 +102,7 @@
     if (inSess) return; inSess = true;
     if (introDone) return;
     if (isPlaying('intro')) scheduleOut();
-    else startIntro();     // si aún no suena (sesión ya abierta), suena al primer toque y se despide a los 7 s
+    else startIntro();     // si aún no suena (sesión ya abierta), suena al primer toque y se despide a los 2 s
   }
 
   /* ---------- música del destino aprobado ---------- */
