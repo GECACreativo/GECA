@@ -25,7 +25,7 @@
   var T = {};               // pistas: { el, gain, timer }
   var introDone = false, inSess = false, outTimer = null, userTouched = false;
   try { introDone = sessionStorage.getItem(DONE) === '1'; } catch (e) {}
-  var HOLD = 2;             // segundos que sigue la música de inicio después de entrar
+  var HOLD = 0;             // segundos que sigue la música de inicio después de entrar
   var FADE = 2;             // duración del desvanecimiento
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function musicAllowed() { return on && musicOn && !document.hidden; }
