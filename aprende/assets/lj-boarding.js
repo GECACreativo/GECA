@@ -52,7 +52,9 @@
     var kp = bl.filter(function (b) { return b.type === 'keypoint'; })[0];
     var steps = bl.filter(function (b) { return b.type === 'steps'; })[0] || { items: [] };
     var key = 'lj-boarded-' + (o.courseId || 'curso');
-    var boarded = false; try { boarded = localStorage.getItem(key) === '1'; } catch (e) {}
+    // Si quien llama indica el estado (sala de embarque con avance guardado en el servidor), se usa solo ese;
+    // la marca del navegador solo aplica a la lección de bienvenida antigua.
+    var boarded = !!o.boarded; if (typeof o.boarded !== 'boolean') { try { boarded = localStorage.getItem(key) === '1'; } catch (e) {} }
     var items = steps.items || [];
 
     var board = (o.stages || []).map(function (s, k) {
@@ -76,12 +78,12 @@
           '<div class="lj-bpass__barcode" aria-hidden="true"></div></article>' +
         // check-in
         '<div class="lj-checkin"><p class="lj-checkin__eyebrow">Check-in</p><h3 class="lj-checkin__title">' + esc(steps.title || 'Así funciona este viaje') + '</h3>' +
-          '<p class="lj-checkin__hint">' + (boarded ? '¡Ya estás a bordo! Puedes repasar cada punto cuando quieras.' : 'Toca cada punto para hacer tu check-in antes de abordar.') + '</p>' +
+          '<p class="lj-checkin__hint">' + (boarded ? '¡Ya estás a bordo! Puedes repasar cada regla cuando quieras.' : esc(steps.hint || 'Toca cada punto para hacer tu check-in antes de abordar.')) + '</p>' +
           '<ol class="lj-checkin__list">' + items.map(function (it, k) {
             return '<li><button type="button" class="lj-checkin__item' + (boarded ? ' is-checked' : '') + '" aria-expanded="' + (boarded ? 'true' : 'false') + '"><span class="lj-checkin__n">' + (k + 1) + '</span><span class="lj-checkin__ic">' + I(it.icon || 'check') + '</span><span class="lj-checkin__txt"><b>' + esc(it.title) + '</b><span class="lj-checkin__more">' + esc(it.text) + '</span></span><span class="lj-checkin__ok">' + I('check') + '</span></button></li>';
           }).join('') + '</ol>' +
           '<div class="lj-checkin__foot"><span class="lj-checkin__count" aria-live="polite"></span><button type="button" class="lj-btn lj-btn--primary lj-checkin__go"' + (boarded ? ' hidden' : '') + '>¡Abordar! ' + I('arrowRight') + '</button></div>' +
-          '<p class="lj-checkin__after" aria-live="polite">' + (boarded ? '¡Despegamos! Toca <b>Continuar</b> para llegar a la primera parada.' : '') + '</p>' +
+          '<p class="lj-checkin__after" aria-live="polite">' + (boarded ? esc(o.after || lesson.after || '¡Despegamos! Toca Continuar para llegar a la primera parada.') : '') + '</p>' +
         '</div></div></section>');
 
     var btns = node.querySelectorAll('.lj-checkin__item'), go = node.querySelector('.lj-checkin__go'), count = node.querySelector('.lj-checkin__count');
@@ -106,8 +108,8 @@
       if (LJ.Sound) LJ.Sound.plane();
       setTimeout(function () {
         node.classList.remove('is-boarding'); node.classList.add('is-boarded');
-        try { localStorage.setItem(key, '1'); } catch (e) {}
-        node.querySelector('.lj-checkin__after').innerHTML = '¡Despegamos! Toca <b>Continuar</b> para llegar a la primera parada.';
+        if (typeof o.boarded !== 'boolean') { try { localStorage.setItem(key, '1'); } catch (e) {} }
+        node.querySelector('.lj-checkin__after').innerHTML = esc(o.after || lesson.after || '¡Despegamos! Toca Continuar para llegar a la primera parada.');
         go.hidden = true; count.textContent = '¡Check-in completo!';
         if (o.onBoard) o.onBoard();
       }, 2600);

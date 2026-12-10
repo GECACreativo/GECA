@@ -139,25 +139,72 @@
     var root = el('section', { class: 'lj-cards' });
     var head = el('div', { class: 'lj-block-head' });
     var grid = el('div', { class: 'lj-cards__grid' });
-    var detail = el('div', { class: 'lj-cards__detail', 'aria-live': 'polite' });
+    // El contenido de cada tarjeta se abre en un recuadro emergente encima de la tarjeta (no abajo, donde puede pasar inadvertido)
+    var detail = el('div', { class: 'lj-cards__detail lj-pop', role: 'dialog', 'aria-modal': 'false', tabindex: '-1', hidden: '' });
+    var activeBtn = null;
     function updHead() { head.innerHTML = '<p class="lj-hint">' + I('hand') + esc(b.instructions || 'Explora todas las tarjetas') + '</p>' + counter(opened.length, b.cards.length, 'exploradas'); }
+    function place(btn) {
+      var rw = root.clientWidth, pw = Math.min(rw, 520);
+      var left = Math.max(0, Math.min(rw - pw, btn.offsetLeft + btn.offsetWidth / 2 - pw / 2));
+      detail.style.width = pw + 'px'; detail.style.left = left + 'px';
+      detail.style.top = Math.max(0, btn.offsetTop + Math.min(28, btn.offsetHeight * 0.25)) + 'px';
+    }
+    // El recuadro debe quedar completo entre el encabezado fijo y la barra inferior (Anterior / Continuar):
+    // si es más alto que ese espacio, se desplaza por dentro; y la página se mueve para mostrarlo entero.
+    function bounds() {
+      var top = 8, bottom = window.innerHeight - 8;
+      var hd = document.querySelector('.lj-geca'); if (hd) { var hr = hd.getBoundingClientRect(); if (hr.bottom > 0) top = Math.max(top, hr.bottom + 10); }
+      var ft = document.querySelector('.lj-learn__foot'); if (ft && ft.offsetParent) { var fr = ft.getBoundingClientRect(); if (fr.top < window.innerHeight) bottom = Math.min(bottom, fr.top - 10); }
+      return { top: top, bottom: bottom };
+    }
+    function fit() {
+      var box = detail.querySelector('.lj-detail'); if (!box) return;
+      box.style.maxHeight = ''; box.style.overflowY = '';
+      var bd = bounds(), avail = Math.max(260, bd.bottom - bd.top);
+      if (box.offsetHeight > avail) { box.style.maxHeight = avail + 'px'; box.style.overflowY = 'auto'; }
+      var r = detail.getBoundingClientRect();
+      if (r.top < bd.top || r.bottom > bd.bottom) window.scrollBy({ top: r.top - bd.top, behavior: LJ.motionOk() ? 'smooth' : 'auto' });
+      // al final de la página no hay más desplazamiento posible: se recorta el recuadro para no tapar la barra inferior
+      setTimeout(function () {
+        if (detail.hidden) return;
+        var b2 = bounds(), r2 = detail.getBoundingClientRect();
+        if (r2.bottom > b2.bottom + 1) { box.style.maxHeight = Math.max(220, box.offsetHeight - (r2.bottom - b2.bottom)) + 'px'; box.style.overflowY = 'auto'; }
+      }, LJ.motionOk() ? 480 : 30);
+    }
+    function close(back) {
+      if (detail.hidden) return;
+      detail.hidden = true; root.classList.remove('has-pop');
+      grid.querySelectorAll('.lj-card').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      document.removeEventListener('pointerdown', outside, true);
+      if (back && activeBtn) activeBtn.focus();
+    }
+    function outside(e) { if (!detail.contains(e.target) && !(e.target.closest && e.target.closest('.lj-card'))) close(false); }
+    detail.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
     b.cards.forEach(function (c, i) {
-      var btn = el('button', { class: 'lj-card' + (opened.indexOf(i) > -1 ? ' is-seen' : ''), 'aria-pressed': 'false', style: '--i:' + i },
+      var btn = el('button', { class: 'lj-card' + (opened.indexOf(i) > -1 ? ' is-seen' : ''), 'aria-pressed': 'false', 'aria-haspopup': 'dialog', style: '--i:' + i },
         '<span class="lj-card__icon">' + I(c.icon) + '</span><span class="lj-card__title">' + esc(c.title) + '</span>' +
         (c.teaser ? '<span class="lj-card__teaser">' + esc(c.teaser) + '</span>' : '') +
         '<span class="lj-card__state">' + I('check') + '</span>');
       btn.addEventListener('click', function () {
+        if (activeBtn === btn && !detail.hidden) { close(true); return; }
         grid.querySelectorAll('.lj-card').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
-        btn.classList.add('is-active', 'is-seen'); btn.setAttribute('aria-pressed', 'true');
-        var html = '<div class="lj-detail"><div class="lj-detail__head">' + I(c.icon) + '<h3>' + esc(c.title) + '</h3></div><div class="lj-detail__grid">';
+        btn.classList.add('is-active', 'is-seen'); btn.setAttribute('aria-pressed', 'true'); activeBtn = btn;
+        var html = '<div class="lj-detail"><button type="button" class="lj-pop__x" aria-label="Cerrar">' + I('x') + '</button><div class="lj-detail__head">' + I(c.icon) + '<h3>' + esc(c.title) + '</h3></div><div class="lj-detail__grid">';
         c.sections.forEach(function (s, k) { html += '<div class="lj-detail__sec" style="--i:' + k + '"><p class="lj-detail__label">' + esc(s.label) + '</p><p>' + esc(s.text) + '</p></div>'; });
-        detail.innerHTML = html + '</div></div>';
+        detail.innerHTML = html + '</div>' + (opened.length + (opened.indexOf(i) === -1 ? 1 : 0) < b.cards.length ? '<p class="lj-pop__next">' + I('hand') + 'Cierra este recuadro y abre la siguiente tarjeta.</p>' : '') + '</div>';
+        detail.setAttribute('aria-label', c.title);
+        detail.querySelector('.lj-pop__x').addEventListener('click', function () { close(true); });
+        detail.hidden = false; root.classList.add('has-pop'); place(btn);
+        detail.classList.remove('is-in'); void detail.offsetWidth; detail.classList.add('is-in');
+        document.addEventListener('pointerdown', outside, true);
         if (opened.indexOf(i) === -1) { opened.push(i); ctx.save({ opened: opened }, opened.length >= b.cards.length); }
         updHead();
-        if (window.matchMedia('(max-width: 720px)').matches) detail.scrollIntoView({ behavior: LJ.motionOk() ? 'smooth' : 'auto', block: 'nearest' });
+        detail.focus({ preventScroll: true });
+        fit();
       });
       grid.appendChild(btn);
     });
+    window.addEventListener('resize', function () { if (!detail.hidden && activeBtn) { place(activeBtn); var box = detail.querySelector('.lj-detail'); if (box) { box.style.maxHeight = ''; var bd = bounds(); if (box.offsetHeight > bd.bottom - bd.top) { box.style.maxHeight = Math.max(260, bd.bottom - bd.top) + 'px'; box.style.overflowY = 'auto'; } } } });
     updHead();
     root.appendChild(head); root.appendChild(grid); root.appendChild(detail);
     return root;
@@ -214,6 +261,7 @@
   function seedOf(ctx) { var st = ctx.journey && ctx.journey.state; return (st && (st.startedAt || st.createdAt)) || ''; }
 
   LJB.register('scenarios', function (b, ctx) {
+    if (b.look === 'maleta' && b.tools && b.people) return maleta(b, ctx);
     var answers = (ctx.state && ctx.state.data && ctx.state.data.answers) || {};
     var root = el('section', { class: 'lj-scenarios' });
     var head = el('div', { class: 'lj-block-head' });
@@ -253,6 +301,85 @@
     updHead();
     return root;
   });
+
+  /* ---------------- Repaso "¿Qué llevas en la maleta?" (situaciones con look 'maleta') ----------------
+   * Dos personas conversan; cada una plantea una situación y la respuesta se saca de la maleta.
+   * Datos: tools [{label, icon}], people [{name, role}], items [{situation, who, options (= etiquetas de tools), correct, feedback}].
+   * Guarda el mismo estado que un bloque de situaciones: { answers: { i: k } }. */
+  function maleta(b, ctx) {
+    var answers = (ctx.state && ctx.state.data && ctx.state.data.answers) || {};
+    var n = b.items.length;
+    var root = el('section', { class: 'lj-maleta' });
+    var head = el('div', { class: 'lj-block-head' });
+    var cur = 0; while (cur < n - 1 && answers[cur] != null) cur++;
+    function count() { return Object.keys(answers).length; }
+    function updHead() { head.innerHTML = '<p class="lj-hint">' + I('hand') + esc(b.instructions || 'Escucha a cada persona y saca de la maleta lo que necesita') + '</p>' + counter(count(), n, 'respondidas'); }
+    function person(k) {
+      var shirt = k === 0 ? '#5BC2E7' : '#FFB23F', hair = k === 0 ? '#3B2A20' : '#1F1A17', skin = k === 0 ? '#F2C7A5' : '#C98E66';
+      var long = k === 0;
+      return '<svg viewBox="0 0 120 170" class="lj-maleta__p" aria-hidden="true">' +
+        (long ? '<path d="M30 52 Q28 20 60 18 Q92 20 90 52 Q92 86 78 92 L42 92 Q28 86 30 52Z" fill="' + hair + '"/>' : '') +
+        '<rect x="34" y="96" width="52" height="66" rx="22" fill="' + shirt + '" stroke="#001E62" stroke-width="3"/>' +
+        '<path d="M52 96 L60 110 L68 96" fill="none" stroke="#001E62" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<rect x="54" y="80" width="12" height="18" rx="5" fill="' + skin + '"/>' +
+        '<circle cx="60" cy="56" r="27" fill="' + skin + '" stroke="#001E62" stroke-width="3"/>' +
+        (long ? '<path d="M33 52 Q36 28 60 28 Q84 28 87 52 Q78 38 60 38 Q42 38 33 52Z" fill="' + hair + '"/>' : '<path d="M33 50 Q34 26 60 26 Q86 26 87 50 Q80 36 64 38 Q46 40 33 50Z" fill="' + hair + '"/>') +
+        '<circle cx="50" cy="58" r="3.2" fill="#001E62"/><circle cx="70" cy="58" r="3.2" fill="#001E62"/>' +
+        '<path d="M51 69 Q60 76 69 69" fill="none" stroke="#001E62" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<circle cx="44" cy="66" r="4" fill="#FF8C8C" opacity=".45"/><circle cx="76" cy="66" r="4" fill="#FF8C8C" opacity=".45"/></svg>';
+    }
+    var stage = el('div', { class: 'lj-maleta__stage' });
+    var scene = el('div', { class: 'lj-maleta__scene' });
+    var bag = el('div', { class: 'lj-maleta__bag', role: 'group', 'aria-label': 'Maleta: elige lo que necesita la persona' });
+    var fb = el('div', { class: 'lj-feedback', 'aria-live': 'polite' });
+    var nav = el('div', { class: 'lj-maleta__nav' });
+    stage.appendChild(scene); stage.appendChild(bag);
+    function draw() {
+      var it = b.items[cur], who = it.who === 1 ? 1 : 0, a = answers[cur], done = a != null;
+      var ppl = b.people;
+      scene.innerHTML = '<div class="lj-maleta__floor" aria-hidden="true"></div>' +
+        [0, 1].map(function (k) {
+          return '<figure class="lj-maleta__who' + (k === who ? ' is-talking' : '') + '">' + person(k) + '<figcaption><b>' + esc(ppl[k].name) + '</b>' + (ppl[k].role ? '<small>' + esc(ppl[k].role) + '</small>' : '') + '</figcaption></figure>';
+        }).join('') +
+        '<div class="lj-maleta__bubble is-' + (who ? 'right' : 'left') + '" role="status"><small>' + esc(ppl[who].name) + ' · ' + (cur + 1) + ' de ' + n + '</small><p>' + esc(it.situation) + '</p>' +
+          (done ? '<span class="lj-maleta__given' + (a === it.correct ? '' : ' is-ko') + '">' + I(b.tools[a] ? b.tools[a].icon : 'check') + esc(it.options[a]) + '</span>' : '<span class="lj-maleta__ask">' + I('hand') + 'Saca de la maleta lo que necesita</span>') + '</div>';
+      bag.innerHTML = '<div class="lj-maleta__lid" aria-hidden="true"><span>' + esc(b.bagLabel || 'Mi maleta') + '</span></div><div class="lj-maleta__items">' +
+        b.tools.map(function (t, k) {
+          var cls = done ? (k === it.correct ? ' is-correct' : (k === a ? ' is-wrong' : ' is-dim')) : '';
+          return '<button type="button" class="lj-maleta__tool' + cls + '" data-k="' + k + '"' + (done ? ' disabled' : '') + ' style="--i:' + k + '"><span class="lj-maleta__ic">' + I(t.icon) + '</span><span>' + esc(t.label) + '</span></button>';
+        }).join('') + '</div>';
+      [].forEach.call(bag.querySelectorAll('.lj-maleta__tool'), function (btn) {
+        btn.addEventListener('click', function () {
+          var k = +btn.getAttribute('data-k');
+          answers[cur] = k;
+          ctx.save({ answers: answers }, count() >= n);
+          if (k === it.correct) LJ.sparkle(btn);
+          btn.classList.add('is-flying');
+          setTimeout(function () { draw(); var nx = nav.querySelector('.lj-maleta__next'); if (nx) nx.focus(); }, LJ.motionOk() ? 380 : 0);
+          updHead();
+        });
+      });
+      if (done) {
+        var ok = a === it.correct;
+        fb.className = 'lj-feedback show ' + (ok ? 'ok' : 'ko');
+        fb.innerHTML = I(ok ? 'check' : 'info') + '<div><strong>' + esc(LJB.lead(ok, ctx, ok ? '¡Eso es!' : 'Esa no era.')) + '</strong> ' +
+          (ok ? '' : 'Lo que necesitaba era <b>' + esc(it.options[it.correct]) + '</b>. ') + esc(it.feedback) + '</div>';
+      } else { fb.className = 'lj-feedback'; fb.innerHTML = ''; }
+      var dots = b.items.map(function (x, k) {
+        var st = answers[k] == null ? '' : (answers[k] === x.correct ? ' is-ok' : ' is-ko');
+        var can = k === 0 || answers[k] != null || answers[k - 1] != null;
+        return '<button type="button" class="lj-maleta__dot' + st + (k === cur ? ' is-cur' : '') + '" data-k="' + k + '"' + (can ? '' : ' disabled') + ' aria-label="Pregunta ' + (k + 1) + '"></button>';
+      }).join('');
+      var next = done && cur < n - 1 ? '<button type="button" class="lj-btn lj-btn--primary lj-maleta__next">Siguiente pregunta ' + I('arrowRight') + '</button>' : '';
+      var end = count() >= n ? '<p class="lj-maleta__end">' + I('check') + '¡Maleta lista! ' + esc(b.outro || 'Ya sabes qué llevar en cada situación.') + '</p>' : '';
+      nav.innerHTML = '<div class="lj-maleta__dots">' + dots + '</div>' + next + end;
+      [].forEach.call(nav.querySelectorAll('.lj-maleta__dot'), function (d) { d.addEventListener('click', function () { cur = +d.getAttribute('data-k'); draw(); }); });
+      var nb = nav.querySelector('.lj-maleta__next'); if (nb) nb.addEventListener('click', function () { cur++; draw(); scene.scrollIntoView({ behavior: LJ.motionOk() ? 'smooth' : 'auto', block: 'nearest' }); });
+    }
+    updHead(); draw();
+    root.appendChild(head); root.appendChild(stage); root.appendChild(fb); root.appendChild(nav);
+    return root;
+  }
 
   /* ---------------- Clasificación (asociación) ---------------- */
   LJB.register('classify', function (b, ctx) {
@@ -332,6 +459,9 @@
     var stage = el('div', { class: 'lj-office__stage' });
     var panel = el('div', { class: 'lj-office__panel', 'aria-live': 'polite' });
     var cur = 0;
+    var T = Object.assign({ hint: 'Encuentra todos los peligros de la oficina', unit: 'peligros', kinds: 'Riesgos identificados', spot: 'Posible peligro',
+      idle: 'Toca los puntos <b>?</b> para revisar cada posible peligro de este espacio.', tip: 'Cómo prevenirlo', tabs: 'Espacios de la oficina' }, b.labels || {});
+    tabs.setAttribute('aria-label', T.tabs);
     function spaceDone(s) { return s.hazards.filter(function (h) { return found.indexOf(h.id) > -1; }).length; }
     function riskList() {
       var seen = {}; b.spaces.forEach(function (s) { s.hazards.forEach(function (h) { if (found.indexOf(h.id) > -1) seen[h.risk] = 1; }); });
@@ -339,9 +469,9 @@
     }
     function updHead() {
       var seen = riskList(), keys = Object.keys(b.risks);
-      head.innerHTML = '<p class="lj-hint">' + I('search') + 'Encuentra todos los peligros de la oficina</p><div class="lj-office__meta">' +
-        '<span class="lj-counter' + (found.length >= total ? ' is-done' : '') + '">' + (found.length >= total ? I('check') : '') + found.length + ' / ' + total + ' peligros</span>' +
-        '<span class="lj-office__risks" aria-label="Riesgos identificados">' + keys.map(function (k) { return '<i class="' + (seen[k] ? 'is-on' : '') + '" title="' + esc(b.risks[k].name) + '">' + I(b.risks[k].icon) + '</i>'; }).join('') + '</span></div>';
+      head.innerHTML = '<p class="lj-hint">' + I('search') + esc(T.hint) + '</p><div class="lj-office__meta">' +
+        '<span class="lj-counter' + (found.length >= total ? ' is-done' : '') + '">' + (found.length >= total ? I('check') : '') + found.length + ' / ' + total + ' ' + esc(T.unit) + '</span>' +
+        '<span class="lj-office__risks" aria-label="' + esc(T.kinds) + '">' + keys.map(function (k) { return '<i class="' + (seen[k] ? 'is-on' : '') + '" title="' + esc(b.risks[k].name) + '">' + I(b.risks[k].icon) + '</i>'; }).join('') + '</span></div>';
     }
     function renderTabs() {
       tabs.innerHTML = '';
@@ -352,20 +482,20 @@
         tabs.appendChild(t);
       });
     }
-    function idle() { return '<p class="lj-muted">' + I('hand') + ' Toca los puntos <b>?</b> para revisar cada posible peligro de este espacio.</p>'; }
+    function idle() { return '<p class="lj-muted">' + I('hand') + ' ' + T.idle + '</p>'; }
     function renderStage() {
       var s = b.spaces[cur];
       stage.innerHTML = LJ.scene(s.scene);
       s.hazards.forEach(function (h, k) {
         var on = found.indexOf(h.id) > -1;
-        var btn = el('button', { class: 'lj-hotspot' + (on ? ' is-found' : ''), style: 'left:' + h.x + '%;top:' + h.y + '%;--i:' + k, 'aria-label': on ? esc(h.label) : 'Posible peligro ' + (k + 1) + ' en ' + esc(s.label) },
+        var btn = el('button', { class: 'lj-hotspot' + (on ? ' is-found' : ''), style: 'left:' + h.x + '%;top:' + h.y + '%;--i:' + k, 'aria-label': on ? esc(h.label) : T.spot + ' ' + (k + 1) + ' en ' + esc(s.label) },
           on ? I('check') : '<b>?</b>');
         btn.addEventListener('click', function () {
           stage.querySelectorAll('.lj-hotspot').forEach(function (x) { x.classList.remove('is-active'); });
           btn.classList.add('is-active');
           var r = b.risks[h.risk];
           panel.innerHTML = '<div class="lj-detail lj-hazard"><div class="lj-detail__head">' + I(r.icon) + '<div><p class="lj-eyebrow">' + esc(r.name) + '</p><h3>' + esc(h.label) + '</h3></div></div>' +
-            '<p>' + esc(h.text) + '</p><div class="lj-hazard__tip">' + I('shield') + '<div><p class="lj-detail__label">Cómo prevenirlo</p><p>' + esc(h.prevent) + '</p></div></div></div>';
+            '<p>' + esc(h.text) + '</p><div class="lj-hazard__tip">' + I('shield') + '<div><p class="lj-detail__label">' + esc(T.tip) + '</p><p>' + esc(h.prevent) + '</p></div></div></div>';
           if (found.indexOf(h.id) === -1) {
             found.push(h.id); btn.classList.add('is-found'); btn.innerHTML = I('check'); btn.setAttribute('aria-label', h.label); LJB.lead(true, ctx, '');
             LJ.sparkle(btn);
@@ -378,6 +508,7 @@
       });
     }
     updHead(); renderTabs(); renderStage(); panel.innerHTML = idle();
+    if (b.spaces.length === 1) root.classList.add('is-single');
     var body = el('div', { class: 'lj-office__body' }); body.appendChild(stage); body.appendChild(panel);
     root.appendChild(head); root.appendChild(tabs); root.appendChild(body);
     return root;

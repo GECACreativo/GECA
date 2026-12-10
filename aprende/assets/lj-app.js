@@ -40,6 +40,10 @@
   };
   function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
   function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  // Sala de embarque: bienvenida y reglas del juego de la ruta, antes del primer destino (course.narrative.boarding)
+  function boardingOn() { return !!(NAR() && NAR().boarding && LJ.Boarding); }
+  function isBoarded() { return !boardingOn() || !!(J.getBlock('embarque/check-in') || {}).done || J.progress().done > 0; }
+  function startHash() { return isBoarded() ? '#/leccion/' + J.nextLesson().ref.id : '#/embarque'; }
   function certOn() { return !!(NAR() && LJ.Cert && LJ.Cert.enabled(J)); }
   function certOpts() { return { name: (session && session.name) || '' }; }
   function certFor(key) { return certOn() ? LJ.Cert.list(J).filter(function (x) { return x.key === key; })[0] : null; }
@@ -362,7 +366,7 @@
       '<section class="lj-trip__plan lj-rise" style="--d:.1s"><div class="lj-row"><h2 class="lj-h2">Tu plan de vuelo</h2><span class="lj-muted">' + I('target') + esc(c.objective) + '</span></div>' +
       destinationCards() + '</section></main>' + gecaFoot();
     bindShell();
-    document.getElementById('ljStart').onclick = function () { J.touch(); go('#/leccion/' + J.nextLesson().ref.id); };
+    document.getElementById('ljStart').onclick = function () { J.touch(); go(startHash()); };
   }
   function destinationCards() {
     var stages = J.idx.stages;
@@ -542,7 +546,7 @@
       (NAR() ? challengeLog(quizzes) : '<div class="lj-card-s lj-rise" style="--d:.2s"><h2 class="lj-h3">Evaluaciones</h2><ul class="lj-qlist">' + qhtml + '</ul></div>') +
       '</section></main>' + gecaFoot();
     bindShell();
-    document.getElementById('ljContinue').onclick = function () { go('#/leccion/' + (allDone ? J.idx.lessons[0].ref.id : next.ref.id)); };
+    document.getElementById('ljContinue').onclick = function () { go(allDone ? '#/leccion/' + J.idx.lessons[0].ref.id : startHash()); };
     layoutMap();
     window.onresize = layoutMap;
     function stat(cls, visual, label, value, i) { return '<div class="lj-stat ' + cls + ' lj-rise" style="--d:' + (0.08 + i * 0.04) + 's">' + visual + '<div><p class="lj-stat__label">' + label + '</p><p class="lj-stat__value">' + value + '</p></div></div>'; }
@@ -655,6 +659,11 @@
   function tripTimeline(currentId) {
     var cur = J.idx.byId[currentId], p = J.progress();
     var html = '<nav class="lj-ts" aria-label="Mapa del recorrido"><div class="lj-ts__sum"><span>' + p.done + ' de ' + p.total + ' actividades</span><i style="--w:' + (p.total ? Math.round(p.done * 100 / p.total) : 0) + '%"></i></div><ol class="lj-ts__stages">';
+    if (boardingOn()) {
+      var bd = isBoarded(), bHere = currentId === 'embarque';
+      html += '<li class="lj-ts__stage lj-ts__board ' + (bd ? 'is-done' : 'is-current') + (bHere ? ' is-here' : '') + '"><a class="lj-ts__head" href="#/embarque"' + (bHere ? ' aria-current="step"' : '') + '><span class="lj-ts__dot">' + (bd ? I('check') : I('flag')) + '</span>' +
+        '<span class="lj-ts__txt"><b>Antes de despegar</b><strong>' + esc(NAR().boarding.nick || 'Sala de embarque') + '</strong><small>' + esc(NAR().boarding.sub || 'Bienvenida y reglas del juego') + '</small></span></a></li>';
+    }
     J.idx.stages.forEach(function (s) {
       var sp = J.stageProgress(s), sn = stageNar(s.ref);
       var sDone = !sp.comingSoon && sp.total && sp.done === sp.total;
@@ -923,6 +932,40 @@
     bindShell();
   }
 
+  /* ---------- sala de embarque (antes del primer destino) ---------- */
+  function viewBoarding() {
+    var bd = NAR().boarding, s1 = J.idx.stages[0].ref;
+    document.title = (bd.nick || 'Sala de embarque') + ' · ' + J.course.shortTitle;
+    app.innerHTML = header() +
+      '<div class="lj-learn lj-learn--board" style="--c:' + s1.color + ';--sink:' + s1.ink + '">' +
+      '<aside class="lj-learn__side lj-learn__side--trip" id="ljSide"><div class="lj-learn__sidehead"><p class="lj-h3">Mi ruta</p><button class="lj-icon-btn" id="ljCloseSide" aria-label="Cerrar mapa">' + I('x') + '</button></div>' + tripTimeline('embarque') + '</aside>' +
+      '<main class="lj-learn__main" id="ljMain" tabindex="-1">' +
+      '<div class="lj-crumbs"><button class="lj-chipbtn" id="ljOpenSide">' + I('map') + '<span>Mi ruta</span></button><span class="lj-crumbs__stage">Antes de despegar</span><span>' + I('arrowRight') + '</span><span>' + esc(bd.nick || 'Sala de embarque') + '</span></div>' +
+      '<h1 class="lj-h1 lj-lesson-title">' + esc(bd.title) + '</h1>' +
+      '<div class="lj-blocks" id="ljBlocks"></div>' +
+      '<footer class="lj-learn__foot"><div><a class="lj-btn lj-btn--ghost" href="#/inicio">' + I('map') + '<span>Mi recorrido</span></a></div>' +
+      '<p class="lj-req" id="ljReq" aria-live="polite"></p>' +
+      '<button class="lj-btn lj-btn--primary" id="ljNext"></button></footer>' +
+      '</main></div>';
+    bindShell();
+    document.getElementById('ljOpenSide').onclick = function () { document.body.classList.add('lj-side-open'); document.getElementById('ljCloseSide').focus(); };
+    document.getElementById('ljCloseSide').onclick = function () { document.body.classList.remove('lj-side-open'); };
+    document.body.classList.remove('lj-side-open'); window.scrollTo(0, 0);
+    var nStages = J.idx.stages.map(function (st, k) { var sp = J.stageProgress(st); return { code: 'D0' + (k + 1), nick: stageNar(st.ref).nick || st.ref.title, color: st.ref.color, state: sp.total && sp.done === sp.total ? 'done' : ((sp.done || k === 0) ? 'current' : 'todo') }; });
+    var btn = document.getElementById('ljNext'), req = document.getElementById('ljReq');
+    function foot() {
+      var ok = isBoarded();
+      btn.disabled = !ok;
+      btn.innerHTML = '<span>' + esc(bd.go || 'Despegar al primer destino') + '</span>' + I('arrowRight');
+      req.innerHTML = ok ? '' : I('info') + '<span>Revisa las reglas del juego y toca <b>¡Abordar!</b> para continuar.</span>';
+    }
+    var node = LJ.Boarding.render(bd, { name: (session && session.name) || firstName(), flight: J.course.shortTitle, stages: nStages, escalas: J.idx.modules.length, courseId: J.course.id,
+      boarded: isBoarded(), onBoard: function () { J.setBlock('embarque/check-in', { done: true, data: { at: new Date().toISOString() } }); foot(); } });
+    node.classList.add('lj-rise'); document.getElementById('ljBlocks').appendChild(node);
+    btn.onclick = function () { if (!isBoarded()) return; J.touch(); go('#/leccion/' + J.nextLesson().ref.id); };
+    foot();
+  }
+
   /* ---------- enrutador ---------- */
   function render() {
     var hash = location.hash || '#/';
@@ -932,6 +975,7 @@
     var m;
     if (hash === '#/' || hash === '#/inicio') viewDashboard();
     else if (hash === '#/bienvenida') viewWelcome();
+    else if (hash === '#/embarque' && boardingOn()) viewBoarding();
     else if (hash === '#/logros') viewAchievements();
     else if (hash === '#/refuerzo') viewReinforcement();
     else if (hash === '#/proximamente') viewSoon();

@@ -656,3 +656,23 @@ a{color:inherit}
 .lj-tries__i.is-free{border-style:dashed;opacity:.75}
 .lj-quiz__result .lj-quiz__actions{margin-top:.9rem}
 @media (max-width:600px){.lj-quiz__res-top{flex-direction:column;text-align:center}.lj-tries__i{min-width:88px;padding:.45rem .55rem}}
+/* ---- Tarjetas: detalle en recuadro emergente sobre la tarjeta ---- */
+.lj-cards{position:relative}
+.lj-cards__detail.lj-pop{position:absolute;z-index:30;margin:0;outline:none}
+.lj-cards__detail.lj-pop[hidden]{display:none}
+.lj-pop .lj-detail{position:relative;box-shadow:0 24px 60px -18px rgba(0,30,98,.45),0 0 0 3px var(--t-accent,#5BC2E7);padding-top:1.6rem}
+.lj-pop.is-in .lj-detail{animation:lj-pop-in .28s var(--ease) both}
+@keyframes lj-pop-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.lj-pop__x{position:absolute;top:.6rem;right:.6rem;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--t-accent-soft,#E3F4FB);color:var(--t-primary);cursor:pointer}
+.lj-pop__x:hover{background:var(--t-accent,#5BC2E7)}
+.lj-pop__x:focus-visible{outline:2px solid var(--t-primary);outline-offset:2px}
+.lj-pop .lj-detail__head{padding-right:2.6rem}
+.lj-pop .lj-detail__grid{grid-template-columns:1fr}
+.lj-pop__next{display:flex;align-items:center;gap:.4rem;margin:.9rem 0 0;font-size:.8rem;color:var(--t-muted,#5B6888)}
+.lj-pop__next .lj-ic{width:16px;height:16px}
+.lj-cards.has-pop .lj-card:not(.is-active){opacity:.55}
+@media (max-width:720px){.lj-pop .lj-detail{padding:1.4rem 1.1rem 1.1rem}}
+/* oficina interactiva con un solo espacio: sin pestañas */
+.lj-office.is-single .lj-office__tabs{display:none}
+/* el bloque con un recuadro emergente abierto queda por encima de los bloques siguientes (las animaciones de entrada crean capas propias) */
+.lj-block:has(.lj-pop:not([hidden])){position:relative;z-index:25}

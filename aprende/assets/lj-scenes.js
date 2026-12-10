@@ -98,6 +98,43 @@
         // taxi con pasajero sin cinturón
         '<path d="M14 214 L22 190 Q26 182 36 182 L84 182 Q94 182 98 190 L106 214 Z" ' + F(hi) + ' ' + S + '/><circle cx="34" cy="216" r="9" ' + F(pri) + '/><circle cx="88" cy="216" r="9" ' + F(pri) + '/>' +
         '<rect x="40" y="188" width="44" height="14" rx="3" ' + F(soft) + '/><circle cx="62" cy="194" r="5" ' + F(w) + ' ' + S + ' stroke-width="1.6"/>';
+    },
+    // Oficina donde se incumplen todas las políticas (actividad "encuentra los errores")
+    politicas: function () {
+      var zebra = ''; for (var i = 0; i < 5; i++) zebra += '<rect x="' + (300 + i * 16) + '" y="94" width="9" height="16" ' + F('#fff') + '/>';
+      return '<rect x="0" y="0" width="400" height="250" ' + F('#F5F8FA') + '/><rect x="0" y="204" width="400" height="46" ' + F(grey) + '/>' +
+        // ventana a la calle: persona cruzando mientras mira el celular
+        '<rect x="282" y="16" width="106" height="104" rx="6" ' + F('#DDF1FA') + ' ' + S + '/><rect x="284" y="84" width="102" height="34" ' + F('#9AA3AD') + '/>' + zebra +
+        '<rect x="300" y="30" width="22" height="54" ' + F(w) + ' stroke="var(--t-primary)" stroke-width="1.4"/><rect x="350" y="40" width="28" height="44" ' + F(w) + ' stroke="var(--t-primary)" stroke-width="1.4"/>' +
+        '<circle cx="334" cy="72" r="6" ' + F(w) + ' ' + S + ' stroke-width="1.8"/><path d="M334 78 L334 96 M334 96 L328 108 M334 96 L341 108 M334 84 L344 80" fill="none" stroke="' + hi + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="343" y="74" width="6" height="9" rx="1.5" ' + F(pri) + '/><path d="M354 92 h22 l-5 -5 M376 92 l-5 5" fill="none" stroke="#D93A43" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<line x1="335" y1="16" x2="335" y2="120" ' + S + ' stroke-width="1.6"/>' +
+        // reloj de pared a las 9:00 p. m. con luna
+        '<circle cx="232" cy="40" r="20" ' + F(w) + ' ' + S + '/><path d="M232 40 L232 26 M232 40 L222 40" ' + S + ' stroke-width="3"/><circle cx="232" cy="40" r="2.5" ' + F(pri) + '/>' +
+        '<path d="M262 22 a10 10 0 1 0 10 14 a8 8 0 1 1 -10 -14z" ' + F(hi) + ' ' + S + ' stroke-width="1.8"/>' +
+        // escritorio derecho: portátil lleno de mensajes laborales a deshora
+        '<rect x="176" y="150" width="140" height="10" rx="3" ' + F(w) + ' ' + S + '/><line x1="188" y1="160" x2="188" y2="206" ' + S + '/><line x1="304" y1="160" x2="304" y2="206" ' + S + '/>' +
+        '<path d="M218 150 L226 112 L282 112 L276 150 Z" ' + F(w) + ' ' + S + '/><rect x="210" y="148" width="76" height="4" ' + F(pri) + '/>' +
+        '<rect x="232" y="118" width="34" height="9" rx="4" ' + F(acc) + '/><rect x="238" y="131" width="30" height="9" rx="4" ' + F(acc) + '/>' +
+        '<circle cx="280" cy="112" r="9" ' + F('#D93A43') + '/><text x="280" y="116" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">9</text>' +
+        '<path d="M232 84 q-2 -14 16 -15 q18 -1 18 11 q0 11 -16 11 l-8 7 l1 -8 q-10 -1 -11 -6z" ' + F(w) + ' ' + S + ' stroke-width="1.8"/><text x="249" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="var(--t-primary)">¡Ya!</text>' +
+        // escritorio izquierdo: persona con cerveza y cigarrillo
+        '<rect x="14" y="146" width="108" height="10" rx="3" ' + F(w) + ' ' + S + '/><line x1="24" y1="156" x2="24" y2="206" ' + S + '/><line x1="112" y1="156" x2="112" y2="206" ' + S + '/>' +
+        person(52, 104, { shirt: acc2 }) + '<path d="M58 132 L84 140" ' + S + ' stroke-width="4"/>' +
+        '<path d="M86 116 h10 v6 q4 2 4 8 v14 h-18 v-14 q0 -6 4 -8z" ' + F('#C98A2B') + ' ' + S + ' stroke-width="1.8"/><rect x="83" y="128" width="16" height="7" ' + F('#F5E2B8') + '/>' +
+        '<path d="M40 112 l14 -3" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M40 112 l14 -3" ' + S + ' stroke-width="1.2"/><circle cx="39" cy="112" r="2" ' + F('#FF6F73') + '/>' +
+        '<path d="M37 106 q-6 -8 0 -14 q6 -6 0 -14" fill="none" stroke="#9AA3AD" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>' +
+        // al centro: alguien grita y se burla de un compañero
+        person(150, 96, { shirt: hi }) + '<path d="M156 118 L176 104" ' + S + ' stroke-width="4"/>' +
+        person(194, 106, { shirt: soft, hunch: true }) +
+        '<path d="M132 60 q-4 -16 14 -18 q20 -2 22 12 q2 12 -14 12 l-10 8 l2 -8 q-12 -2 -14 -6z" ' + F(w) + ' stroke="#D93A43" stroke-width="2.2"/>' +
+        '<text x="150" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#D93A43">#@!</text>' +
+        '<path d="M206 84 l6 -6 M212 90 l8 -3" stroke="#5BC2E7" stroke-width="2.2" stroke-linecap="round"/>' +
+        // piso: cable suelto en el paso, sin reportar
+        '<rect x="372" y="176" width="14" height="20" rx="3" ' + F(w) + ' ' + S + ' stroke-width="1.6"/>' +
+        '<path d="M372 188 C 330 196 320 226 270 222 S 190 236 150 222 S 110 230 96 238" fill="none" stroke="var(--t-primary)" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M92 232 l-6 -4 M92 238 l-8 2 M96 243 l-4 6" stroke="' + hi + '" stroke-width="2.6" stroke-linecap="round"/>' +
+        '';
     }
   };
   window.LJ = window.LJ || {};

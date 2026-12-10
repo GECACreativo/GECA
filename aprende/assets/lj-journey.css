@@ -463,3 +463,9 @@ a.lj-fmap__pin:hover .lj-fmap__marker{transform:rotate(-45deg) translate(3px,-3p
 .lj-pass__cert:focus-visible{outline:2px solid #FFB000; outline-offset:2px}
 .lj-cert-note{display:flex; gap:.4rem; align-items:flex-start; justify-content:center; font-size:.85rem}
 .lj-certsec{margin-bottom:2rem}
+
+/* sala de embarque en la línea de tiempo */
+.lj-ts__board .lj-ts__head{text-decoration:none; color:inherit}
+.lj-ts__board .lj-ts__dot{background:#FFD23F; color:#001E62}
+.lj-ts__board.is-here .lj-ts__head{background:rgba(255,255,255,.12)}
+.lj-ts__board .lj-ts__head:focus-visible{outline:2px solid #FFD23F; outline-offset:2px}
