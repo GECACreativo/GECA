@@ -571,7 +571,7 @@
     var r = J.state.reinforcement; if (!r) return '';
     var msg = r.status === 'aprobado' ? '¡Aprobaste la ruta de refuerzo! Tu estado es <b>Aprobado por refuerzo</b>.'
       : r.status === 'no_aprobado' ? 'No alcanzaste el criterio en la evaluación de refuerzo. Tu estado quedó como <b>No aprobado</b>.'
-      : 'Tienes una ruta de refuerzo activa: repasa la guía con todos los contenidos y presenta la evaluación integral (85 %, 2 intentos).';
+      : 'Tienes una ruta de refuerzo activa: repasa la guía con todos los contenidos y presenta la evaluación integral (80 %, 2 intentos).';
     var open = r.status !== 'aprobado' && r.status !== 'no_aprobado';
     return '<section class="lj-reinf-card lj-rise is-' + r.status + '"><span class="lj-reinf-card__icon">' + I(r.status === 'aprobado' ? 'award' : 'book') + '</span>' +
       '<div><p class="lj-eyebrow">Ruta de refuerzo</p><p class="lj-reinf-card__msg">' + msg + '</p></div>' +

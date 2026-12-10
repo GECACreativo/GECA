@@ -244,7 +244,7 @@
 
     html += kpis(sm) +
       '<div class="pn-grid2">' +
-      '<section class="pn-card" aria-labelledby="hCum"><h2 id="hCum">Estado de cumplimiento</h2><p class="pn-sub">Aprobación con 85 % y máximo 2 intentos por evaluación. Toca un estado para filtrar la tabla.</p>' + stackChart(sm) + '</section>' +
+      '<section class="pn-card" aria-labelledby="hCum"><h2 id="hCum">Estado de cumplimiento</h2><p class="pn-sub">Aprobación con 80 % y máximo 2 intentos por evaluación. Toca un estado para filtrar la tabla.</p>' + stackChart(sm) + '</section>' +
       '<section class="pn-card" aria-labelledby="hMod"><h2 id="hMod">Avance por módulo</h2><p class="pn-sub">Participantes que completaron todas las actividades de cada módulo.</p>' + moduleChart(all) + '</section>' +
       '</div>' +
       '<section class="pn-card" aria-labelledby="hEv"><h2 id="hEv">Resultados por evaluación</h2><p class="pn-sub">Mejor puntaje de cada participante. "Sin aprobar tras 2 intentos" activa la ruta de refuerzo.</p>' + quizTable(all) + '</section>' +
