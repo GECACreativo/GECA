@@ -106,7 +106,7 @@
           { k: 'passingScore', label: 'Puntaje mínimo (%)', type: 'int', min: 1, max: 100 }, { k: 'maxAttempts', label: 'Intentos', type: 'int', min: 1, max: 10 }] },
         { k: 'source', label: 'Fuente (nota interna)', type: 'text', help: 'No la ve el participante.' },
         { k: 'questions', label: 'Preguntas', type: 'list', item: 'Pregunta', title: 'prompt', fields: question }],
-      template: function () { return { type: 'quiz', required: true, title: 'Evaluación', settings: { passingScore: 85, maxAttempts: 2 }, questions: [{ prompt: 'Pregunta', options: ['Opción A', 'Opción B', 'Opción C'], correct: 0, feedback: '' }] }; } }
+      template: function () { return { type: 'quiz', required: true, title: 'Evaluación', settings: { passingScore: 80, maxAttempts: 2 }, questions: [{ prompt: 'Pregunta', options: ['Opción A', 'Opción B', 'Opción C'], correct: 0, feedback: '' }] }; } }
   };
 
   var COURSE = {
@@ -156,7 +156,7 @@
   function reinforcementTemplate() {
     var g = BLOCKS.guide.template(); g.id = 'guia-refuerzo';
     var q = BLOCKS.quiz.template(); q.id = 'quiz-refuerzo'; q.reinforcement = true; q.title = 'Evaluación integral de refuerzo';
-    return { id: 'refuerzo', title: 'Ruta de refuerzo', intro: 'Esta ruta te ayuda a fortalecer los conocimientos de toda la ruta.', criteria: 'Para aprobar el refuerzo necesitas el 85 % de respuestas correctas. Tienes 2 intentos.', guide: g, quiz: q };
+    return { id: 'refuerzo', title: 'Ruta de refuerzo', intro: 'Esta ruta te ayuda a fortalecer los conocimientos de toda la ruta.', criteria: 'Para aprobar el refuerzo necesitas el 80 % de respuestas correctas. Tienes 2 intentos.', guide: g, quiz: q };
   }
 
   window.LJB_SCHEMA = { ICONS: ICONS, SCENES: SCENES, RISKS: RISKS, KINDS: KINDS, BLOCKS: BLOCKS, COURSE: COURSE,

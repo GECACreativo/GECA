@@ -54,8 +54,8 @@
   "Validación jurídica pendiente antes de publicar: Reglamento Interno de Trabajo (Capítulo XIX), Decreto 1072 de 2015, Resolución 0312 de 2019, Ley 1010 de 2006, Ley 2365 de 2024, Decreto 1040 de 2026 y GTC 45, citados tal como aparecen en el documento de Conecty.",
   "Las preguntas de evaluación y las actividades de práctica de los Módulos 1 a 4 fueron construidas por GECA a partir del documento de Conecty y requieren validación del responsable designado por Conecty.",
   "Módulo 5: las 11 preguntas son textuales del documento de Conecty.",
-  "Criterio definido por Conecty: aprobación con 85 % y 2 intentos en las 5 evaluaciones.",
-  "Ruta de refuerzo: guía integral y evaluación integral de 17 preguntas construidas por GECA a partir del documento de Conecty (requieren validación). Criterio: 85 % y 2 intentos.",
+  "Criterio definido por Conecty: aprobación con 80 % y 2 intentos en las 5 evaluaciones.",
+  "Ruta de refuerzo: guía integral y evaluación integral de 17 preguntas construidas por GECA a partir del documento de Conecty (requieren validación). Criterio: 80 % y 2 intentos.",
   "Políticas oficiales (documento entregado por GECA el 3-dic-2026): Política de SST (SG-SST y PESV), Prevención del consumo de alcohol, tabaco y SPA y Prevención del acoso laboral. Por decisión de GECA se integran en el Módulo 1 para fortalecer el conocimiento de las políticas; el documento está firmado por la razón social de la empresa y el curso solo usa el nombre Conecty. Lecciones m1-l7, m1-l8 y m1-l9; el Módulo 1 tiene 10 preguntas, el Módulo 4 vuelve a 7 y el refuerzo tiene 17. Requieren validación de Conecty.",
   "Rediseño narrativo \"Conéctate con tu bienestar\" con RUMBO (borrador): nueva capa narrativa, mensajes de RUMBO por lección, títulos e instrucciones en tono Conecty, evaluaciones presentadas como desafíos. No cambian preguntas, respuestas, retroalimentaciones ni contenido técnico. Pendiente: revisar la publicación interna de Conecty en Calaméo (no fue posible leerla automáticamente) y validar con Conecty el tono y los mensajes."
  ],
@@ -790,7 +790,7 @@
          "title": "Desafío de la Escala 1 · Las reglas del juego",
          "settings": {
           "maxAttempts": 2,
-          "passingScore": 85
+          "passingScore": 80
          },
          "questions": [
           {
@@ -900,7 +900,7 @@
         "pose": "anima",
         "say": "Llegó tu primer desafío. Tómate tu tiempo: cada pregunta es una situación real de nuestro día a día. ¡Tú puedes!"
        },
-       "help": "Necesitas el 85 % para aprobar y tienes 2 intentos. Si lo necesitas, repasa las lecciones anteriores en Mi ruta."
+       "help": "Necesitas el 80 % para aprobar y tienes 2 intentos. Si lo necesitas, repasa las lecciones anteriores en Mi ruta."
       }
      ]
     },
@@ -1205,7 +1205,7 @@
          "title": "Desafío de la Escala 2 · Tu red de respaldo",
          "settings": {
           "maxAttempts": 2,
-          "passingScore": 85
+          "passingScore": 80
          },
          "questions": [
           {
@@ -1285,7 +1285,7 @@
         "pose": "anima",
         "say": "Desafío de la escala 2. Piensa en a quién acudirías en cada caso. ¡Vamos!"
        },
-       "help": "Necesitas el 85 % y tienes 2 intentos."
+       "help": "Necesitas el 80 % y tienes 2 intentos."
       }
      ]
     }
@@ -2149,7 +2149,7 @@
          "title": "Desafío de la Escala 3 · Detectives del autocuidado",
          "settings": {
           "maxAttempts": 2,
-          "passingScore": 85
+          "passingScore": 80
          },
          "questions": [
           {
@@ -2239,7 +2239,7 @@
         "pose": "anima",
         "say": "Desafío de detectives. Cada pregunta es una pista; tú ya sabes dónde buscar. 🔎"
        },
-       "help": "Necesitas el 85 % y tienes 2 intentos."
+       "help": "Necesitas el 80 % y tienes 2 intentos."
       }
      ]
     }
@@ -2738,7 +2738,7 @@
          "title": "Desafío de la Escala 4 · Construyamos espacios seguros",
          "settings": {
           "maxAttempts": 2,
-          "passingScore": 85
+          "passingScore": 80
          },
          "questions": [
           {
@@ -2818,7 +2818,7 @@
         "pose": "anima",
         "say": "Desafío de la escala 4. Lee cada situación con calma y elige la mejor forma de actuar."
        },
-       "help": "Necesitas el 85 % y tienes 2 intentos.",
+       "help": "Necesitas el 80 % y tienes 2 intentos.",
        "tone": "sensible"
       }
      ]
@@ -2867,7 +2867,7 @@
           {
            "icon": "award",
            "title": "Criterio de aprobación",
-           "text": "Necesitas el 85 % de respuestas correctas. Tienes 2 intentos."
+           "text": "Necesitas el 80 % de respuestas correctas. Tienes 2 intentos."
           },
           {
            "icon": "book",
@@ -2940,7 +2940,7 @@
          "title": "Desafío final · ¿Qué harías tú en la oficina?",
          "settings": {
           "maxAttempts": 2,
-          "passingScore": 85
+          "passingScore": 80
          },
          "source": "Preguntas textuales del documento de reinducción de Conecty (Módulo 5).",
          "questions": [
@@ -3072,7 +3072,7 @@
         "pose": "anima",
         "say": "¡Recta final! Once situaciones de la vida en la oficina. Confía en lo que aprendiste."
        },
-       "help": "Necesitas el 85 % y tienes 2 intentos. Lee cada situación con calma."
+       "help": "Necesitas el 80 % y tienes 2 intentos. Lee cada situación con calma."
       }
      ]
     }
@@ -3083,7 +3083,7 @@
   "id": "refuerzo",
   "title": "Ruta de refuerzo",
   "intro": "Esta ruta te ayuda a fortalecer los conocimientos de toda la reinducción. Repasa la guía integral con todos los contenidos y luego presenta la evaluación integral.",
-  "criteria": "Para aprobar el refuerzo necesitas el 85 % de respuestas correctas. Tienes 2 intentos.",
+  "criteria": "Para aprobar el refuerzo necesitas el 80 % de respuestas correctas. Tienes 2 intentos.",
   "guide": {
    "type": "guide",
    "id": "guia-integral",
@@ -3284,7 +3284,7 @@
    "title": "Evaluación integral de refuerzo",
    "settings": {
     "maxAttempts": 2,
-    "passingScore": 85
+    "passingScore": 80
    },
    "questions": [
     {
