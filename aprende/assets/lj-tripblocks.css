@@ -178,7 +178,6 @@
 .lj-blocks--trip.is-calm .lj-card.is-seen::after{content:'Revisada'; border-color:#5B6B82; color:#5B6B82; transform:none; animation:none}
 
 /* ===== Nubes de pensamiento (look 'clouds') ===== */
-.lj-blocks--trip [data-look="clouds"] .lj-cards__grid{position:relative; padding:1.6rem 1rem 1.2rem; border-radius:24px; background:linear-gradient(180deg,#D7F0FB 0%,#EEF9FE 70%,#fff 100%); gap:1.4rem 1rem}
 .lj-think{display:flex; align-items:flex-end; gap:.2rem; margin:0 0 -.4rem .4rem; position:relative; z-index:2}
 .lj-think__pilot{width:96px}
 .lj-think__dots{display:flex; align-items:flex-end; gap:6px; margin-bottom:46px}
@@ -187,17 +186,6 @@
 .lj-think__dots i:nth-child(2){width:12px; height:12px; animation-delay:.2s}
 .lj-think__dots i:nth-child(3){width:17px; height:17px; animation-delay:.4s}
 @keyframes lj-thinkdot{50%{transform:translateY(-5px)}}
-.lj-blocks--trip [data-look="clouds"] .lj-card{overflow:visible; border:0; border-radius:60px 60px 46px 46px; background:#fff; padding:1.7rem 1.1rem 1.2rem; text-align:center; box-shadow:none; filter:drop-shadow(0 10px 12px rgba(0,30,98,.16)); animation:lj-cloudfloat 6s ease-in-out infinite; animation-delay:calc(var(--f, 0) * -1.4s)}
-.lj-blocks--trip [data-look="clouds"] .lj-card::before{content:''; display:block; position:absolute; left:16%; top:-22px; width:58px; height:58px; border:0; border-radius:50%; background:#fff; z-index:-1}
-.lj-blocks--trip [data-look="clouds"] .lj-card::after{content:''; position:absolute; right:20%; top:-30px; left:auto; width:76px; height:76px; padding:0; border:0; border-radius:50%; background:#fff; transform:none; z-index:-1; animation:none}
-.lj-blocks--trip [data-look="clouds"] .lj-card{isolation:isolate}
-.lj-blocks--trip [data-look="clouds"] .lj-card:hover{transform:translateY(-6px) scale(1.02)}
-.lj-blocks--trip [data-look="clouds"] .lj-card__icon{margin:0 auto .5rem; border-radius:50%; background:#E3F2FC; color:#1F5FA8}
-.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__icon{background:#DDF4EC; color:#12805C}
-.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__state{display:inline-flex}
-.lj-blocks--trip [data-look="clouds"] .lj-card.is-active{box-shadow:none; filter:drop-shadow(0 0 0 #FFD23F) drop-shadow(2px 0 0 #FFD23F) drop-shadow(-2px 0 0 #FFD23F) drop-shadow(0 2px 0 #FFD23F) drop-shadow(0 -2px 0 #FFD23F) drop-shadow(0 12px 14px rgba(0,30,98,.2))}
-.lj-blocks--trip [data-look="clouds"] .lj-cards__detail{border-radius:40px; border:0; background:#fff; box-shadow:0 18px 34px -24px rgba(0,30,98,.5); position:relative}
-.lj-blocks--trip [data-look="clouds"] .lj-cards__detail::before{content:''; position:absolute; left:50%; top:-12px; width:24px; height:24px; margin-left:-12px; border-radius:50%; background:#fff}
 @keyframes lj-cloudfloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
 
 /* ===== Tarjeta de seguridad: Normas a bordo (look 'rules') ===== */
@@ -241,3 +229,119 @@
 @media (max-width:720px){ .lj-compare--deal .lj-compare{gap:1.2rem} }
 @media (prefers-reduced-motion:reduce){ .lj-think__dots i, [data-look="clouds"] .lj-card, .lj-compare--deal .lj-compare::after{animation:none !important} }
 .lj-blocks--trip [data-look="clouds"] .lj-card:hover, .lj-blocks--trip [data-look="clouds"] .lj-card:focus-visible{animation-play-state:paused}
+
+
+/* mensaje clave como nube (look 'cloud') */
+.lj-blocks--trip .lj-keypoint[data-look="cloud"], .lj-blocks--trip [data-look="cloud"] .lj-keypoint{overflow:visible; margin-top:2.2rem; background:#fff; color:#001E62; border-radius:48px; padding:1.4rem 1.6rem; box-shadow:0 18px 30px -22px rgba(0,30,98,.55); isolation:isolate; animation:lj-cloudfloat 7s ease-in-out infinite}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"]::before{content:''; position:absolute; left:12%; top:-30px; width:70px; height:70px; border-radius:50%; background:#fff; z-index:-1}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"]::after{content:''; position:absolute; left:auto; right:18%; bottom:auto; top:-42px; width:96px; height:96px; border-radius:50%; background:#fff; z-index:-1}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"] .lj-ic{color:#1F5FA8; background:#E3F2FC}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"] h3, .lj-blocks--trip .lj-keypoint[data-look="cloud"] strong{color:#001E62}
+@media (prefers-reduced-motion: reduce){.lj-blocks--trip .lj-keypoint[data-look="cloud"]{animation:none}}
+
+/* ===== Repaso: ¿Qué llevas en la maleta? ===== */
+.lj-maleta__stage{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:1.1rem; align-items:stretch}
+.lj-maleta__scene{position:relative; min-height:300px; border-radius:22px; overflow:hidden; background:linear-gradient(180deg,#CFEFFC 0%,#EAF8FE 62%,#F6F1E4 62%,#F6F1E4 100%); display:flex; align-items:flex-end; justify-content:space-around; padding:0 1rem .6rem}
+.lj-maleta__scene::before{content:''; position:absolute; left:8%; top:14%; width:120px; height:30px; border-radius:30px; background:#fff; box-shadow:40px -14px 0 -2px #fff, 80px 0 0 -6px #fff; opacity:.9; animation:lj-cloudfloat 8s ease-in-out infinite}
+.lj-maleta__floor{position:absolute; left:0; right:0; bottom:0; height:38%; background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(0,30,98,.05) 60px 62px)}
+.lj-maleta__who{position:relative; z-index:1; margin:0; display:flex; flex-direction:column; align-items:center; transition:transform .3s var(--ease)}
+.lj-maleta__p{width:110px; height:auto}
+.lj-maleta__who figcaption{display:flex; flex-direction:column; align-items:center; margin-top:-.2rem; padding:.25rem .7rem; border-radius:999px; background:#fff; box-shadow:0 4px 12px -6px rgba(0,30,98,.4)}
+.lj-maleta__who figcaption b{font-size:.82rem; color:#001E62}
+.lj-maleta__who figcaption small{font-size:.64rem; color:#5B6888}
+.lj-maleta__who.is-talking{transform:translateY(-6px)}
+.lj-maleta__who:not(.is-talking){opacity:.75}
+.lj-maleta__bubble{position:absolute; z-index:2; top:.9rem; width:min(78%,360px); padding:.85rem 1rem; border-radius:20px; background:#fff; color:#001E62; box-shadow:0 12px 26px -14px rgba(0,30,98,.5); animation:lj-in .35s var(--ease) both}
+.lj-maleta__bubble.is-left{left:.9rem}
+.lj-maleta__bubble.is-right{right:.9rem}
+.lj-maleta__bubble::after{content:''; position:absolute; bottom:-12px; width:24px; height:24px; background:#fff; transform:rotate(45deg); border-radius:4px}
+.lj-maleta__bubble.is-left::after{left:22%}
+.lj-maleta__bubble.is-right::after{right:22%}
+.lj-maleta__bubble small{display:block; font:800 .62rem/1 var(--f-b); letter-spacing:.12em; text-transform:uppercase; color:#1F5FA8; margin-bottom:.35rem}
+.lj-maleta__bubble p{margin:0; font-weight:600; line-height:1.4}
+.lj-maleta__ask, .lj-maleta__given{display:inline-flex; align-items:center; gap:.35rem; margin-top:.55rem; font-size:.75rem; font-weight:700}
+.lj-maleta__ask{color:#5B6888}
+.lj-maleta__given{padding:.3rem .6rem; border-radius:999px; background:#DDF4EC; color:#12805C}
+.lj-maleta__given.is-ko{background:#FDECEC; color:#B42B33}
+.lj-maleta__ask .lj-ic, .lj-maleta__given .lj-ic{width:15px; height:15px}
+.lj-maleta__bag{position:relative; border-radius:22px; background:#E9813A; padding:2.4rem .9rem 1rem; box-shadow:inset 0 -8px 0 rgba(0,0,0,.12), 0 16px 30px -20px rgba(0,30,98,.6)}
+.lj-maleta__bag::before{content:''; position:absolute; left:50%; top:-18px; width:84px; height:28px; margin-left:-42px; border:7px solid #8B4A1E; border-bottom:0; border-radius:16px 16px 0 0}
+.lj-maleta__lid{position:absolute; left:0; right:0; top:0; height:2rem; border-radius:22px 22px 0 0; background:repeating-linear-gradient(90deg,#D46E2A 0 18px,#E9813A 18px 36px); display:flex; align-items:center; justify-content:center}
+.lj-maleta__lid span{padding:.15rem .7rem; border-radius:6px; background:#FFF6E0; color:#8B4A1E; font:800 .62rem/1.4 var(--f-b); letter-spacing:.12em; text-transform:uppercase}
+.lj-maleta__items{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; padding:.7rem; border-radius:14px; background:#FFF6E0; border:2px dashed #E3B98E}
+.lj-maleta__tool{display:flex; align-items:center; gap:.55rem; min-height:58px; padding:.55rem .65rem; border-radius:14px; border:2px solid #001E62; background:#fff; color:#001E62; font:700 .78rem/1.25 var(--f-b); text-align:left; cursor:pointer; box-shadow:0 4px 0 #001E62; transition:transform .15s, box-shadow .15s; animation:lj-in .4s var(--ease) both; animation-delay:calc(var(--i) * .06s)}
+.lj-maleta__tool:last-child:nth-child(odd){grid-column:1 / -1}
+.lj-maleta__tool:hover:not([disabled]){transform:translateY(-2px); box-shadow:0 6px 0 #001E62}
+.lj-maleta__tool:active:not([disabled]){transform:translateY(3px); box-shadow:0 1px 0 #001E62}
+.lj-maleta__tool:focus-visible{outline:3px solid #FFD23F; outline-offset:2px}
+.lj-maleta__ic{display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:10px; background:#E3F2FC; color:#1F5FA8}
+.lj-maleta__ic .lj-ic{width:19px; height:19px}
+.lj-maleta__tool[disabled]{cursor:default}
+.lj-maleta__tool.is-correct{border-color:#12805C; box-shadow:0 4px 0 #12805C; background:#EAF8F1}
+.lj-maleta__tool.is-correct .lj-maleta__ic{background:#12805C; color:#fff}
+.lj-maleta__tool.is-wrong{border-color:#B42B33; box-shadow:0 4px 0 #B42B33; background:#FDECEC}
+.lj-maleta__tool.is-dim{opacity:.5}
+.lj-maleta__tool.is-flying{animation:lj-maleta-fly .38s ease-in both}
+@keyframes lj-maleta-fly{to{transform:translate(-40px,-70px) scale(.7) rotate(-8deg); opacity:0}}
+.lj-maleta__nav{display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1rem; margin-top:.8rem}
+.lj-maleta__dots{display:flex; gap:.4rem}
+.lj-maleta__dot{width:14px; height:14px; padding:0; border-radius:50%; border:2px solid #001E62; background:#fff; cursor:pointer}
+.lj-maleta__dot.is-ok{background:#12805C; border-color:#12805C}
+.lj-maleta__dot.is-ko{background:#E0656C; border-color:#B42B33}
+.lj-maleta__dot.is-cur{box-shadow:0 0 0 3px #FFD23F}
+.lj-maleta__dot[disabled]{opacity:.35; cursor:default}
+.lj-maleta__next{margin-left:auto}
+.lj-maleta__end{display:flex; align-items:center; gap:.4rem; margin:0; font-weight:700; color:#12805C}
+@media (max-width:760px){
+  .lj-maleta__stage{grid-template-columns:minmax(0,1fr)}
+  .lj-maleta__scene{min-height:270px}
+  .lj-maleta__p{width:86px}
+  .lj-maleta__bubble{width:calc(100% - 1.8rem)}
+  .lj-maleta__bubble.is-left, .lj-maleta__bubble.is-right{left:.9rem; right:.9rem}
+  .lj-maleta__items{grid-template-columns:minmax(0,1fr)}
+  .lj-maleta__next{margin-left:0; width:100%; justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){.lj-maleta__tool.is-flying{animation:none} .lj-maleta__scene::before{animation:none}}
+/* maleta: la burbuja va arriba y las dos personas debajo (sin taparse) */
+.lj-maleta__scene{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; align-items:end; justify-items:center; padding:.9rem 1rem .6rem; min-height:330px}
+.lj-maleta__bubble{position:relative; top:auto; left:auto !important; right:auto !important; grid-column:1 / -1; grid-row:1; justify-self:start; width:min(100%,420px); margin-bottom:14px}
+.lj-maleta__bubble.is-right{justify-self:end}
+.lj-maleta__who{grid-row:2}
+@media (max-width:760px){.lj-maleta__bubble{width:100%}}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"] .lj-keypoint__title{color:#1F5FA8}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"] .lj-keypoint__icon{background:#FFE68A; color:#001E62}
+.lj-blocks--trip .lj-keypoint[data-look="cloud"] p{color:#1B2A4E}
+
+/* ===== Nubes (look 'clouds'): tarjetas con silueta de nube y recuadro emergente limpio ===== */
+.lj-blocks--trip [data-look="clouds"] .lj-cards__grid{position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:3rem 1.4rem; padding:3.2rem 1.4rem 1.8rem; border-radius:24px; background:linear-gradient(180deg,#CDEBFA 0%,#E6F6FD 60%,#F7FCFF 100%)}
+.lj-blocks--trip [data-look="clouds"] .lj-card{flex:0 1 calc(50% - .7rem); min-height:136px; justify-content:center; align-items:center; text-align:center; gap:.35rem; overflow:visible; isolation:isolate; border:0; border-radius:70px; background:#fff; padding:1.2rem 2rem 1.3rem; box-shadow:none; filter:drop-shadow(0 10px 12px rgba(0,30,98,.13)); animation:lj-cloudfloat 6s ease-in-out infinite; animation-delay:calc(var(--i, 0) * -1.3s)}
+.lj-blocks--trip [data-look="clouds"] .lj-cards__grid:has(> .lj-card:nth-child(5)) .lj-card{flex-basis:calc(33.333% - .95rem); border-radius:56px; padding:1.2rem 1.3rem 1.3rem}
+/* jorobas de la nube: tres círculos sobre el borde superior, del mismo blanco, con una sola sombra */
+.lj-blocks--trip [data-look="clouds"] .lj-card::before{content:''; display:block; position:absolute; left:10%; right:10%; top:-32px; width:auto; height:66px; border:0; border-radius:0; z-index:-1;
+  background:radial-gradient(circle at 24% 80%, #fff 0 27px, transparent 28px), radial-gradient(circle at 52% 60%, #fff 0 40px, transparent 41px), radial-gradient(circle at 79% 82%, #fff 0 25px, transparent 26px)}
+.lj-blocks--trip [data-look="clouds"] .lj-card::after{content:none; display:none}
+.lj-blocks--trip [data-look="clouds"] .lj-card:hover{transform:translateY(-5px)}
+.lj-blocks--trip [data-look="clouds"] .lj-card__icon{margin:0 auto .15rem; border-radius:50%; background:#E3F2FC; color:#1F5FA8}
+.lj-blocks--trip [data-look="clouds"] .lj-card__title{font-size:.95rem}
+.lj-blocks--trip [data-look="clouds"] .lj-card__teaser{font-size:.8rem}
+.lj-blocks--trip [data-look="clouds"] .lj-card__state{top:-.2rem; right:22%; z-index:2}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__icon{background:#DDF4EC; color:#12805C}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-seen .lj-card__state{display:grid}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-active{box-shadow:none; filter:drop-shadow(2px 0 0 #5BC2E7) drop-shadow(-2px 0 0 #5BC2E7) drop-shadow(0 2px 0 #5BC2E7) drop-shadow(0 -2px 0 #5BC2E7) drop-shadow(0 12px 14px rgba(0,30,98,.2))}
+.lj-blocks--trip [data-look="clouds"] .lj-card.is-active .lj-card__icon{background:#001E62; color:#fff}
+.lj-blocks--trip [data-look="clouds"].has-pop .lj-card:not(.is-active){opacity:.55}
+@media (max-width:720px){
+  .lj-blocks--trip [data-look="clouds"] .lj-cards__grid{gap:2.8rem 1rem; padding:3rem .9rem 1.4rem}
+  .lj-blocks--trip [data-look="clouds"] .lj-card, .lj-blocks--trip [data-look="clouds"] .lj-cards__grid:has(> .lj-card:nth-child(5)) .lj-card{flex-basis:100%; min-height:118px; border-radius:60px; padding:1.1rem 1.6rem}
+}
+/* recuadro emergente: tarjeta limpia con una franja de cielo y nubes en la cabecera */
+.lj-blocks--trip [data-look="clouds"] .lj-pop .lj-detail{border:0; border-radius:26px; overflow:hidden; padding-top:0; box-shadow:0 26px 50px -20px rgba(0,30,98,.45),0 0 0 2px #9ED8F2}
+.lj-blocks--trip [data-look="clouds"] .lj-pop .lj-detail__head{margin:0 -1.4rem 1rem; padding:1.5rem 3.6rem 1.3rem 1.4rem; background:
+  radial-gradient(circle at calc(100% - 92px) 100%, #fff 0 16px, transparent 17px), radial-gradient(circle at calc(100% - 68px) 100%, #fff 0 24px, transparent 25px), radial-gradient(circle at calc(100% - 40px) 100%, #fff 0 15px, transparent 16px),
+  radial-gradient(circle at 34% 100%, rgba(255,255,255,.85) 0 10px, transparent 11px), radial-gradient(circle at calc(34% + 18px) 100%, rgba(255,255,255,.85) 0 15px, transparent 16px),
+  linear-gradient(180deg,#CDEBFA,#E9F7FD)}
+.lj-blocks--trip [data-look="clouds"] .lj-pop .lj-detail__head>.lj-ic{background:#fff; color:#1F5FA8; border-radius:50%}
+.lj-blocks--trip [data-look="clouds"] .lj-pop .lj-pop__x{background:#fff; top:.8rem; right:.8rem; z-index:2}
+.lj-blocks--trip [data-look="clouds"] .lj-pop .lj-detail__sec{background:#F3FAFE; border-radius:16px}
+@media (max-width:720px){ .lj-blocks--trip [data-look="clouds"] .lj-pop .lj-detail__head{margin:0 -1.1rem .9rem; padding:1.3rem 3.4rem 1.1rem 1.1rem} }
+.lj-blocks--trip [data-look="clouds"] .lj-card:focus-visible{outline:none; filter:drop-shadow(2px 0 0 #001E62) drop-shadow(-2px 0 0 #001E62) drop-shadow(0 2px 0 #001E62) drop-shadow(0 -2px 0 #001E62) drop-shadow(0 10px 12px rgba(0,30,98,.16))}

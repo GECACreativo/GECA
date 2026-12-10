@@ -57,7 +57,9 @@
   "Criterio definido por Conecty: aprobación con 80 % y 2 intentos en las 5 evaluaciones.",
   "Ruta de refuerzo: guía integral y evaluación integral de 17 preguntas construidas por GECA a partir del documento de Conecty (requieren validación). Criterio: 80 % y 2 intentos.",
   "Políticas oficiales (documento entregado por GECA el 3-dic-2026): Política de SST (SG-SST y PESV), Prevención del consumo de alcohol, tabaco y SPA y Prevención del acoso laboral. Por decisión de GECA se integran en el Módulo 1 para fortalecer el conocimiento de las políticas; el documento está firmado por la razón social de la empresa y el curso solo usa el nombre Conecty. Lecciones m1-l7, m1-l8 y m1-l9; el Módulo 1 tiene 10 preguntas, el Módulo 4 vuelve a 7 y el refuerzo tiene 17. Requieren validación de Conecty.",
-  "Rediseño narrativo \"Conéctate con tu bienestar\" con RUMBO (borrador): nueva capa narrativa, mensajes de RUMBO por lección, títulos e instrucciones en tono Conecty, evaluaciones presentadas como desafíos. No cambian preguntas, respuestas, retroalimentaciones ni contenido técnico. Pendiente: revisar la publicación interna de Conecty en Calaméo (no fue posible leerla automáticamente) y validar con Conecty el tono y los mensajes."
+  "Rediseño narrativo \"Conéctate con tu bienestar\" con RUMBO (borrador): nueva capa narrativa, mensajes de RUMBO por lección, títulos e instrucciones en tono Conecty, evaluaciones presentadas como desafíos. No cambian preguntas, respuestas, retroalimentaciones ni contenido técnico. Pendiente: revisar la publicación interna de Conecty en Calaméo (no fue posible leerla automáticamente) y validar con Conecty el tono y los mensajes.",
+  "v10: actividades nuevas en la Escala 1 (\"Encuentra los errores\" y \"¿Qué llevas en la maleta?\", con los personajes Camila y Andrés) construidas por GECA a partir de las políticas del curso; requieren validación de Conecty.",
+  "Desafío final, pregunta 4: se cambió el carné por el uniforme con el nombre de la empresa visible (validar con Conecty)."
  ],
  "badges": [
   {
@@ -108,55 +110,107 @@
      "objective": "Fortalecer el conocimiento de las políticas de SST de Conecty —Seguridad y Salud en el Trabajo, prevención del consumo de alcohol, tabaco y SPA, prevención del acoso laboral y desconexión laboral y seguridad vial— y relacionarlas con tu comportamiento cotidiano.",
      "lessons": [
       {
-       "id": "m1-l1",
-       "title": "Bienvenida al recorrido",
-       "kind": "intro",
-       "minutes": 3,
+       "id": "m1-l10",
+       "title": "Encuentra los errores",
+       "kind": "explore",
+       "minutes": 5,
+       "rumbo": {
+        "pose": "explora",
+        "say": "Antes de aprender las políticas, pon a prueba tu ojo de viajero: en esta oficina se incumplen todas nuestras políticas. ¿Encuentras los 5 errores?"
+       },
+       "help": "Toca los puntos ? de la ilustración. Cada error te muestra qué política se incumple y qué dice esa política.",
        "blocks": [
         {
-         "type": "intro",
-         "eyebrow": "Escala 1 · Las reglas del juego",
-         "title": "Cuidarnos es un acuerdo de todos los días",
-         "body": "La seguridad y salud en el trabajo (SST) no es un requisito de papel ni una tarea solo de Talento Humano. Es el acuerdo diario para que todos regresemos sanos y salvos a casa. ¿Arrancamos?",
-         "art": "compass"
-        },
-        {
-         "type": "keypoint",
-         "icon": "target",
-         "title": "Objetivo de la Reinducción 2026",
-         "text": "Actualizar y fortalecer nuestra cultura de autocuidado en el entorno administrativo, asegurando que cada colaborador reconozca los peligros de su día a día, aplique los controles establecidos y actúe preventivamente ante los nuevos retos laborales (como la desconexión digital y la ergonomía híbrida)."
-        },
-        {
-         "type": "steps",
-         "title": "Así funciona este viaje",
-         "items": [
-          {
-           "icon": "map",
-           "title": "Cuatro destinos, cinco escalas",
-           "text": "Tu mapa de viaje te muestra dónde estás y qué sigue. RUMBO te acompaña en cada parada."
+         "type": "office",
+         "id": "errores-politicas",
+         "required": true,
+         "labels": {
+          "hint": "Encuentra los 5 errores: en esta oficina se incumplen todas las políticas",
+          "unit": "errores",
+          "kinds": "Políticas incumplidas",
+          "spot": "Posible error",
+          "idle": "Toca los puntos <b>?</b> de la ilustración para descubrir cada error.",
+          "tip": "Lo que dice la política",
+          "tabs": "Escena"
+         },
+         "risks": {
+          "sst": {
+           "name": "Política Integral de SST",
+           "icon": "shield"
           },
-          {
-           "icon": "hand",
-           "title": "Aprendes haciendo",
-           "text": "Explorarás, tomarás decisiones y recibirás retroalimentación al instante."
+          "spa": {
+           "name": "Prevención del consumo de alcohol, tabaco y SPA",
+           "icon": "nocup"
           },
+          "acoso": {
+           "name": "Prevención del acoso laboral y sexual",
+           "icon": "handshake"
+          },
+          "desvial": {
+           "name": "Desconexión laboral y seguridad vial",
+           "icon": "moon"
+          }
+         },
+         "spaces": [
           {
-           "icon": "save",
-           "title": "Tu avance viaja contigo",
-           "text": "Puedes salir y volver cuando quieras: retomas justo donde te quedaste."
+           "id": "oficina-errores",
+           "label": "La oficina",
+           "scene": "politicas",
+           "hazards": [
+            {
+             "id": "e-spa",
+             "x": 22,
+             "y": 52,
+             "label": "Cerveza y cigarrillo en el puesto de trabajo",
+             "risk": "spa",
+             "text": "Un colaborador fuma y toma cerveza en su escritorio durante la jornada.",
+             "prevent": "Cero tolerancia: en horarios de trabajo se prohíbe el uso, la posesión, el consumo, la distribución y la venta de alcohol, tabaco y otras sustancias psicoactivas, dentro o fuera de las instalaciones."
+            },
+            {
+             "id": "e-acoso",
+             "x": 37,
+             "y": 36,
+             "label": "Gritos y burlas a un compañero",
+             "risk": "acoso",
+             "text": "Alguien le grita y se burla de un compañero frente a los demás.",
+             "prevent": "Garantizamos espacios dignos, respetuosos e inclusivos, libres de acoso. Tratas con respeto a tus compañeros y, ante una presunta situación de acoso, acudes al Comité de Convivencia Laboral."
+            },
+            {
+             "id": "e-desconexion",
+             "x": 70,
+             "y": 44,
+             "label": "Mensajes laborales a las 9:00 p. m.",
+             "risk": "desvial",
+             "text": "Son las 9:00 p. m. y siguen llegando mensajes de trabajo que piden respuesta inmediata.",
+             "prevent": "Respetamos tus tiempos de descanso fuera de la jornada laboral: silencias las notificaciones laborales fuera de tu horario."
+            },
+            {
+             "id": "e-via",
+             "x": 84,
+             "y": 36,
+             "label": "Cruzar la calle mirando el celular",
+             "risk": "desvial",
+             "text": "Una persona cruza la avenida mientras responde un chat del trabajo.",
+             "prevent": "Exigimos prudencia absoluta en todos los desplazamientos por motivos de trabajo o en el trayecto casa-oficina: no usas el celular al caminar por la calle o al conducir."
+            },
+            {
+             "id": "e-sst",
+             "x": 44,
+             "y": 88,
+             "label": "Cable suelto en el paso que nadie reporta",
+             "risk": "sst",
+             "text": "Un cable atraviesa el paso y puede hacer tropezar a alguien, pero nadie lo ha reportado.",
+             "prevent": "Reconoces los peligros de tu puesto, aplicas los controles establecidos y reportas condiciones inseguras (por ejemplo, al COPASST)."
+            }
+           ]
           }
          ]
         }
-       ],
-       "rumbo": {
-        "pose": "saluda",
-        "say": "¡Bienvenido a bordo! En esta primera escala vamos a repasar el acuerdo que nos une: que todos regresemos sanos y salvos a casa."
-       },
-       "help": "Lee la bienvenida y revisa cómo funciona el recorrido. Cuando termines, toca Continuar."
+       ]
       },
       {
        "id": "m1-l2",
-       "title": "Las reglas del juego",
+       "title": "Aprendamos las políticas",
        "kind": "explore",
        "minutes": 8,
        "blocks": [
@@ -254,7 +308,7 @@
        ],
        "rumbo": {
         "pose": "explora",
-        "say": "¿Sabías que nuestra forma de cuidarnos tiene reglas claras? Abre cada tarjeta y descubre qué dice cada política y cómo se vive en el día a día."
+        "say": "Ya viste lo que pasa cuando no las cumplimos. Ahora conozcamos las políticas que nos cuidan: abre cada nube y descubre qué dice cada una y cómo se vive en el día a día."
        },
        "help": "Abre las cuatro tarjetas de políticas. En cada una encontrarás qué es, por qué existe y cómo se refleja en tu trabajo."
       },
@@ -297,7 +351,8 @@
          "type": "keypoint",
          "icon": "map",
          "title": "En la vía, todos somos actores viales",
-         "text": "La formación y sensibilización en seguridad vial se dirige a todos los actores viales de la organización: peatones, pasajeros, ciclistas y conductores de vehículos propios, de terceros o públicos."
+         "text": "La formación y sensibilización en seguridad vial se dirige a todos los actores viales de la organización: peatones, pasajeros, ciclistas y conductores de vehículos propios, de terceros o públicos.",
+         "look": "cloud"
         },
         {
          "type": "truefalse",
@@ -386,7 +441,8 @@
          "type": "keypoint",
          "icon": "info",
          "title": "Se considera falta grave",
-         "text": "Incumplir estas disposiciones, oponerse a las inspecciones o a la toma de muestras, alterar las pruebas o no asistir a las actividades de formación. También se sanciona a quien incite, promueva u oculte el consumo. Si en la investigación de un incidente o accidente se comprueba que la persona estaba bajo los efectos de alcohol o sustancias, se aplica el debido proceso del Reglamento Interno de Trabajo, con confidencialidad, igualdad y equidad."
+         "text": "Incumplir estas disposiciones, oponerse a las inspecciones o a la toma de muestras, alterar las pruebas o no asistir a las actividades de formación. También se sanciona a quien incite, promueva u oculte el consumo. Si en la investigación de un incidente o accidente se comprueba que la persona estaba bajo los efectos de alcohol o sustancias, se aplica el debido proceso del Reglamento Interno de Trabajo, con confidencialidad, igualdad y equidad.",
+         "look": "cloud"
         },
         {
          "type": "scenarios",
@@ -509,7 +565,8 @@
             }
            ]
           }
-         ]
+         ],
+         "look": "clouds"
         },
         {
          "type": "compare",
@@ -542,7 +599,8 @@
          "type": "keypoint",
          "icon": "shield",
          "title": "Reportar es seguro",
-         "text": "La política protege a quienes reportan casos de acoso de cualquier forma de represalia, y todas las denuncias se manejan con reserva."
+         "text": "La política protege a quienes reportan casos de acoso de cualquier forma de represalia, y todas las denuncias se manejan con reserva.",
+         "look": "cloud"
         },
         {
          "type": "scenarios",
@@ -682,6 +740,127 @@
        "help": "Lee cada caso y elige la política que lo orienta. Fíjate en el tema central: seguridad, consumo, convivencia o desconexión."
       },
       {
+       "id": "m1-l11",
+       "title": "¿Qué llevas en la maleta?",
+       "kind": "practice",
+       "minutes": 5,
+       "rumbo": {
+        "pose": "explora",
+        "say": "Hora del repaso. Dos compañeros de viaje te cuentan lo que les pasa: saca de tu maleta lo que cada uno necesita."
+       },
+       "help": "Lee lo que dice cada persona y toca en la maleta la herramienta que necesita. Después de cada respuesta verás por qué.",
+       "blocks": [
+        {
+         "type": "scenarios",
+         "id": "maleta-politicas",
+         "required": true,
+         "look": "maleta",
+         "bagLabel": "Maleta de las políticas",
+         "instructions": "Escucha a cada persona y saca de la maleta lo que necesita",
+         "outro": "Llevas en tu maleta las políticas que nos cuidan a todos.",
+         "people": [
+          {
+           "name": "Camila",
+           "role": "Compañera de equipo"
+          },
+          {
+           "name": "Andrés",
+           "role": "Compañero de equipo"
+          }
+         ],
+         "tools": [
+          {
+           "label": "Reportar la condición insegura",
+           "icon": "shield"
+          },
+          {
+           "label": "Cero alcohol, tabaco y SPA en la jornada",
+           "icon": "nocup"
+          },
+          {
+           "label": "Respeto y Comité de Convivencia",
+           "icon": "handshake"
+          },
+          {
+           "label": "Desconexión fuera de la jornada",
+           "icon": "moon"
+          },
+          {
+           "label": "Celular guardado en la vía",
+           "icon": "map"
+          }
+         ],
+         "items": [
+          {
+           "who": 0,
+           "situation": "Vi un cable suelto en el pasillo y alguien podría tropezar. ¿Qué saco de la maleta?",
+           "options": [
+            "Reportar la condición insegura",
+            "Cero alcohol, tabaco y SPA en la jornada",
+            "Respeto y Comité de Convivencia",
+            "Desconexión fuera de la jornada",
+            "Celular guardado en la vía"
+           ],
+           "correct": 0,
+           "feedback": "La Política Integral de SST te invita a reconocer los peligros y a reportar las condiciones inseguras (por ejemplo, al COPASST)."
+          },
+          {
+           "who": 1,
+           "situation": "Después de la reunión con el cliente me invitaron a tomar unas cervezas, y luego debo volver a la oficina.",
+           "options": [
+            "Reportar la condición insegura",
+            "Cero alcohol, tabaco y SPA en la jornada",
+            "Respeto y Comité de Convivencia",
+            "Desconexión fuera de la jornada",
+            "Celular guardado en la vía"
+           ],
+           "correct": 1,
+           "feedback": "Hay cero tolerancia al trabajo bajo los efectos del alcohol, también cuando actúas en representación de la empresa."
+          },
+          {
+           "who": 0,
+           "situation": "En el chat del equipo se están burlando de un compañero por su apariencia.",
+           "options": [
+            "Reportar la condición insegura",
+            "Cero alcohol, tabaco y SPA en la jornada",
+            "Respeto y Comité de Convivencia",
+            "Desconexión fuera de la jornada",
+            "Celular guardado en la vía"
+           ],
+           "correct": 2,
+           "feedback": "Conecty garantiza espacios dignos y respetuosos. Ante una presunta situación de acoso, acudes al Comité de Convivencia Laboral."
+          },
+          {
+           "who": 1,
+           "situation": "Son las 9:00 p. m. y me llegó un mensaje del trabajo que pide respuesta inmediata.",
+           "options": [
+            "Reportar la condición insegura",
+            "Cero alcohol, tabaco y SPA en la jornada",
+            "Respeto y Comité de Convivencia",
+            "Desconexión fuera de la jornada",
+            "Celular guardado en la vía"
+           ],
+           "correct": 3,
+           "feedback": "La política de desconexión laboral respeta tus tiempos de descanso: silencia las notificaciones laborales fuera de tu horario."
+          },
+          {
+           "who": 0,
+           "situation": "Voy tarde a una reunión externa y quiero contestar un chat mientras cruzo la avenida.",
+           "options": [
+            "Reportar la condición insegura",
+            "Cero alcohol, tabaco y SPA en la jornada",
+            "Respeto y Comité de Convivencia",
+            "Desconexión fuera de la jornada",
+            "Celular guardado en la vía"
+           ],
+           "correct": 4,
+           "feedback": "La política exige prudencia absoluta en los desplazamientos: no uses el celular al caminar por la calle o al conducir."
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": "m1-l4",
        "title": "Compromisos y responsabilidades",
        "kind": "compare",
@@ -724,7 +903,8 @@
          "type": "keypoint",
          "icon": "heart",
          "title": "Recuerda",
-         "text": "El objetivo es que todos regresemos sanos y salvos a casa."
+         "text": "El objetivo es que todos regresemos sanos y salvos a casa.",
+         "look": "cloud"
         }
        ],
        "rumbo": {
@@ -1071,7 +1251,8 @@
          "type": "keypoint",
          "icon": "info",
          "title": "Importante",
-         "text": "El Comité de Convivencia Laboral no es una instancia sancionatoria: promueve el diálogo, los acuerdos de convivencia y emite recomendaciones a la dirección."
+         "text": "El Comité de Convivencia Laboral no es una instancia sancionatoria: promueve el diálogo, los acuerdos de convivencia y emite recomendaciones a la dirección.",
+         "look": "cloud"
         }
        ],
        "rumbo": {
@@ -1155,7 +1336,7 @@
       },
       {
        "id": "m2-l5",
-       "title": "Directorio de a bordo: tu red de respaldo",
+       "title": "¿A quién acudo? Tu guía de bolsillo",
        "kind": "resource",
        "minutes": 2,
        "blocks": [
@@ -1182,7 +1363,7 @@
           }
          ],
          "footer": "En la empresa no estás solo.",
-         "kicker": "Directorio de a bordo",
+         "kicker": "Guía de bolsillo",
          "layout": "board"
         }
        ],
@@ -2946,7 +3127,7 @@
          "questions": [
           {
            "tag": "Pregunta 1 · Riesgo Biomecánico",
-           "prompt": "Caso: Son las 3:00 p. m. y llevas cuatro horas redactando un informe. Tu espalda empieza a curvarse como un signo de interrogación y sientes hormigueo en la muñeca derecha. ¿Cuál es la decisión correcta?",
+           "prompt": "Son las 3:00 p. m. y llevas cuatro horas redactando un informe. Tu espalda empieza a curvarse como un signo de interrogación y sientes hormigueo en la muñeca derecha. ¿Cuál es la decisión correcta?",
            "options": [
             "Tomarte un café doble para aguantar el tirón hasta las 5:00 p. m. y terminar de una vez.",
             "Ponerte un cojín decorativo en la cabeza para mejorar la postura mientras sigues tecleando.",
@@ -2957,7 +3138,7 @@
           },
           {
            "tag": "Pregunta 2 · Riesgo Eléctrico y Locativo",
-           "prompt": "Caso: Llegas a tu puesto con un vaso gigante de café caliente y notas que no hay enchufes libres. Ves una multitoma en el piso que ya tiene conectados dos monitores, un ventilador y otra multitoma más pequeña. ¿Qué haces?",
+           "prompt": "Llegas a tu puesto con un vaso gigante de café caliente y notas que no hay enchufes libres. Ves una multitoma en el piso que ya tiene conectados dos monitores, un ventilador y otra multitoma más pequeña. ¿Qué haces?",
            "options": [
             "Evitas crear un \"pulpo eléctrico\", ubicas tu café lejos de cables y reportas la falta de tomas para evitar riesgos.",
             "Conectas tu cargador en el único huequito libre y pones el café justo al lado.",
@@ -2968,7 +3149,7 @@
           },
           {
            "tag": "Pregunta 3 · Riesgo Vial",
-           "prompt": "Caso: Vas caminando rápido hacia la estación de transporte al salir de la oficina. Te llega un mensaje de un grupo laboral justo cuando vas a cruzar la avenida. ¿Cuál es la acción segura?",
+           "prompt": "Vas caminando rápido hacia la estación de transporte al salir de la oficina. Te llega un mensaje de un grupo laboral justo cuando vas a cruzar la avenida. ¿Cuál es la acción segura?",
            "options": [
             "Caminas mirando el celular de reojo usando tu visión periférica.",
             "Corres cruzando la calle mientras dictas un audio.",
@@ -2979,18 +3160,18 @@
           },
           {
            "tag": "Pregunta 4 · Riesgo Público",
-           "prompt": "Caso: Terminas una diligencia externa en el centro de la ciudad. Al caminar de regreso llevas puesto tu carné de la empresa con foto y cargo, el portátil en la mano y audífonos con cancelación de ruido al máximo. ¿Qué error estás cometiendo?",
+           "prompt": "Terminas una diligencia externa en el centro de la ciudad. Al caminar de regreso llevas puesto el uniforme con el nombre de la empresa bien visible, el portátil en la mano y audífonos con cancelación de ruido al máximo. ¿Qué error estás cometiendo?",
            "options": [
             "Ninguno, así demuestras orgullo corporativo mientras escuchas música.",
-            "Exponerte innecesariamente al riesgo público: el carné visible, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
+            "Exponerte innecesariamente al riesgo público: el uniforme con el nombre de la empresa a la vista, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
             "El único error es no llevar el cargador en la otra mano."
            ],
            "correct": 1,
-           "feedback": "En la vía pública mantén perfil bajo, guarda tu carné y equipos de valor, y mantén tus sentidos alerta."
+           "feedback": "En la vía pública mantén perfil bajo: si puedes, cubre el uniforme o el nombre de la empresa, guarda tus equipos de valor y mantén tus sentidos alerta."
           },
           {
            "tag": "Pregunta 5 · Riesgo Psicosocial en la jornada",
-           "prompt": "Caso: Son las 10:00 a. m. de un martes. Tienes tres informes urgentes en tu lista y llegan dos compañeros distintos a pedirte favores \"para ya mismo\" porque dicen que \"tú eres muy rápido\". Sientes que te empieza a temblar el párpado del estrés. ¿Cuál es la acción más saludable?",
+           "prompt": "Son las 10:00 a. m. de un martes. Tienes tres informes urgentes en tu lista y llegan dos compañeros distintos a pedirte favores \"para ya mismo\" porque dicen que \"tú eres muy rápido\". Sientes que te empieza a temblar el párpado del estrés. ¿Cuál es la acción más saludable?",
            "options": [
             "Decirle que sí a todo el mundo y saltarte la hora del almuerzo para intentar hacerlo todo.",
             "Hacer una pausa breve, priorizar tus entregas reales, comunicar asertivamente tus tiempos a tus compañeros y pedir apoyo a tu líder para organizar la carga.",
@@ -3001,7 +3182,7 @@
           },
           {
            "tag": "Pregunta 6 · Riesgo Locativo",
-           "prompt": "Caso: Buscas una carpeta en el archivo, abres el cajón inferior metálico, pero suena tu teléfono y corres a contestar dejando el cajón abierto. ¿Qué acabas de crear?",
+           "prompt": "Buscas una carpeta en el archivo, abres el cajón inferior metálico, pero suena tu teléfono y corres a contestar dejando el cajón abierto. ¿Qué acabas de crear?",
            "options": [
             "Una trampa perfecta para que el próximo compañero que pase distraído se tropiece y sufra una caída grave.",
             "Un sistema de ventilación improvisado para los documentos antiguos.",
@@ -3012,7 +3193,7 @@
           },
           {
            "tag": "Pregunta 7 · Riesgo Físico",
-           "prompt": "Caso: Tu escritorio queda junto a una ventana grande. A las 10:00 a. m. el sol entra directo sobre tu pantalla, obligándote a fruncir el ceño para leer los números. Al mediodía tienes dolor de cabeza. ¿Cuál es la solución correcta?",
+           "prompt": "Tu escritorio queda junto a una ventana grande. A las 10:00 a. m. el sol entra directo sobre tu pantalla, obligándote a fruncir el ceño para leer los números. Al mediodía tienes dolor de cabeza. ¿Cuál es la solución correcta?",
            "options": [
             "Ajustar las persianas, ubicar el monitor perpendicular a la ventana y regular el brillo a un nivel cómodo.",
             "Usar gafas de sol oscuras dentro de la oficina.",
@@ -3023,7 +3204,7 @@
           },
           {
            "tag": "Pregunta 8 · Grupos de Apoyo",
-           "prompt": "Caso: Durante una mañana normal de trabajo, notas que una baldosa del pasillo principal está suelta y casi hace caer a un compañero; además, otro compañero empieza a sentirse mareado y con sudoración fría. ¿A qué grupos de apoyo debes acudir?",
+           "prompt": "Durante una mañana normal de trabajo, notas que una baldosa del pasillo principal está suelta y casi hace caer a un compañero; además, otro compañero empieza a sentirse mareado y con sudoración fría. ¿A qué grupos de apoyo debes acudir?",
            "options": [
             "Al Comité de Convivencia Laboral para que sancione a la baldosa y al mareo.",
             "A la Brigada de Emergencias para que brinde primeros auxilios al compañero mareado, y al COPASST (o SST) para reportar la condición insegura del piso.",
@@ -3034,7 +3215,7 @@
           },
           {
            "tag": "Pregunta 9 · Prevención de Acoso Laboral",
-           "prompt": "Caso: Tu jefe inmediato te envía un correo formal solicitando un plan de mejora porque durante el último mes entregaste fuera de tiempo tres reportes clave, basándose en los indicadores objetivos del área. Tú te sientes molesto y piensas que te está acosando. Según el Reglamento Interno de Trabajo, ¿esto es acoso laboral?",
+           "prompt": "Tu jefe inmediato te envía un correo formal solicitando un plan de mejora porque durante el último mes entregaste fuera de tiempo tres reportes clave, basándose en los indicadores objetivos del área. Tú te sientes molesto y piensas que te está acosando. Según el Reglamento Interno de Trabajo, ¿esto es acoso laboral?",
            "options": [
             "Sí, porque cualquier llamado de atención o exigencia de cumplimiento es acoso laboral.",
             "Sí, a menos que el correo incluya emojis felices.",
@@ -3045,7 +3226,7 @@
           },
           {
            "tag": "Pregunta 10 · Procedimiento ante Acoso Laboral",
-           "prompt": "Caso: Un compañero lleva semanas haciéndote burlas constantes frente al equipo sobre tu forma de hablar y ocultándote información clave para retrasar tus entregas. Decides reportar la situación. ¿Cuál es el conducto correcto y qué debes saber sobre el proceso?",
+           "prompt": "Un compañero lleva semanas haciéndote burlas constantes frente al equipo sobre tu forma de hablar y ocultándote información clave para retrasar tus entregas. Decides reportar la situación. ¿Cuál es el conducto correcto y qué debes saber sobre el proceso?",
            "options": [
             "Presentas tu queja ante el Comité de Convivencia Laboral, el cual manejará el caso con estricta confidencialidad, escuchará a ambas partes por separado y buscará un acuerdo conciliatorio en un plazo máximo de 65 días calendario.",
             "Debes gritarle frente a todos para defenderte y luego renunciar.",
@@ -3056,7 +3237,7 @@
           },
           {
            "tag": "Pregunta 11 · Riesgo Químico",
-           "prompt": "Caso: Estás en la cocineta de la oficina y ves una botella de gaseosa transparente llena de un líquido azul sin ninguna etiqueta. Como tienes mucha sed y crees que es una bebida hidratante que dejó un compañero, estás a punto de darle un sorbo, hasta que alguien grita que es limpiavidrios concentrado. ¿Qué norma básica de prevención química se violó en esta situación?",
+           "prompt": "Estás en la cocineta de la oficina y ves una botella de gaseosa transparente llena de un líquido azul sin ninguna etiqueta. Como tienes mucha sed y crees que es una bebida hidratante que dejó un compañero, estás a punto de darle un sorbo, hasta que alguien grita que es limpiavidrios concentrado. ¿Qué norma básica de prevención química se violó en esta situación?",
            "options": [
             "Ninguna, porque el color azul del líquido ya advierte por sí solo que no es apto para el consumo humano.",
             "La prohibición absoluta de reenvasar productos químicos en recipientes de alimentos o bebidas y de mantener sustancias sin su etiqueta de identificación original.",
@@ -3581,7 +3762,6 @@
    "presenter": "CONECTY PRESENTA",
    "program": "EXPEDICIÓN SST 2026",
    "passport": "PASAPORTE DE APRENDIZAJES",
-   "genderPrompt": "¿Cómo quieres que aparezca tu credencial?",
    "stages": {
     "e1": {
      "title": "¡{nombre}, alcanzaste tu primer destino!",
@@ -3591,11 +3771,13 @@
      },
      "lead": {
       "f": "Con esta conquista, quedas certificada como",
-      "m": "Con esta conquista, quedas certificado como"
+      "m": "Con esta conquista, quedas certificado como",
+      "n": "Con esta conquista, quedas certificado(a) como"
      },
      "credential": {
       "f": "EXPLORADORA DEL BIENESTAR",
-      "m": "EXPLORADOR DEL BIENESTAR"
+      "m": "EXPLORADOR DEL BIENESTAR",
+      "n": "EXPLORADOR(A) DEL BIENESTAR"
      },
      "tail": ",",
      "after": "acreditando tus conocimientos sobre las políticas de Seguridad y Salud en el Trabajo y tu red de respaldo."
@@ -3610,7 +3792,8 @@
      },
      "credential": {
       "f": "GUARDIANA DEL AUTOCUIDADO",
-      "m": "GUARDIÁN DEL AUTOCUIDADO"
+      "m": "GUARDIÁN DEL AUTOCUIDADO",
+      "n": "GUARDIÁN(A) DEL AUTOCUIDADO"
      },
      "tail": "!",
      "after": ""
@@ -3625,7 +3808,8 @@
      },
      "credential": {
       "f": "CONSTRUCTORA DE ENTORNOS SEGUROS",
-      "m": "CONSTRUCTOR DE ENTORNOS SEGUROS"
+      "m": "CONSTRUCTOR DE ENTORNOS SEGUROS",
+      "n": "CONSTRUCTOR(A) DE ENTORNOS SEGUROS"
      },
      "tail": "!",
      "after": ""
@@ -3634,14 +3818,16 @@
      "title": "¡{nombre}, alcanzaste tu cuarto destino!",
      "body": {
       "f": "Llegaste a una etapa donde el conocimiento deja de quedarse en el equipaje y comienza a ponerse en movimiento. Con esta conquista, acreditas que completaste satisfactoriamente este destino y que estás preparada para llevar la seguridad y la prevención a cada actividad de tu día a día.",
-      "m": "Llegaste a una etapa donde el conocimiento deja de quedarse en el equipaje y comienza a ponerse en movimiento. Con esta conquista, acreditas que completaste satisfactoriamente este destino y que estás preparado para llevar la seguridad y la prevención a cada actividad de tu día a día."
+      "m": "Llegaste a una etapa donde el conocimiento deja de quedarse en el equipaje y comienza a ponerse en movimiento. Con esta conquista, acreditas que completaste satisfactoriamente este destino y que estás preparado para llevar la seguridad y la prevención a cada actividad de tu día a día.",
+      "n": "Llegaste a una etapa donde el conocimiento deja de quedarse en el equipaje y comienza a ponerse en movimiento. Con esta conquista, acreditas que completaste satisfactoriamente este destino y que estás preparado(a) para llevar la seguridad y la prevención a cada actividad de tu día a día."
      },
      "lead": {
       "f": "¡Has obtenido tu credencial como"
      },
      "credential": {
       "f": "EMBAJADORA DE LA SEGURIDAD",
-      "m": "EMBAJADOR DE LA SEGURIDAD"
+      "m": "EMBAJADOR DE LA SEGURIDAD",
+      "n": "EMBAJADOR(A) DE LA SEGURIDAD"
      },
      "tail": "!",
      "after": ""
@@ -3653,6 +3839,69 @@
     "body": "Ha completado y aprobado satisfactoriamente la totalidad de la Reinducción en Seguridad y Salud en el Trabajo 2026, recorriendo cada uno de los destinos de esta expedición y acreditando los conocimientos necesarios para promover el bienestar, identificar y prevenir riesgos, construir entornos seguros y llevar la cultura del autocuidado a su día a día.",
     "complete": "¡Tu pasaporte está completo!",
     "wish": "Que cada aprendizaje sea una nueva oportunidad para hacer de la seguridad una forma de recorrer el camino."
+   }
+  },
+  "boarding": {
+   "nick": "Sala de embarque",
+   "sub": "Bienvenida y reglas del juego",
+   "title": "Bienvenida al recorrido",
+   "go": "Despegar al primer destino",
+   "after": "¡Despegamos! Toca «Despegar al primer destino» para llegar a la primera parada.",
+   "blocks": [
+    {
+     "type": "intro",
+     "eyebrow": "Sala de embarque · Antes de despegar",
+     "title": "Cuidarnos es un acuerdo de todos los días",
+     "body": "La seguridad y salud en el trabajo (SST) no es un requisito de papel ni una tarea solo de Talento Humano. Es el acuerdo diario para que todos regresemos sanos y salvos a casa. ¿Arrancamos?",
+     "art": "compass"
+    },
+    {
+     "type": "keypoint",
+     "icon": "target",
+     "title": "Objetivo de la Reinducción 2026",
+     "text": "Actualizar y fortalecer nuestra cultura de autocuidado en el entorno administrativo, asegurando que cada colaborador reconozca los peligros de su día a día, aplique los controles establecidos y actúe preventivamente ante los nuevos retos laborales (como la desconexión digital y la ergonomía híbrida)."
+    },
+    {
+     "type": "steps",
+     "title": "Las reglas del juego de esta ruta",
+     "hint": "Toca cada regla para hacer tu check-in antes de abordar.",
+     "items": [
+      {
+       "icon": "map",
+       "title": "Cuatro destinos, cinco escalas",
+       "text": "Tu mapa de viaje te muestra dónde estás y qué sigue. RUMBO te acompaña en cada parada."
+      },
+      {
+       "icon": "hand",
+       "title": "Aprendes haciendo",
+       "text": "Explorarás, tomarás decisiones y recibirás retroalimentación al instante."
+      },
+      {
+       "icon": "award",
+       "title": "Cada escala cierra con un desafío",
+       "text": "Para aprobarlo necesitas el 80 % de respuestas correctas y tienes 2 intentos."
+      },
+      {
+       "icon": "book",
+       "title": "Si no lo logras, tienes ruta de refuerzo",
+       "text": "Si agotas los 2 intentos sin el 80 %, sigues tu recorrido y se activa tu ruta de refuerzo: una guía con todos los contenidos y una evaluación integral (80 %, 2 intentos)."
+      },
+      {
+       "icon": "flag",
+       "title": "Sellos y certificados",
+       "text": "Cada destino aprobado suma una insignia y un certificado a tu pasaporte. Al completar la ruta recibes el certificado de la travesía."
+      },
+      {
+       "icon": "save",
+       "title": "Tu avance viaja contigo",
+       "text": "Puedes salir y volver cuando quieras: retomas justo donde te quedaste."
+      }
+     ]
+    }
+   ],
+   "rumbo": {
+    "pose": "saluda",
+    "say": "¡Bienvenido a bordo! En esta primera escala vamos a repasar el acuerdo que nos une: que todos regresemos sanos y salvos a casa."
    }
   }
  }

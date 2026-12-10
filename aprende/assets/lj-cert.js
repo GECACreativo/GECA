@@ -62,8 +62,25 @@
 
   /* ---------- género de la credencial (lo elige la persona una sola vez) ---------- */
   function gKey(J) { return 'lj-cert-g:' + J.course.id; }
-  function getG(J) { try { return localStorage.getItem(gKey(J)); } catch (e) { return null; } }
-  function setG(J, g) { try { localStorage.setItem(gKey(J), g); } catch (e) {} }
+  /* Concordancia de la credencial según el primer nombre: 'f' femenino, 'm' masculino, 'n' neutro "Explorador(a)".
+   * Primero listas de nombres frecuentes en Colombia; luego la terminación (-a femenino, -o masculino); si no es claro, neutro. */
+  var FEM = ('isabel raquel ruth beatriz luz carmen ines mercedes dolores pilar consuelo rocio soledad rosario nieves karen katherine katherin katerine kathe ' +
+    'jennifer evelyn ingrid miriam marisol maribel nicole astrid lizeth lisbeth yamile ivonne ivon yuliet jasmin yasmin belen noemi abigail esther judith edith gladys ' +
+    'doris mabel nathaly nataly natali sharon allison madison sol flor deisy deysi leidy leydi sandy wendy nancy betty mary keily katy nury marleny sirley shirley yenny jenny ' +
+    'angie stefany estefany stephany cristel emily ashley abril karol carol angeles lucy ruby deimy maibel yaneth janeth lisseth yuly yudy heidy sully any ana maria').split(' ');
+  var MASC = ('luca nicola joshua bautista borja jose juan carlos andres luis jorge miguel david daniel felipe sebastian simon victor jesus robinson william jhon john edwin ' +
+    'oscar cesar julian fabian ruben samuel manuel gabriel rafael ismael israel angel adrian cristian christian kevin brayan bryan steven jefferson wilson nelson edgar ' +
+    'hector oliver javier alexander alex esteban jonathan jhonatan yeison jeison duvan elkin hernan german ivan johan jair omar emanuel abel noel isaac axel ian thomas tomas jhan jhon').split(' ');
+  function genderOf(name) {
+    var f = String(name || '').trim().split(/\s+/)[0] || '';
+    f = f.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
+    if (!f) return 'n';
+    if (FEM.indexOf(f) > -1) return 'f';
+    if (MASC.indexOf(f) > -1) return 'm';
+    if (/a$/.test(f)) return 'f';
+    if (/o$/.test(f)) return 'm';
+    return 'n';
+  }
 
   /* ---------- piezas gráficas ---------- */
   function logo(J, dark) {
@@ -130,7 +147,7 @@
           '<p class="lj-cp__body">' + esc(pick(t.body, g)) + '</p>' +
           '<div class="lj-cp__cred"><span class="lj-cp__credico">' + plane(navy) + '</span><div><p class="lj-cp__lead">' + esc(pick(t.lead, g)) + '</p><p class="lj-cp__credname">' + esc(pick(t.credential, g)) + esc(t.tail || '') + '</p></div></div>' +
           (t.after ? '<p class="lj-cp__after">' + esc(pick(t.after, g)) + '</p>' : '') + '</div>' +
-          '<footer class="lj-cp__foot"><div><small>' + (g === 'm' ? 'Pasajero' : 'Pasajera') + '</small><b>' + esc(title(name)) + '</b></div><div><small>Fecha</small><b>' + esc(date) + '</b></div><div><small>Etapa</small><b>' + esc(s.title) + '</b></div></footer>' +
+          '<footer class="lj-cp__foot"><div><small>' + (g === 'm' ? 'Pasajero' : g === 'f' ? 'Pasajera' : 'Pasajero(a)') + '</small><b>' + esc(title(name)) + '</b></div><div><small>Fecha</small><b>' + esc(date) + '</b></div><div><small>Etapa</small><b>' + esc(s.title) + '</b></div></footer>' +
         '</section>' +
         '<div class="lj-cp__perf" aria-hidden="true"></div>' +
         '<aside class="lj-cp__stub">' +
@@ -184,7 +201,7 @@
     var item = list(J).filter(function (x) { return x.key === key; })[0];
     if (!item || !item.ready) return;
     var name = opts.name || '';
-    var g = getG(J);
+    var g = genderOf(name);
     lastFocus = document.activeElement;
     var label = item.kind === 'final' ? 'Certificado final · ' + c.final.title : 'Certificado · Destino ' + item.stage.ref.number;
     var ov = document.createElement('div');
@@ -192,10 +209,9 @@
     ov.innerHTML = '<div class="lj-certv__box" role="dialog" aria-modal="true" aria-labelledby="ljCertT">' +
       '<header class="lj-certv__head"><div><p class="lj-eyebrow">Tu pasaporte de aprendizajes</p><h2 class="lj-h3" id="ljCertT">' + esc(label) + '</h2></div>' +
       '<button type="button" class="lj-certv__x" aria-label="Cerrar">' + I('x') + '</button></header>' +
-      '<div class="lj-certv__g" role="group" aria-label="' + esc(c.genderPrompt) + '"><span>' + esc(c.genderPrompt) + '</span>' +
-        '<button type="button" data-g="f">' + esc(credOf('f')) + '</button><button type="button" data-g="m">' + esc(credOf('m')) + '</button></div>' +
+
       '<div class="lj-certv__stage"><div class="lj-certv__scale"></div></div>' +
-      '<p class="lj-certv__hint" aria-live="polite"></p>' +
+
       '<div class="lj-certv__actions"><button type="button" class="lj-btn lj-btn--primary" data-fmt="pdf">' + I('download') + '<span>Descargar PDF</span></button>' +
       '<button type="button" class="lj-btn lj-btn--ghost" data-fmt="png">' + I('save') + '<span>Descargar imagen</span></button></div></div>';
     function credOf(gg) {
@@ -203,7 +219,7 @@
       var t0 = pick(c.stages[item.key].credential, gg).toLowerCase(); return t0.charAt(0).toUpperCase() + t0.slice(1);
     }
     document.body.appendChild(ov);
-    var scale = ov.querySelector('.lj-certv__scale'), stageEl = ov.querySelector('.lj-certv__stage'), hint = ov.querySelector('.lj-certv__hint');
+    var scale = ov.querySelector('.lj-certv__scale'), stageEl = ov.querySelector('.lj-certv__stage');
     var btns = [].slice.call(ov.querySelectorAll('[data-fmt]'));
     function fit() {
       var avail = Math.max(220, window.innerHeight - 300);
@@ -212,14 +228,9 @@
       scale.style.transform = 'scale(' + k + ')';
     }
     function paint() {
-      scale.innerHTML = build(J, item, g || 'f', name);
-      [].forEach.call(ov.querySelectorAll('[data-g]'), function (b) { var on = b.getAttribute('data-g') === g; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      ov.querySelector('.lj-certv__g').classList.toggle('is-ask', !g);
-      btns.forEach(function (b) { b.disabled = !g; });
-      hint.textContent = g ? '' : 'Elige cómo quieres que aparezca tu credencial para habilitar la descarga.';
+      scale.innerHTML = build(J, item, g, name);
       fit();
     }
-    [].forEach.call(ov.querySelectorAll('[data-g]'), function (b) { b.addEventListener('click', function () { g = b.getAttribute('data-g'); setG(J, g); paint(); }); });
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var node = scale.querySelector('.lj-cert'); if (!node || !LJ.Export) return;
@@ -233,7 +244,7 @@
     document.addEventListener('keydown', ov._key);
     window.addEventListener('resize', fit);
     paint();
-    requestAnimationFrame(function () { ov.classList.add('is-open'); fit(); (ov.querySelector('.lj-certv__g.is-ask [data-g]') || ov.querySelector('.lj-certv__x')).focus(); });
+    requestAnimationFrame(function () { ov.classList.add('is-open'); fit(); ov.querySelector('.lj-certv__x').focus(); });
   }
 
   /* tarjeta compacta para listas (logros, final) */
@@ -254,5 +265,5 @@
     });
   }
 
-  LJ.Cert = { enabled: function (J) { return !!cfg(J); }, list: list, open: open, card: card, bind: bind };
+  LJ.Cert = { enabled: function (J) { return !!cfg(J); }, list: list, open: open, card: card, bind: bind, genderOf: genderOf };
 })();

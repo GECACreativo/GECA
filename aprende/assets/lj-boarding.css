@@ -129,3 +129,4 @@
 }
 .lj-checkin__go[hidden]{display:none}
 .lj-checkin__go[hidden]{display:none}
+.lj-board__grid .lj-checkin{order:-1}
