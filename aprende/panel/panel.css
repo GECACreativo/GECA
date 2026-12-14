@@ -199,3 +199,16 @@ table.pn-t{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.pn-geca{position:static}.pn-toolbar,.pn-filters,.pn-out{display:none}}
+
+/* calificación global e indicadores */
+.pn-kpi__bar{display:block;height:6px;border-radius:999px;background:rgba(0,0,0,.08);margin-top:.5rem;overflow:hidden}
+.pn-kpi__bar span{display:block;height:100%;border-radius:inherit;background:var(--g-orange,#F28C28)}
+.pn-kpi--hero .pn-kpi__bar{background:rgba(255,255,255,.2)}
+.pn-kpi--hero .pn-kpi__bar span{background:#FFD66B}
+.pn-kpi--grade{border-top:4px solid #2E9D6B}
+.pn-kpi--grade .pn-kpi__bar span{background:#2E9D6B}
+.pn-t td.num,.pn-t th.num{text-align:right}
+.pn-grade{display:inline-block;min-width:3.6em;text-align:center;padding:.15rem .5rem;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums;background:#F1EEEA}
+.pn-grade.is-ok{background:#E3F5EC;color:#1E6B49}
+.pn-grade.is-low{background:#FCEBEC;color:#9A2F3A}
+.pn-gsub{display:block;font-size:.7rem;color:var(--muted);margin-top:.2rem;white-space:nowrap}
