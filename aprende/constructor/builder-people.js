@@ -51,6 +51,21 @@
     return p.cedula ? '<span class="pn-mono">' + C.esc(p.cedula) + '</span>'
       : '<span class="pn-mono bp-ced-miss" title="Falta la cédula completa: edítala o vuelve a importar el archivo">•••• ' + C.esc(p.cedula_last4 || '') + ' ' + C.I('info') + '</span>';
   }
+  // Calificación global: promedio de los mejores puntajes en los desafíos presentados (sin la evaluación de refuerzo).
+  function gradeOf(x, quizzes) {
+    var main = quizzes.filter(function (q) { return !q.reinforcement; }), rq = quizzes.filter(function (q) { return q.reinforcement; })[0];
+    var qs = x.quizzes || {}, ref = rq && qs[rq.id], refOk = ref && ref.passed ? (ref.best || 0) : null;
+    var sum = 0, n = 0, used = 0;
+    main.forEach(function (q) {
+      var r = qs[q.id]; if (!r || !r.attempts) return;
+      var v = r.best || 0;
+      // Si aprobó la ruta de refuerzo, ese puntaje reemplaza el de los desafíos que no aprobó.
+      if (!r.passed && refOk != null && refOk > v) { v = refOk; used++; }
+      sum += v; n++;
+    });
+    return { value: n ? Math.round(sum / n) : null, n: n, of: main.length, ref: used };
+  }
+  var ST_ORDER = ['aprobado', 'aprobado_refuerzo', 'en_curso_refuerzo_aprobado', 'en_curso', 'en_refuerzo', 'no_aprobado', 'sin_iniciar'];
   function quizShort(q) { return q.reinforcement ? 'Refuerzo' : (q.module_id || '').replace(/^m/i, 'M'); }
 
   /* ---------- carga ---------- */
@@ -63,7 +78,7 @@
 
   /* ---------- vista principal ---------- */
   function render(pane, ctx) {
-    C = ctx; S = { pane: pane, tab: 'list', q: '', f: '', data: null, audit: [], loading: true };
+    C = ctx; S = { pane: pane, tab: 'list', q: '', f: '', data: null, audit: [], loading: true, sort: (S && S.sort) || { key: 'nombre', dir: 1 } };
     load();
   }
   function draw() {
@@ -117,6 +132,22 @@
         return !q || norm([x.nombre, x.email, x.cedula, x.cedula_last4, x.cargo, x.area].join(' ')).indexOf(q) > -1;
       });
       count.textContent = rows.length + ' de ' + all.length + ' participantes';
+      rows.forEach(function (x) { if (!x._g) x._g = gradeOf(x, d.quizzes); });
+      var k = S.sort.key, dir = S.sort.dir;
+      var val = function (x) {
+        if (k === 'nombre') return norm(x.nombre); if (k === 'email') return norm(x.email);
+        if (k === 'cedula') return String(x.cedula || x.cedula_last4 || '');
+        if (k === 'estado') { var c = x.enrollment ? x.enrollment.compliance : 'sin_iniciar'; return ST_ORDER.indexOf(c) * 1000 - (x.enrollment ? x.enrollment.progress_pct : 0); }
+        if (k === 'evals') return d.quizzes.filter(function (q) { var r = x.quizzes[q.id]; return r && r.passed; }).length * 100 + d.quizzes.filter(function (q) { var r = x.quizzes[q.id]; return r && r.attempts; }).length;
+        if (k === 'nota') return x._g.value;
+        return '';
+      };
+      rows.sort(function (a, b) {
+        var x = val(a), y = val(b);
+        if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;
+        if (typeof x === 'string') return dir * x.localeCompare(y, 'es', { numeric: true });
+        return x < y ? -dir : x > y ? dir : 0;
+      });
       wrap.innerHTML = '';
       if (!rows.length) { wrap.appendChild(el('p', { class: 'bp-none', text: all.length ? 'Ningún participante coincide con la búsqueda.' : 'Aún no hay participantes. Agrégalos uno a uno o importa un archivo.' })); return; }
       var tb = el('tbody');
@@ -134,10 +165,18 @@
           el('td', { text: x.email }), el('td', { html: cedHTML(x) }),
           el('td', { html: e ? chip(e.compliance) + '<small class="bp-sub">' + e.progress_pct + ' % de avance</small>' : chip('sin_iniciar') }),
           el('td', { html: quizzes || '<span class="bp-dim">—</span>' }),
+          el('td', { class: 'num', html: x._g.value == null ? '<span class="bp-dim">—</span>' : '<span class="bp-grade ' + (x._g.value >= 80 ? 'is-ok' : 'is-low') + '">' + x._g.value + ' %</span><small class="bp-sub bp-nowrap">' + x._g.n + ' de ' + x._g.of + ' desafíos' + (x._g.ref ? ' · con refuerzo' : '') + '</small>' }),
           el('td', { class: 'num' }, [el('button', { class: 'pn-btn', html: C.I('settings') + '<span>Gestionar</span>', onclick: function (ev) { ev.stopPropagation(); detail(x.id); } })])]);
         tb.appendChild(tr);
       });
-      wrap.appendChild(el('table', { class: 'pn-t bp-t' }, [el('thead', { html: '<tr><th>Participante</th><th>Correo</th><th>Cédula</th><th>Estado</th><th>Evaluaciones</th><th></th></tr>' }), tb]));
+      var sh = function (key, label, cls) {
+        var on = S.sort.key === key;
+        return '<th' + (cls ? ' class="' + cls + '"' : '') + ' aria-sort="' + (on ? (S.sort.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-sort="' + key + '">' + label + '<span class="bp-sort">' + (on ? (S.sort.dir > 0 ? '↑' : '↓') : '↕') + '</span></button></th>';
+      };
+      var head = el('thead', { html: '<tr>' + sh('nombre', 'Participante') + sh('email', 'Correo') + sh('cedula', 'Cédula') + sh('estado', 'Estado') + sh('evals', 'Evaluaciones') + sh('nota', 'Calificación global', 'num') + '<th></th></tr>' });
+      head.querySelectorAll('[data-sort]').forEach(function (b) { b.onclick = function () {
+        var key = b.getAttribute('data-sort'); S.sort = { key: key, dir: S.sort.key === key ? -S.sort.dir : (key === 'nota' || key === 'evals' ? -1 : 1) }; drawRows(); }; });
+      wrap.appendChild(el('table', { class: 'pn-t bp-t' }, [head, tb]));
     }
     drawRows();
   }

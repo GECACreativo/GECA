@@ -41,6 +41,21 @@
     catch (e) { return d; }
   }
   function pct(a, b) { return b ? Math.round(a * 100 / b) : 0; }
+  // Calificación global: promedio de los mejores puntajes en los desafíos del curso que la persona ya presentó (sin la evaluación de refuerzo).
+  function gradeOf(p, quizzes) {
+    var main = quizzes.filter(function (q) { return !q.reinforcement; }), rq = quizzes.filter(function (q) { return q.reinforcement; })[0];
+    var qs = p.quizzes || {}, ref = rq && qs[rq.id], refOk = ref && ref.passed ? (ref.best || 0) : null;
+    var sum = 0, n = 0, used = 0;
+    main.forEach(function (q) {
+      var r = qs[q.id]; if (!r || !r.attempts) return;
+      var v = r.best || 0;
+      // Si aprobó la ruta de refuerzo, ese puntaje reemplaza el de los desafíos que no aprobó.
+      if (!r.passed && refOk != null && refOk > v) { v = refOk; used++; }
+      sum += v; n++;
+    });
+    return { value: n ? Math.round(sum / n) : null, n: n, of: main.length, ref: used };
+  }
+  function gradeCls(v) { return v == null ? '' : v >= 80 ? ' is-ok' : ' is-low'; }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   /* ---------------- conexión ---------------- */
@@ -140,6 +155,7 @@
         p.mod[m.id] = n >= m.lessons && m.lessons > 0 ? 'done' : (n > 0 ? 'part' : 'none');
       });
       p.q = p.quizzes || {};
+      var g = gradeOf(p, quizzes); p.grade = g.value; p.gradeN = g.n; p.gradeOf = g.of; p.gradeRef = g.ref;
       p._search = norm([p.nombre, p.email, p.cedula || p.cedula_last4, p.cargo, p.area].join(' '));
     });
     d.areas = Array.from(new Set((d.participants || []).map(function (p) { return p.area; }).filter(Boolean))).sort();
@@ -161,6 +177,7 @@
       var x, y;
       if (k === 'estado') { x = order[a.bucket]; y = order[b.bucket]; }
       else if (k === 'avance') { x = a.progress_pct; y = b.progress_pct; }
+      else if (k === 'nota') { if (a.grade == null || b.grade == null) return a.grade == null ? (b.grade == null ? 0 : 1) : -1; x = a.grade; y = b.grade; }
       else if (k === 'actividad') { x = a.last_activity_at || ''; y = b.last_activity_at || ''; }
       else { return dir * norm(a[k]).localeCompare(norm(b[k]), 'es', { numeric: true }); }
       return x < y ? -dir : x > y ? dir : 0;
@@ -177,7 +194,10 @@
       started: list.filter(function (p) { return p.started_at || p.lessons_done > 0; }).length,
       finished: list.filter(function (p) { return p.completed_at; }).length,
       approved: c.aprobado + c.aprobado_refuerzo,
-      avg: n ? Math.round(list.reduce(function (a, p) { return a + (p.progress_pct || 0); }, 0) / n) : 0
+      avg: n ? Math.round(list.reduce(function (a, p) { return a + (p.progress_pct || 0); }, 0) / n) : 0,
+      graded: list.filter(function (p) { return p.grade != null; }).length,
+      gradeAvg: (function () { var g = list.filter(function (p) { return p.grade != null; }); return g.length ? Math.round(g.reduce(function (a, p) { return a + p.grade; }, 0) / g.length) : null; })(),
+      gradeOk: list.filter(function (p) { return p.grade != null && p.grade >= 80; }).length
     };
   }
 
@@ -256,14 +276,15 @@
   }
 
   function kpis(sm) {
-    var t = function (label, val, sub, hero) { return '<div class="pn-kpi' + (hero ? ' pn-kpi--hero' : '') + '"><small>' + label + '</small><b>' + val + '</b><span>' + sub + '</span></div>'; };
+    var t = function (label, val, sub, cls) { return '<div class="pn-kpi' + (cls ? ' ' + cls : '') + '"><small>' + label + '</small><b>' + val + '</b><span>' + sub + '</span></div>'; };
+    var meter = function (v) { return '<i class="pn-kpi__bar"><span style="width:' + (v || 0) + '%"></span></i>'; };
     return '<section class="pn-kpis" aria-label="Indicadores">' +
-      t('Cumplimiento', pct(sm.approved, sm.n) + ' %', sm.approved + ' de ' + sm.n + ' aprobados', true) +
-      t('Participantes', sm.n, 'habilitados en el curso') +
-      t('Han ingresado', sm.logged, pct(sm.logged, sm.n) + ' % del total') +
-      t('Iniciaron la ruta', sm.started, pct(sm.started, sm.n) + ' % del total') +
-      t('Terminaron la ruta', sm.finished, pct(sm.finished, sm.n) + ' % del total') +
+      t('Participación', pct(sm.logged, sm.n) + ' %', sm.logged + ' de ' + sm.n + ' ingresaron al curso' + meter(pct(sm.logged, sm.n)), 'pn-kpi--hero') +
+      t('Calificación promedio', sm.gradeAvg == null ? '—' : sm.gradeAvg + ' %', sm.graded ? 'de ' + sm.graded + ' con desafíos presentados' + meter(sm.gradeAvg) : 'aún nadie presenta desafíos', 'pn-kpi--grade') +
+      t('Cumplimiento', pct(sm.approved, sm.n) + ' %', sm.approved + ' de ' + sm.n + ' aprobados') +
+      t('Calificación ≥ 80 %', sm.graded ? pct(sm.gradeOk, sm.graded) + ' %' : '—', sm.gradeOk + ' de ' + sm.graded + ' calificados') +
       t('Avance promedio', sm.avg + ' %', 'de las actividades') +
+      t('Terminaron la ruta', sm.finished, pct(sm.finished, sm.n) + ' % · iniciaron ' + sm.started) +
       '</section>';
   }
   function stackChart(sm) {
@@ -313,20 +334,21 @@
     var sh = function (k, l, cls) { var on = S.sort.key === k; return '<th' + (cls ? ' class="' + cls + '"' : '') + ' aria-sort="' + (on ? (S.sort.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button data-sort="' + k + '">' + l + (on ? (S.sort.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>'; };
     if (!rows.length) { box.innerHTML = d.participants.length ? emptyBox('search', 'Ningún participante coincide con los filtros', 'Ajusta la búsqueda o limpia los filtros.') : ''; return; }
     box.innerHTML = '<div class="pn-tablewrap"><table class="pn-t"><thead><tr>' +
-      sh('nombre', 'Participante') + '<th>Cédula</th>' + sh('area', 'Área') + sh('cargo', 'Cargo') + sh('avance', 'Avance') + '<th>Módulos</th>' + sh('estado', 'Estado') + sh('actividad', 'Última actividad') +
+      sh('nombre', 'Participante') + '<th>Cédula</th>' + sh('area', 'Área') + sh('cargo', 'Cargo') + sh('avance', 'Avance') + sh('nota', 'Calificación global', 'num') + '<th>Módulos</th>' + sh('estado', 'Estado') + sh('actividad', 'Última actividad') +
       '</tr></thead><tbody>' + rows.map(function (p) {
         return '<tr tabindex="0" data-id="' + p.id + '">' +
           '<td class="pn-name"><b>' + esc(p.nombre) + (p.es_prueba ? '<span class="pn-test">PRUEBA</span>' : '') + '</b><small>' + esc(p.email) + '</small></td>' +
           '<td class="pn-mono">' + cedText(p) + '</td>' +
           '<td>' + esc(p.area || '—') + '</td><td>' + esc(p.cargo || '—') + '</td>' +
           '<td><div class="pn-prog"><i><span style="width:' + (p.progress_pct || 0) + '%"></span></i><b>' + (p.progress_pct || 0) + ' %</b></div></td>' +
+          '<td class="num">' + (p.grade == null ? '<span class="pn-muted">—</span>' : '<span class="pn-grade' + gradeCls(p.grade) + '">' + p.grade + ' %</span>') + '<small class="pn-gsub">' + p.gradeN + ' de ' + p.gradeOf + ' desafíos' + (p.gradeRef ? ' · con refuerzo' : '') + '</small></td>' +
           '<td><div class="pn-mods">' + d.modules.map(function (m, i) {
             var st = p.mod[m.id]; return '<i class="' + (st === 'done' ? 'is-done' : st === 'part' ? 'is-part' : '') + '" title="Módulo ' + (i + 1) + ': ' + (st === 'done' ? 'completo' : st === 'part' ? 'en curso' : 'pendiente') + '"></i>'; }).join('') + '</div></td>' +
           '<td>' + chip(p.compliance) + '</td>' +
           '<td class="pn-muted">' + esc(fmtDate(p.last_activity_at)) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     box.querySelectorAll('[data-sort]').forEach(function (b) { b.onclick = function () {
-      var k = b.getAttribute('data-sort'); S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : 1 }; renderTable(); }; });
+      var k = b.getAttribute('data-sort'); S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : (k === 'nota' || k === 'avance' ? -1 : 1) }; renderTable(); }; });
     box.querySelectorAll('tbody tr').forEach(function (tr) {
       var open = function () { drawer(tr.getAttribute('data-id')); };
       tr.onclick = open; tr.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
@@ -358,6 +380,7 @@
       '<button class="pn-close" aria-label="Cerrar detalle">' + I('x') + '</button></div>' +
       '<dl class="pn-dl"><dt>Correo</dt><dd>' + esc(p.email) + '</dd><dt>Cédula</dt><dd class="pn-mono">' + cedText(p) + '</dd>' +
       '<dt>Avance</dt><dd>' + (p.progress_pct || 0) + ' % · ' + (p.lessons_done || 0) + ' de ' + d.course.total_lessons + ' actividades</dd>' +
+      '<dt>Calificación global</dt><dd>' + (p.grade == null ? 'Sin desafíos presentados' : p.grade + ' % · promedio de ' + p.gradeN + ' de ' + p.gradeOf + ' desafíos' + (p.gradeRef ? ' (el refuerzo aprobado reemplaza ' + p.gradeRef + (p.gradeRef > 1 ? ' desafíos no aprobados)' : ' desafío no aprobado)') : '')) + '</dd>' +
       '<dt>Primer ingreso</dt><dd>' + esc(fmtDate(p.first_login_at)) + '</dd><dt>Último ingreso</dt><dd>' + esc(fmtDate(p.last_login_at)) + '</dd>' +
       '<dt>Inició la ruta</dt><dd>' + esc(fmtDate(p.started_at)) + '</dd><dt>Última actividad</dt><dd>' + esc(fmtDate(p.last_activity_at)) + '</dd>' +
       '<dt>Terminó la ruta</dt><dd>' + esc(fmtDate(p.completed_at)) + '</dd>' +
@@ -405,13 +428,13 @@
   /* ---------------- exportación (datos reales, filtro aplicado) ---------------- */
   function participantSheet(rows) {
     var d = S.data, isGeca = d.viewer.role === 'geca';
-    var head = ['Nombre', 'Correo', 'Cédula', 'Cargo', 'Área', 'Estado de cumplimiento', 'Avance %', 'Actividades completadas']
+    var head = ['Nombre', 'Correo', 'Cédula', 'Cargo', 'Área', 'Estado de cumplimiento', 'Avance %', 'Calificación global %', 'Desafíos presentados', 'Actividades completadas']
       .concat(d.modules.map(function (m, i) { return 'Módulo ' + (i + 1); }))
       .concat([].concat.apply([], d.quizzes.map(function (q) { var t = q.reinforcement ? 'Refuerzo' : 'Eval. M' + (d.modules.filter(function (m) { return m.id === q.module_id; })[0] || {}).n; return [t + ' · mejor %', t + ' · intentos', t + ' · aprobada']; })))
       .concat(['Estado del refuerzo', 'Primer ingreso', 'Última actividad', 'Terminó la ruta'])
       .concat(isGeca && d.viewer.include_test ? ['Usuario de prueba'] : []);
     var body = rows.map(function (p) {
-      return [p.nombre, p.email, cedExport(p), p.cargo || '', p.area || '', statusLabel(p.compliance), p.progress_pct || 0, p.lessons_done || 0]
+      return [p.nombre, p.email, cedExport(p), p.cargo || '', p.area || '', statusLabel(p.compliance), p.progress_pct || 0, p.grade == null ? '' : p.grade, p.gradeN + ' de ' + p.gradeOf, p.lessons_done || 0]
         .concat(d.modules.map(function (m) { return { done: 'Completo', part: 'En curso', none: 'Pendiente' }[p.mod[m.id]]; }))
         .concat([].concat.apply([], d.quizzes.map(function (q) { var r = p.q[q.id]; return r && r.attempts ? [r.best || 0, r.attempts, r.passed ? 'Sí' : 'No'] : ['', 0, '']; })))
         .concat([p.reinforcement ? ({ aprobado: 'Aprobado', no_aprobado: 'No aprobado' }[p.reinforcement.status] || 'En curso') : '', fmtDate(p.first_login_at), fmtDate(p.last_activity_at), fmtDate(p.completed_at)])
@@ -445,8 +468,8 @@
       ['Organización', d.course.empresa || ''], ['Curso', d.course.title], ['Versión publicada', d.course.published_version],
       ['Generado', fmtDate(new Date().toISOString())], ['Datos actualizados', fmtDate(d.generated_at)], ['Filtro aplicado', filterText()],
       ['Usuarios de prueba', d.viewer.include_test ? 'Incluidos' : 'Excluidos'], [],
-      ['Indicador', 'Valor'], ['Participantes', sm.n], ['Han ingresado', sm.logged], ['Iniciaron la ruta', sm.started], ['Terminaron la ruta', sm.finished],
-      ['Cumplimiento (aprobados + aprobados por refuerzo)', pct(sm.approved, sm.n) + ' %'], ['Avance promedio', sm.avg + ' %'], [],
+      ['Indicador', 'Valor'], ['Participantes', sm.n], ['Participación (ingresaron)', pct(sm.logged, sm.n) + ' %'], ['Han ingresado', sm.logged], ['Iniciaron la ruta', sm.started], ['Terminaron la ruta', sm.finished],
+      ['Cumplimiento (aprobados + aprobados por refuerzo)', pct(sm.approved, sm.n) + ' %'], ['Avance promedio', sm.avg + ' %'], ['Calificación promedio (desafíos presentados)', sm.gradeAvg == null ? '—' : sm.gradeAvg + ' %'], ['Participantes con calificación ≥ 80 %', sm.gradeOk + ' de ' + sm.graded], [],
       ['Estado de cumplimiento', 'Participantes', '%']
     ].concat(STATUS.map(function (s) { return [s.label, sm.counts[s.key], pct(sm.counts[s.key], sm.n) + ' %']; })), [46, 40, 10]);
     add('Participantes', [t.head].concat(t.body), t.head.map(function (h, i) { return i < 2 ? 30 : Math.max(12, Math.min(28, h.length + 2)); }));
