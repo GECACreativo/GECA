@@ -59,7 +59,8 @@
   "Políticas oficiales (documento entregado por GECA el 3-dic-2026): Política de SST (SG-SST y PESV), Prevención del consumo de alcohol, tabaco y SPA y Prevención del acoso laboral. Por decisión de GECA se integran en el Módulo 1 para fortalecer el conocimiento de las políticas; el documento está firmado por la razón social de la empresa y el curso solo usa el nombre Conecty. Lecciones m1-l7, m1-l8 y m1-l9; el Módulo 1 tiene 10 preguntas, el Módulo 4 vuelve a 7 y el refuerzo tiene 17. Requieren validación de Conecty.",
   "Rediseño narrativo \"Conéctate con tu bienestar\" con RUMBO (borrador): nueva capa narrativa, mensajes de RUMBO por lección, títulos e instrucciones en tono Conecty, evaluaciones presentadas como desafíos. No cambian preguntas, respuestas, retroalimentaciones ni contenido técnico. Pendiente: revisar la publicación interna de Conecty en Calaméo (no fue posible leerla automáticamente) y validar con Conecty el tono y los mensajes.",
   "v10: actividades nuevas en la Escala 1 (\"Encuentra los errores\" y \"¿Qué llevas en la maleta?\", con los personajes Camila y Andrés) construidas por GECA a partir de las políticas del curso; requieren validación de Conecty.",
-  "Desafío final, pregunta 4: se cambió el carné por el uniforme con el nombre de la empresa visible (validar con Conecty)."
+  "Desafío final, pregunta 4: se retiró el carné; el uniforme aparece sin presentarlo como un error y la retroalimentación pide cuidar la imagen de la empresa (validar con Conecty).",
+  "Se retiró el carné de todo el curso (Destino 2 riesgo público, guía y evaluación de refuerzo, desafío final). El uniforme no se presenta como un error: se pide cuidar la imagen de la empresa al usarlo fuera de ella. Validar con Conecty."
  ],
  "badges": [
   {
@@ -1827,10 +1828,10 @@
              "id": "s-carne",
              "x": 62,
              "y": 58,
-             "label": "Carné colgado y portátil visible",
+             "label": "Portátil visible y audífonos al máximo",
              "risk": "publico",
-             "text": "Salir con el carné colgado al cuello y el portátil visible te convierte en un blanco fácil para la delincuencia.",
-             "prevent": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+             "text": "Salir con el portátil visible y los audífonos al máximo te convierte en un blanco fácil para la delincuencia.",
+             "prevent": "Guarda tus elementos de valor (celular, portátil) apenas salgas de las instalaciones. Si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen también fuera de ella."
             },
             {
              "id": "s-audifonos",
@@ -2105,13 +2106,13 @@
          "icon": "shield",
          "what": "Son todas las situaciones de inseguridad o violencia externa a las que estamos expuestos por el simple hecho de transitar en la calle o atender público (robos, asonadas, estafas o agresiones de terceros).",
          "when": [
-          "Sales de la oficina con el carné institucional colgado al cuello y el portátil visible en una mochila.",
+          "Sales de la oficina con el portátil visible en una mochila y los audífonos al máximo.",
           "Retiras dinero en cajeros solitarios en horario laboral.",
           "Atiendes a un cliente exaltado en recepción."
          ],
-         "effects": "Robos, asonadas, estafas o agresiones de terceros. El carné visible, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
+         "effects": "Robos, asonadas, estafas o agresiones de terceros. El equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
          "prevent": [
-          "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones.",
+          "Guarda tus elementos de valor (celular, portátil) apenas salgas de las instalaciones. Si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen también fuera de ella.",
           "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno.",
           "Ante un hurto, nunca opongas resistencia: tu vida vale infinitamente más que cualquier equipo de la empresa."
          ]
@@ -2278,7 +2279,7 @@
           {
            "icon": "shield",
            "title": "Riesgo público",
-           "text": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+           "text": "Guarda tus elementos de valor (celular, portátil) apenas salgas de las instalaciones. Si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen también fuera de ella."
           },
           {
            "icon": "sparkle",
@@ -3160,14 +3161,14 @@
           },
           {
            "tag": "Pregunta 4 · Riesgo Público",
-           "prompt": "Terminas una diligencia externa en el centro de la ciudad. Al caminar de regreso llevas puesto el uniforme con el nombre de la empresa bien visible, el portátil en la mano y audífonos con cancelación de ruido al máximo. ¿Qué error estás cometiendo?",
+           "prompt": "Terminas una diligencia externa en el centro de la ciudad y caminas de regreso con el uniforme de la empresa, el portátil en la mano y audífonos con cancelación de ruido al máximo. ¿Qué error estás cometiendo?",
            "options": [
             "Ninguno, así demuestras orgullo corporativo mientras escuchas música.",
-            "Exponerte innecesariamente al riesgo público: el uniforme con el nombre de la empresa a la vista, el equipo a la mano y los audífonos te convierten en un blanco fácil para la delincuencia.",
+            "Exponerte innecesariamente al riesgo público: el equipo a la mano y los audífonos te distraen y te convierten en un blanco fácil para la delincuencia.",
             "El único error es no llevar el cargador en la otra mano."
            ],
            "correct": 1,
-           "feedback": "En la vía pública mantén perfil bajo: si puedes, cubre el uniforme o el nombre de la empresa, guarda tus equipos de valor y mantén tus sentidos alerta."
+           "feedback": "En la vía pública guarda tus equipos de valor y mantén tus sentidos alerta. Y si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen con tu comportamiento."
           },
           {
            "tag": "Pregunta 5 · Riesgo Psicosocial en la jornada",
@@ -3349,7 +3350,7 @@
        "title": "Riesgo público",
        "text": "Son todas las situaciones de inseguridad o violencia externa a las que estamos expuestos por el simple hecho de transitar en la calle o atender público (robos, asonadas, estafas o agresiones de terceros).",
        "list": [
-        "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones.",
+        "Guarda tus elementos de valor (celular, portátil) apenas salgas de las instalaciones. Si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen también fuera de ella.",
         "Transita por rutas iluminadas y conocidas; evita caminar solo con audífonos puestos que te aíslen del entorno.",
         "Ante un hurto, nunca opongas resistencia: tu vida vale infinitamente más que cualquier equipo de la empresa."
        ]
@@ -3558,14 +3559,14 @@
     },
     {
      "tag": "Riesgo público",
-     "prompt": "Al salir de las instalaciones, ¿qué debes hacer con tu carné y tus elementos de valor?",
+     "prompt": "Al salir de las instalaciones con el uniforme de la empresa, ¿qué debes tener en cuenta?",
      "options": [
-      "Llevar el carné visible para identificarte.",
+      "Nada: fuera de la oficina ya no representas a la empresa.",
       "Llevar el portátil en la mano para no olvidarlo.",
-      "Guardarlos apenas salgas de las instalaciones."
+      "Guardar tus elementos de valor y cuidar la imagen de la empresa, porque con el uniforme la representas."
      ],
      "correct": 2,
-     "feedback": "Guarda tu carné y elementos de valor (celular, portátil) apenas salgas de las instalaciones."
+     "feedback": "Guarda tus elementos de valor (celular, portátil) apenas salgas de las instalaciones. Si llevas el uniforme, recuerda que representas a la empresa: cuida su imagen también fuera de ella."
     },
     {
      "tag": "Riesgo eléctrico",

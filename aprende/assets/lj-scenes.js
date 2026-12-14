@@ -92,9 +92,9 @@
         '<rect x="352" y="80" width="36" height="60" rx="4" ' + F(acc2) + ' ' + S + '/><rect x="358" y="88" width="24" height="14" ' + F('#fff') + '/>' +
         // persona cruzando con celular
         person(112, 104, { shirt: hi }) + '<rect x="120" y="116" width="8" height="12" rx="2" ' + F(pri) + '/><path d="M106 160 L98 186 M118 160 L128 186" ' + S + ' stroke-width="4"/>' +
-        // persona con carné, portátil y audífonos
+        // persona con portátil visible y audífonos
         person(258, 96, { shirt: acc }) + '<path d="M248 92 q10 -20 20 0" fill="none" ' + S + ' stroke-width="4"/><rect x="245" y="90" width="5" height="10" rx="2" ' + F(pri) + '/><rect x="266" y="90" width="5" height="10" rx="2" ' + F(pri) + '/>' +
-        '<path d="M252 108 L258 126 L264 108" fill="none" ' + S + ' stroke-width="1.6"/><rect x="253" y="124" width="10" height="13" rx="2" ' + F(hi) + ' ' + S + ' stroke-width="1.4"/><rect x="266" y="128" width="26" height="18" rx="2" ' + F(w) + ' ' + S + '/>' +
+        '<rect x="266" y="128" width="26" height="18" rx="2" ' + F(w) + ' ' + S + '/>' +
         // taxi con pasajero sin cinturón
         '<path d="M14 214 L22 190 Q26 182 36 182 L84 182 Q94 182 98 190 L106 214 Z" ' + F(hi) + ' ' + S + '/><circle cx="34" cy="216" r="9" ' + F(pri) + '/><circle cx="88" cy="216" r="9" ' + F(pri) + '/>' +
         '<rect x="40" y="188" width="44" height="14" rx="3" ' + F(soft) + '/><circle cx="62" cy="194" r="5" ' + F(w) + ' ' + S + ' stroke-width="1.6"/>';
