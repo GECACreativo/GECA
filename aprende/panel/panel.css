@@ -212,3 +212,4 @@ table.pn-t{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff}
 .pn-grade.is-ok{background:#E3F5EC;color:#1E6B49}
 .pn-grade.is-low{background:#FCEBEC;color:#9A2F3A}
 .pn-gsub{display:block;font-size:.7rem;color:var(--muted);margin-top:.2rem;white-space:nowrap}
+.pn-btn.is-busy{opacity:.6;cursor:progress}

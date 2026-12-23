@@ -253,6 +253,7 @@
       (isGeca ? '<label class="pn-toggle"><input type="checkbox" id="pnTest"' + (S.includeTest ? ' checked' : '') + '> Incluir usuarios de prueba (solo GECA)</label>' : '') +
       '<button class="pn-btn" id="pnRefresh">' + I('refresh') + '<span>Actualizar</span></button>' +
       '<button class="pn-btn" id="pnCsv"' + (all.length ? '' : ' disabled') + '>' + I('download') + '<span>CSV</span></button>' +
+      '<button class="pn-btn" id="pnCsvAns"' + (all.length ? '' : ' disabled') + ' title="Cada pregunta de cada evaluación: respuesta elegida, respuesta correcta y resultado">' + I('download') + '<span>CSV respuestas</span></button>' +
       '<button class="pn-btn pn-btn--dark" id="pnXlsx"' + (all.length ? '' : ' disabled') + '>' + I('download') + '<span>Excel</span></button>' +
       '</div>';
 
@@ -403,6 +404,7 @@
     on('pnCourse', 'onchange', function (e) { S.slug = e.target.value; S.f = { q: '', estado: '', area: '', pend: '' }; location.hash = 'curso=' + S.slug; load(); });
     on('pnCsv', 'onclick', exportCsv);
     on('pnXlsx', 'onclick', exportXlsx);
+    on('pnCsvAns', 'onclick', exportCsvAnswers);
     var t; on('pnQ', 'oninput', function (e) { clearTimeout(t); t = setTimeout(function () { S.f.q = e.target.value; renderTable(); }, 150); });
     on('pnEstado', 'onchange', function (e) { setEstado(e.target.value); });
     on('pnArea', 'onchange', function (e) { S.f.area = e.target.value; renderTable(); });
@@ -454,6 +456,44 @@
     if (f.pend) parts.push('pendiente ' + S.data.modTitle[f.pend]);
     return parts.length ? parts.join(' · ') : 'Sin filtros (todos los participantes)';
   }
+  // Detalle de respuestas: se consulta al exportar (cada pregunta de cada intento terminado).
+  function loadAnswers() {
+    return S.sb.rpc('lj_dashboard_answers', { p_slug: S.slug, p_include_test: S.includeTest }).then(function (r) {
+      if (r.error) throw r.error;
+      var keep = {}; filtered().forEach(function (p) { keep[String(p.email).toLowerCase()] = true; });
+      return ((r.data && r.data.rows) || []).filter(function (x) { return keep[String(x.email).toLowerCase()]; });
+    });
+  }
+  function busy(id, on) { var b = document.getElementById(id); if (b) { b.disabled = on; b.classList.toggle('is-busy', on); } }
+  function answerSheet(ans) {
+    var head = ['Nombre', 'Correo', 'Cédula', 'Cargo', 'Área', 'Evaluación', 'Intento', 'Fecha del intento', 'Puntaje del intento %', 'Intento aprobado',
+      'N.º pregunta', 'Tema', 'Pregunta', 'Respuesta elegida', 'Respuesta correcta', 'Resultado', 'Puntos'];
+    var body = ans.map(function (x) {
+      return [x.nombre, x.email, cedExport(x), x.cargo || '', x.area || '', (x.reinforcement ? 'Refuerzo · ' : '') + (x.quiz_title || x.quiz_id), x.attempt, fmtDate(x.finished_at),
+        x.score, x.passed ? 'Sí' : 'No', x.n, x.tag || '', x.question || '', x.answer || '', x.correct_answer || '', x.is_correct ? 'Correcta' : 'Incorrecta', x.is_correct ? 1 : 0];
+    });
+    return { head: head, body: body };
+  }
+  function questionSheet(ans) {
+    var m = {}, order = [];
+    ans.forEach(function (x) {
+      var k = x.quiz_id + '|' + x.n;
+      if (!m[k]) { m[k] = { quiz: (x.reinforcement ? 'Refuerzo · ' : '') + (x.quiz_title || x.quiz_id), n: x.n, tag: x.tag || '', q: x.question || '', ok: 0, tot: 0, first: 0, firstOk: 0 }; order.push(k); }
+      m[k].tot++; if (x.is_correct) m[k].ok++;
+      if (x.attempt === 1) { m[k].first++; if (x.is_correct) m[k].firstOk++; }
+    });
+    return [['Evaluación', 'N.º pregunta', 'Tema', 'Pregunta', 'Respuestas (todos los intentos)', 'Correctas', '% de aciertos', '% de aciertos en el 1.er intento']]
+      .concat(order.map(function (k) { var r = m[k]; return [r.quiz, r.n, r.tag, r.q, r.tot, r.ok, pct(r.ok, r.tot) + ' %', r.first ? pct(r.firstOk, r.first) + ' %' : '—']; }));
+  }
+  function exportCsvAnswers() {
+    if (!window.gecaExportCSV) { alert('No se pudo cargar la utilidad de exportación.'); return; }
+    busy('pnCsvAns', true);
+    loadAnswers().then(function (ans) {
+      busy('pnCsvAns', false);
+      if (!ans.length) { alert('Aún no hay evaluaciones presentadas por los participantes del filtro actual.'); return; }
+      var t = answerSheet(ans); gecaExportCSV(fileBase() + '_respuestas.csv', t.head, t.body);
+    }).catch(function (e) { busy('pnCsvAns', false); alert('No se pudo descargar el detalle de respuestas. ' + ((e && e.message) || '')); });
+  }
   function exportCsv() {
     var t = participantSheet(filtered());
     if (!window.gecaExportCSV) { alert('No se pudo cargar la utilidad de exportación.'); return; }
@@ -461,6 +501,11 @@
   }
   function exportXlsx() {
     if (!window.XLSX) { alert('No se pudo cargar la librería de Excel. Revisa tu conexión y vuelve a intentarlo.'); return; }
+    busy('pnXlsx', true);
+    loadAnswers().then(function (ans) { busy('pnXlsx', false); buildXlsx(ans); })
+      .catch(function () { busy('pnXlsx', false); if (confirm('No se pudo cargar el detalle de respuestas. ¿Descargar el Excel sin esa hoja?')) buildXlsx(null); });
+  }
+  function buildXlsx(ans) {
     var d = S.data, rows = filtered(), sm = summary(rows), t = participantSheet(rows), wb = XLSX.utils.book_new();
     var add = function (name, aoa, widths) { var ws = XLSX.utils.aoa_to_sheet(aoa); if (widths) ws['!cols'] = widths.map(function (w) { return { wch: w }; }); XLSX.utils.book_append_sheet(wb, ws, window.gecaSheetName ? gecaSheetName(name) : name); };
     add('Resumen', [
@@ -482,6 +527,11 @@
       mod.push(['Módulo ' + (i + 1) + ' · ' + m.title, m.lessons, c.done, c.part, c.none, pct(c.done, rows.length) + ' %']);
     });
     add('Avance por módulo', mod, [56, 12, 12, 10, 12, 14]);
+    if (ans) {
+      var at = answerSheet(ans);
+      add('Detalle de respuestas', [at.head].concat(at.body), [28, 28, 14, 22, 16, 40, 8, 20, 12, 10, 10, 22, 60, 50, 50, 12, 8]);
+      add('Resultados por pregunta', questionSheet(ans), [40, 10, 22, 70, 14, 10, 12, 14]);
+    }
     XLSX.writeFile(wb, fileBase() + '.xlsx');
   }
 
